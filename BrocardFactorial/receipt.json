@@ -603,7 +603,6 @@
       "BrocardFactorial.WeakABCConjectureFails"
     ]
   },
-  "fidelity_evidence_sha256": "49cb47db90287d52fffff919d82dd4492113b32e8a086f5a2a74d7f31763171e",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -2749,7 +2748,6 @@
       }
     ],
     "bridges": [],
-    "packet_sha256": "cbd8e8bb48c193836df328240a4b57af887e8d836cc0cefe27bda137afc037c9",
     "open_problems": {
       "BrocardFactorial.BrocardConjectureGivenSieve": {
         "statement": "BrocardFactorial.NoBrownInInterval 7 160504 → ∀ (n m : ℕ), 7 < n → ¬BrocardFactorial.IsBrownPair n m",
@@ -2794,7 +2792,6 @@
   "target": "BrocardFactorial",
   "spec_file": "Challenge.lean",
   "sanity_file": "BrocardFactorial/Sanity.lean",
-  "source_doc": "lean/sources/claims.md",
   "source_files": 37,
   "sources_sha256": "16493a91c6583d3c86ba1ac29951184118aa453d744638111f32990061137998",
   "per_file_sha256": {
@@ -4474,8 +4471,7 @@
   "fidelity_mode": true,
   "fidelity_graded": true,
   "audit": {
-    "ok": true,
-    "file": "audit.md"
+    "ok": true
   },
   "sanity": {
     "ok": true,

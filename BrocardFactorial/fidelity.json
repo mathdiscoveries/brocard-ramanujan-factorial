@@ -2,17 +2,11 @@
   "schema_version": 2,
   "target": "BrocardFactorial",
   "spec_module": "Challenge",
-  "source_doc": "sources/claims.md",
   "sources_sha256": "16493a91c6583d3c86ba1ac29951184118aa453d744638111f32990061137998",
-  "packet_sha256": "cbd8e8bb48c193836df328240a4b57af887e8d836cc0cefe27bda137afc037c9",
-  "backtranslation_sha256": "025112cbf113b234b04d8b43c0f0a6f9d43fab325561949f7de823b9107e2cdc",
-  "first_reading_sha256": "799ab86f93ea0164d349eedcc27f33fe8187b42cbbd3a8f4743e84fe8627c937",
   "auditors": [
     {
       "verdict": "PASS",
-      "blocking_reds": 0,
-      "backtranslation_sha256": "025112cbf113b234b04d8b43c0f0a6f9d43fab325561949f7de823b9107e2cdc",
-      "first_reading_sha256": "799ab86f93ea0164d349eedcc27f33fe8187b42cbbd3a8f4743e84fe8627c937"
+      "blocking_reds": 0
     }
   ],
   "scope": {

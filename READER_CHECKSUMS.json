@@ -14,17 +14,17 @@
       "path": "BrocardFactorial/fidelity.json",
       "source_sha256": "4289a50a2e2ead48ed4798a290eaedc274f6fcc41f94d1ba3c420b8a5f423281",
       "source_lines": 1251,
-      "reader_sha256": "74d53edd923fa488aae06aeda246d2c4b95a3ddd3190eb65e2dcfdf52d2c7def",
-      "reader_lines": 1243,
-      "summary": "5 internal workflow fields removed"
+      "reader_sha256": "0cb2ec9ff5bfdb94b4a888c496a2079e7921565160480397086dafe4ad2213e3",
+      "reader_lines": 1237,
+      "summary": "11 internal workflow fields removed"
     },
     {
       "path": "BrocardFactorial/receipt.json",
       "source_sha256": "17f9c5788026557802cafd066300f8916984ac1c1e66b897f18a9cb64c95b278",
       "source_lines": 4631,
-      "reader_sha256": "da7b87841cdb923f05ac4099af6de33e741f32dd01f39ce9accca113b75c53d1",
-      "reader_lines": 4626,
-      "summary": "5 internal workflow fields removed"
+      "reader_sha256": "8d0d80114aa03281109d4f60db3a3c8545b0f21f9165d969d36eda6666d66262",
+      "reader_lines": 4622,
+      "summary": "9 internal workflow fields removed"
     },
     {
       "path": "README.md",
@@ -40,14 +40,6 @@
       "source_lines": 96,
       "reader_sha256": "465724dce747a90d94a0bd6a67ba458c4c560e3a7c035b2573d979d315b0e22a",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
-    },
-    {
-      "path": "swh-archive.json",
-      "source_sha256": "96f94d492e26e7d393fb22ab7a00efd793a84354839b2a512c397c9dcfc83bcc",
-      "source_lines": 8,
-      "reader_sha256": "5cd8bbe53c153e1a2b9adddc892d651462028fa8bb33d53df59285371269a66f",
-      "reader_lines": 8,
       "summary": "1 internal workflow field removed"
     }
   ]
