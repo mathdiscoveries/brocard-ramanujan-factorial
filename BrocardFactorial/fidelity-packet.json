@@ -1,0 +1,846 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.BrocardConjectureGivenSieve",
+      "type": "Prop",
+      "value": "BrocardFactorial.NoBrownInInterval 7 160504 → ∀ (n m : ℕ), 7 < n → ¬BrocardFactorial.IsBrownPair n m"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.BrocardNoSolutionGe160505",
+      "type": "Prop",
+      "value": "∀ (n m : ℕ), 160505 ≤ n → ¬BrocardFactorial.IsBrownPair n m"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.IsBrownPair",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (n m : ℕ) => n.factorial + 1 = m ^ 2"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ",
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "BrocardFactorial.IsClearedBy",
+      "type": "ℕ → ℚ → Prop",
+      "value": "fun (d : ℕ) (q : ℚ) => ∃ (c : ℤ), ↑d * q = ↑c",
+      "value_typed": "fun (d : ℕ) (q : ℚ) => ∃ (c : ℤ), (↑d : ℚ) * q = (↑c : ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.NoBrownInInterval",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (lo hi : ℕ) => ∀ (n m : ℕ), lo < n → n ≤ hi → ¬BrocardFactorial.IsBrownPair n m"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.PolyClearedBy",
+      "type": "ℕ → Polynomial ℚ → Prop",
+      "value": "fun (d : ℕ) (P : Polynomial ℚ) => ∀ (i : ℕ), BrocardFactorial.IsClearedBy d (P.coeff i)",
+      "value_typed": "fun (d : ℕ) (P : Polynomial ℚ) => ∀ (i : ℕ), BrocardFactorial.IsClearedBy d ((P.coeff : ℕ → ℚ) i)"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.PolyPosShift",
+      "type": "Polynomial ℤ → ℤ → Prop",
+      "value": "fun (P : Polynomial ℤ) (X0 : ℤ) =>\n  0 < (P.comp (Polynomial.X + Polynomial.C X0)).coeff 0 ∧\n    ∀ (i : ℕ), 0 ≤ (P.comp (Polynomial.X + Polynomial.C X0)).coeff i",
+      "value_typed": "fun (P : Polynomial ℤ) (X0 : ℤ) =>\n  0 < ((P.comp (Polynomial.X + (Polynomial.C : ℤ → Polynomial ℤ) X0)).coeff : ℕ → ℤ) 0 ∧\n    ∀ (i : ℕ), 0 ≤ ((P.comp (Polynomial.X + (Polynomial.C : ℤ → Polynomial ℤ) X0)).coeff : ℕ → ℤ) i"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.WeakABC",
+      "type": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "value": "fun (K_num K_den p_eps q_eps : ℕ) =>\n  ∀ (a b c : ℕ),\n    0 < a →\n      0 < b →\n        a + b = c →\n          a.Coprime b → (K_den * c) ^ q_eps < K_num ^ q_eps * BrocardFactorial.radical (a * b * c) ^ (q_eps + p_eps)"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.WeakABCConjectureFails",
+      "type": "Prop",
+      "value": "∀ (K_num K_den p_eps q_eps : ℕ),\n  1 ≤ K_num → 1 ≤ K_den → 1 ≤ p_eps → p_eps < q_eps → ¬BrocardFactorial.WeakABC K_num K_den p_eps q_eps"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.binDigitSum",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => (Nat.digits 2 n).sum"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "BrocardFactorial.brocardDelta",
+      "type": "ℕ → Polynomial ℤ",
+      "value": "fun (r : ℕ) =>\n  BrocardFactorial.laurentIntPoly r ^ 2 -\n    Polynomial.C (↑(BrocardFactorial.laurentDenom r) ^ 2) * BrocardFactorial.brocardPoly (2 * r)",
+      "value_typed": "fun (r : ℕ) =>\n  BrocardFactorial.laurentIntPoly r ^ 2 -\n    (Polynomial.C : ℤ → Polynomial ℤ) ((↑(BrocardFactorial.laurentDenom r) : ℤ) ^ 2) *\n      BrocardFactorial.brocardPoly (2 * r)"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.brocardPoly",
+      "type": "ℕ → Polynomial ℤ",
+      "value": "fun (k : ℕ) => BrocardFactorial.brocardProd k + 1"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.brocardPolyQ",
+      "type": "ℕ → Polynomial ℚ",
+      "value": "fun (k : ℕ) => BrocardFactorial.brocardProdQ k + 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "BrocardFactorial.brocardProd",
+      "type": "ℕ → Polynomial ℤ",
+      "value": "fun (k : ℕ) => ∏ j ∈ Finset.Icc 1 k, (Polynomial.X + Polynomial.C ↑j)",
+      "value_typed": "fun (k : ℕ) => ∏ j ∈ Finset.Icc 1 k, (Polynomial.X + (Polynomial.C : ℤ → Polynomial ℤ) (↑j : ℤ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "BrocardFactorial.brocardProdQ",
+      "type": "ℕ → Polynomial ℚ",
+      "value": "fun (k : ℕ) => ∏ j ∈ Finset.Icc 1 k, (Polynomial.X + Polynomial.C ↑j)",
+      "value_typed": "fun (k : ℕ) => ∏ j ∈ Finset.Icc 1 k, (Polynomial.X + (Polynomial.C : ℚ → Polynomial ℚ) (↑j : ℚ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "BrocardFactorial.brocardRevPolyQ",
+      "type": "ℕ → Polynomial ℚ",
+      "value": "fun (k : ℕ) => ∏ j ∈ Finset.Icc 1 k, (1 + Polynomial.C ↑j * Polynomial.X)",
+      "value_typed": "fun (k : ℕ) => ∏ j ∈ Finset.Icc 1 k, (1 + (Polynomial.C : ℚ → Polynomial ℚ) (↑j : ℚ) * Polynomial.X)"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.laurentDenom",
+      "type": "ℕ → ℕ",
+      "value": "fun (r : ℕ) => (Finset.range (r + 1)).lcm fun (i : ℕ) => ((BrocardFactorial.laurentTrunc r).coeff i).den",
+      "value_typed": "fun (r : ℕ) => (Finset.range (r + 1)).lcm fun (i : ℕ) => (((BrocardFactorial.laurentTrunc r).coeff : ℕ → ℚ) i).den"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.laurentDenomFormula",
+      "type": "ℕ → ℕ",
+      "value": "fun (r : ℕ) =>\n  if r % 4 = 0 then 1\n  else if r % 4 = 2 then 2 ^ padicValNat 2 (r / 2).factorial else 2 ^ (2 * r - BrocardFactorial.binDigitSum r)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "BrocardFactorial.laurentIntPoly",
+      "type": "ℕ → Polynomial ℤ",
+      "value": "fun (r : ℕ) =>\n  ∑ i ∈ Finset.range (r + 1),\n    Polynomial.C\n        (((BrocardFactorial.laurentTrunc r).coeff i).num *\n          ↑(BrocardFactorial.laurentDenom r / ((BrocardFactorial.laurentTrunc r).coeff i).den)) *\n      Polynomial.X ^ i",
+      "value_typed": "fun (r : ℕ) =>\n  ∑ i ∈ Finset.range (r + 1),\n    (Polynomial.C : ℤ → Polynomial ℤ)\n        ((((BrocardFactorial.laurentTrunc r).coeff : ℕ → ℚ) i).num *\n          (↑(BrocardFactorial.laurentDenom r / (((BrocardFactorial.laurentTrunc r).coeff : ℕ → ℚ) i).den) : ℤ)) *\n      Polynomial.X ^ i"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.laurentSeries",
+      "type": "ℕ → PowerSeries ℚ",
+      "value": "fun (r : ℕ) =>\n  PowerSeries.subst (↑(BrocardFactorial.brocardRevPolyQ (2 * r)) - 1) (PowerSeries.binomialSeries ℚ (1 / 2))",
+      "value_typed": "fun (r : ℕ) =>\n  PowerSeries.subst ((↑(BrocardFactorial.brocardRevPolyQ (2 * r)) : PowerSeries ℚ) - 1)\n    (PowerSeries.binomialSeries ℚ (1 / 2))"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.laurentTrunc",
+      "type": "ℕ → Polynomial ℚ",
+      "value": "fun (r : ℕ) => BrocardFactorial.truncRev r (BrocardFactorial.laurentSeries r)"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.mulStride",
+      "type": "ℕ → ℕ",
+      "value": "fun (i : ℕ) => 2 ^ (i / 2)"
+    },
+    {
+      "equations": [
+        {
+          "name": "BrocardFactorial.polyFwdDiff.eq_1",
+          "statement": "∀ (h : ℤ) (x : Polynomial ℤ), BrocardFactorial.polyFwdDiff h 0 x = x"
+        },
+        {
+          "name": "BrocardFactorial.polyFwdDiff.eq_2",
+          "statement": "∀ (h : ℤ) (x : Polynomial ℤ) (k : ℕ), BrocardFactorial.polyFwdDiff h k.succ x = BrocardFactorial.polyFwdDiffStep h (BrocardFactorial.polyFwdDiff h k x)"
+        }
+      ],
+      "kind": "def",
+      "name": "BrocardFactorial.polyFwdDiff",
+      "type": "ℤ → ℕ → Polynomial ℤ → Polynomial ℤ",
+      "value": "fun (h : ℤ) (x : ℕ) (x_1 : Polynomial ℤ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => Polynomial ℤ → Polynomial ℤ) x (BrocardFactorial.polyFwdDiff._f h) x_1"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.polyFwdDiffStep",
+      "type": "ℤ → Polynomial ℤ → Polynomial ℤ",
+      "value": "fun (h : ℤ) (P : Polynomial ℤ) => P.comp (Polynomial.X + Polynomial.C h) - P",
+      "value_typed": "fun (h : ℤ) (P : Polynomial ℤ) => P.comp (Polynomial.X + (Polynomial.C : ℤ → Polynomial ℤ) h) - P"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.primorial",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => ∏ p ∈ Finset.Icc 1 n with Nat.Prime p, p"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.radical",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => ∏ p ∈ n.primeFactors, p"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.ringStride",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (N i : ℕ) => if i < 3 * (Nat.log 2 (Nat.log 2 N + 1) + 1) then 1 else min N.sqrt (2 ^ (2 * i / 3))"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.sharedCheckpointMulPassCost",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (N B survivors : ℕ) => N / B + 1 + B ^ 2 + survivors * B"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.sharedCheckpointRingPassCost",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (N B survivors : ℕ) => if B ≤ 1 then N else (N / B + B) * (Nat.log 2 B + 1) ^ 2 + survivors * B"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.truncRev",
+      "type": "ℕ → PowerSeries ℚ → Polynomial ℚ",
+      "value": "fun (r : ℕ) (S : PowerSeries ℚ) =>\n  ∑ t ∈ Finset.range (r + 1), Polynomial.C ((PowerSeries.coeff t) S) * Polynomial.X ^ (r - t)",
+      "value_typed": "fun (r : ℕ) (S : PowerSeries ℚ) =>\n  ∑ t ∈ Finset.range (r + 1),\n    (Polynomial.C : ℚ → Polynomial ℚ) ((PowerSeries.coeff t : PowerSeries ℚ → ℚ) S) * Polynomial.X ^ (r - t)"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.twoRegimePassCost",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (N survivors : ℕ) => min N (survivors * N.sqrt)"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.twoRegimeTotalCost",
+      "type": "ℕ → ℕ → (ℕ → ℕ) → ℕ",
+      "value": "fun (N K : ℕ) (S : ℕ → ℕ) => ∑ i ∈ Finset.range K, BrocardFactorial.twoRegimePassCost N (S i)"
+    },
+    {
+      "kind": "def",
+      "name": "BrocardFactorial.weakABCCutoff",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (u K_num p_eps q_eps : ℕ) =>\n  have d := q_eps - p_eps;\n  have e1 := (4 * (q_eps + p_eps) + d - 1) / d;\n  have e2 := (8 * q_eps + d - 1) / d;\n  max u (max 2 (2 * 3 ^ e1 * (u * K_num) ^ e2))"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "BrocardFactorial.laurentDenomFormula",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.laurentDenomFormula",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.laurentDenomFormula",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "BrocardFactorial.laurentDenom_odd",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "BrocardFactorial.laurentIntPoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.laurentSeries",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.laurentTrunc_natDegree",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "BrocardFactorial.laurentTrunc_unique",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BrocardFactorial.laurentTrunc_unique",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "BrocardFactorial.mulStride",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.ringStride",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.ringStride",
+      "details": [
+        "Nat.log",
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BrocardFactorial.sharedCheckpointMulPassCost",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.sharedCheckpointRingPassCost",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.sharedCheckpointRingPassCost",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BrocardFactorial.theorem_1_3_delta_natDegree_le",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BrocardFactorial.theorem_1_3_delta_natDegree_le",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "BrocardFactorial.theorem_2_2_two_adic_absorption",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "BrocardFactorial.theorem_2_2_two_adic_absorption_finset",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BrocardFactorial.theorem_3_2_two_regime_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.theorem_3_2_two_regime_lower_bound",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BrocardFactorial.truncRev",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "BrocardFactorial.twoRegimePassCost",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BrocardFactorial.weakABCCutoff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BrocardFactorial.weakABCCutoff",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "BrocardFactorial.abs_sq_sub_sq_ge",
+      "statement": "∀ {X Y : ℤ}, 1 ≤ X → 0 ≤ Y → X ≠ Y → 2 * X - 1 ≤ |X ^ 2 - Y ^ 2|",
+      "statement_sha256": "e19312b09f0c801beca6ab2c78294959eef4192e5b57bcd5c89fadca783e0e4d"
+    },
+    {
+      "name": "BrocardFactorial.brown_five",
+      "statement": "BrocardFactorial.IsBrownPair 5 11",
+      "statement_sha256": "dfd4ebd03d6a3dd9266fa7bf15aa5e28b6717ad8092813887f7ffab87082eade"
+    },
+    {
+      "name": "BrocardFactorial.brown_four",
+      "statement": "BrocardFactorial.IsBrownPair 4 5",
+      "statement_sha256": "fb2c23362b401d4cf4c70de5136e884e10065df44d9c6b39c2c991d25ba51630"
+    },
+    {
+      "name": "BrocardFactorial.brown_seven",
+      "statement": "BrocardFactorial.IsBrownPair 7 71",
+      "statement_sha256": "3e3fbb3e6b549907518ffe97105e334b2365061d6dfc5d8b139479edaa7d3348"
+    },
+    {
+      "name": "BrocardFactorial.brown_six_at_neg_eight",
+      "statement": "Polynomial.eval (-8) (BrocardFactorial.brocardPoly 6) = 71 ^ 2",
+      "statement_sha256": "f43ca612c7bfb4fff9d48b2e59955b6a6fcd2996a179952e608ead07e4e8b7a0"
+    },
+    {
+      "name": "BrocardFactorial.brown_six_at_one",
+      "statement": "Polynomial.eval 1 (BrocardFactorial.brocardPoly 6) = 71 ^ 2",
+      "statement_sha256": "a6ce75f925d60bcbbe01ef50181fac45eedc071e79d11e8c169476ccf1c5fe5c"
+    },
+    {
+      "name": "BrocardFactorial.euler_k4_identity",
+      "statement": "BrocardFactorial.brocardPoly 4 = (Polynomial.X ^ 2 + Polynomial.C 5 * Polynomial.X + Polynomial.C 5) ^ 2",
+      "statement_sha256": "0300f0205bc7377da24439ad83f039354eff7348cc842a9e00084babe1bdd962",
+      "statement_typed": "BrocardFactorial.brocardPoly 4 = (Polynomial.X ^ 2 + (Polynomial.C : ℤ → Polynomial ℤ) 5 * Polynomial.X + (Polynomial.C : ℤ → Polynomial ℤ) 5) ^ 2"
+    },
+    {
+      "name": "BrocardFactorial.exists_int_poly_laurentTrunc_four_mul",
+      "statement": "∀ (s : ℕ), ∃ (P : Polynomial ℤ), Polynomial.map (Int.castRingHom ℚ) P = BrocardFactorial.laurentTrunc (4 * s)",
+      "statement_sha256": "6f04d325b324aa21ef47e6e9b2b721a8eb485d7f74b0fff8e4fe75c348368da8"
+    },
+    {
+      "name": "BrocardFactorial.factorial_gt_59049_pow_base",
+      "statement": "59049 ^ 160505 < Nat.factorial 160505",
+      "statement_sha256": "ce52564b15ebfc6b69689247564dfb3912cef85e13ea89a7f405163f5d37081d"
+    },
+    {
+      "name": "BrocardFactorial.factorial_gt_three_pow_ten_mul",
+      "statement": "∀ {n : ℕ}, 160505 ≤ n → 3 ^ (10 * n) < n.factorial",
+      "statement_sha256": "d7361f26759f535548d49e9aba423664829fd31b407041a74bff25dde1ca55c0"
+    },
+    {
+      "name": "BrocardFactorial.factorial_gt_three_pow_ten_mul_iff",
+      "statement": "∀ (n : ℕ), 3 ^ (10 * n) < n.factorial ↔ 160505 ≤ n",
+      "statement_sha256": "279b016f861b222f96704f77b2b15b30749e8f9cdb72d94bed173fd55717fd37"
+    },
+    {
+      "name": "BrocardFactorial.factorial_lt_59049_pow_pred",
+      "statement": "Nat.factorial 160504 < 59049 ^ 160504",
+      "statement_sha256": "663b82daf741f63e212aabfdad0f1869b49c80e99cacba077968b2d25273e251"
+    },
+    {
+      "name": "BrocardFactorial.laurentDenom_le_of_polyClearedBy",
+      "statement": "∀ {r d : ℕ}, 0 < d → BrocardFactorial.PolyClearedBy d (BrocardFactorial.laurentTrunc r) → BrocardFactorial.laurentDenom r ≤ d",
+      "statement_sha256": "f17d18b1f42fca763320f8dc68555f571b9a97c267989612c91c3860122b4cdd"
+    },
+    {
+      "name": "BrocardFactorial.laurentDenom_mod_four_eq_two",
+      "statement": "∀ (s : ℕ), BrocardFactorial.laurentDenom (4 * s + 2) = 2 ^ padicValNat 2 (2 * s + 1).factorial",
+      "statement_sha256": "67f7055c690c190f7316158a47f26a51164129f183d88efe2a0e2c2688800f14"
+    },
+    {
+      "name": "BrocardFactorial.laurentDenom_mod_four_eq_zero",
+      "statement": "∀ (s : ℕ), BrocardFactorial.laurentDenom (4 * s) = 1",
+      "statement_sha256": "b288adb3b75ce3ed5b8a1e07601b10285ed4c49ff58f3a66bfa0ba5ebab2ad49"
+    },
+    {
+      "name": "BrocardFactorial.laurentDenom_odd",
+      "statement": "∀ (m : ℕ), BrocardFactorial.laurentDenom (2 * m + 1) = 2 ^ (2 * (2 * m + 1) - BrocardFactorial.binDigitSum (2 * m + 1))",
+      "statement_sha256": "0fb869f01284738e083977ef46cfb77f83e421557f1e949d4912a501dd1d516e"
+    },
+    {
+      "name": "BrocardFactorial.laurentDenom_pos",
+      "statement": "∀ (r : ℕ), 0 < BrocardFactorial.laurentDenom r",
+      "statement_sha256": "48f58aaa881f3af34cb01167d40a7a9b2080fea47b3e3aa7339c06c9eb01af12"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "BrocardFactorial.laurentIntPoly_map",
+      "statement": "∀ (r : ℕ), Polynomial.map (Int.castRingHom ℚ) (BrocardFactorial.laurentIntPoly r) = Polynomial.C ↑(BrocardFactorial.laurentDenom r) * BrocardFactorial.laurentTrunc r",
+      "statement_sha256": "a9c9b8ef92ac9035494dfdb06fad122f5759ee57e0c527c0b55baf893d989105",
+      "statement_typed": "∀ (r : ℕ), Polynomial.map (Int.castRingHom ℚ) (BrocardFactorial.laurentIntPoly r) = (Polynomial.C : ℚ → Polynomial ℚ) (↑(BrocardFactorial.laurentDenom r) : ℚ) * BrocardFactorial.laurentTrunc r"
+    },
+    {
+      "name": "BrocardFactorial.laurentTrunc_monic",
+      "statement": "∀ (r : ℕ), (BrocardFactorial.laurentTrunc r).Monic",
+      "statement_sha256": "941b1e8c3a95b0b6f68b42af9fa603f25a755eea5ff384dbbdf55f386cc8bd0e"
+    },
+    {
+      "name": "BrocardFactorial.laurentTrunc_natDegree",
+      "statement": "∀ (r : ℕ), (BrocardFactorial.laurentTrunc r).natDegree = r",
+      "statement_sha256": "8387759b4a00cf850a7b5f3807fc6c27dfdf5817ce4425eb87b3ac5f370949e9"
+    },
+    {
+      "name": "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le",
+      "statement": "∀ {r : ℕ}, 1 ≤ r → (BrocardFactorial.laurentTrunc r ^ 2 - BrocardFactorial.brocardPolyQ (2 * r)).natDegree ≤ r - 1",
+      "statement_sha256": "38a18e7df99fc7aec12beb283e75b8a14e5c9acbe76ff26ab55660199ae4df1d"
+    },
+    {
+      "name": "BrocardFactorial.laurentTrunc_unique",
+      "statement": "∀ {r : ℕ}, 1 ≤ r → ∀ {P : Polynomial ℚ}, P.Monic → P.natDegree = r → (P ^ 2 - BrocardFactorial.brocardPolyQ (2 * r)).natDegree ≤ r - 1 → P = BrocardFactorial.laurentTrunc r",
+      "statement_sha256": "e6a576110cbedb85857eba73dac2d1f56a18c0c673942bdc798db63d1699aa89"
+    },
+    {
+      "name": "BrocardFactorial.no_brown_solutions_8_to_161000",
+      "statement": "BrocardFactorial.NoBrownInInterval 7 161000",
+      "statement_sha256": "521ceb31d2bc736be16c2ccbacd908bc8fbdd6c211af6cbe46d103c60ce768fa"
+    },
+    {
+      "name": "BrocardFactorial.polyClearedBy_laurentTrunc_iff",
+      "statement": "∀ (r d : ℕ), BrocardFactorial.PolyClearedBy d (BrocardFactorial.laurentTrunc r) ↔ BrocardFactorial.laurentDenom r ∣ d",
+      "statement_sha256": "db0bedb59aea949943df21e519d670078295c397f393f52a9141a373d7a2d1c5"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_1_isSquare_brocardPolyQ_iff",
+      "statement": "∀ {k : ℕ}, 1 ≤ k → (IsSquare (BrocardFactorial.brocardPolyQ k) ↔ k = 4)",
+      "statement_sha256": "54a9b59118d6e6beb000b1c98fa7d82c0f3f0d0372fbe59e4662f0524c38abac"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_1_isSquare_brocardPoly_iff",
+      "statement": "∀ {k : ℕ}, 1 ≤ k → (IsSquare (BrocardFactorial.brocardPoly k) ↔ k = 4)",
+      "statement_sha256": "832dc0ad437c52e29b6c10734fec01183c976f0408918073079b0d3981430f62"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_2_laurent_denom_trichotomy",
+      "statement": "∀ (r : ℕ), BrocardFactorial.laurentDenom r = BrocardFactorial.laurentDenomFormula r",
+      "statement_sha256": "c9b87b5263c8826908e894669c81595b4b683d352c66961529dc61e8a01de9bd"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_3_delta_natDegree_le",
+      "statement": "∀ {r : ℕ}, 1 ≤ r → (BrocardFactorial.brocardDelta r).natDegree ≤ r - 1",
+      "statement_sha256": "7e9eb3b8ee79545bb258b86f9a7b8cbe6293d1b046c1b63dfa11dc601cbd6ba5"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_3_delta_ne_zero",
+      "statement": "∀ {r : ℕ}, 1 ≤ r → r ≠ 2 → BrocardFactorial.brocardDelta r ≠ 0",
+      "statement_sha256": "2f2c64fa5924cd1e3d08ec62d67150e04ab35e60b45b326338452f70fb5ecd2e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion",
+      "statement": "∀ {k : ℕ}, Even k → ∀ {D X0 σ : ℤ}, 1 ≤ D → σ = 1 ∨ σ = -1 → ∀ {A_int Δ : Polynomial ℤ}, A_int ^ 2 - Polynomial.C (D ^ 2) * BrocardFactorial.brocardPoly k = Δ → BrocardFactorial.PolyPosShift A_int X0 → BrocardFactorial.PolyPosShift (Polynomial.C σ * Δ) X0 → BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 - Polynomial.C σ * Δ) X0 → ∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly k) = y ^ 2 → -↑k - X0 ≤ x ∧ x < X0",
+      "statement_sha256": "d288c747344c2e073d42ef6d4ec262fbbbf3e926b715176e5ef223a79b6d50f3",
+      "statement_typed": "∀ {k : ℕ}, Even k → ∀ {D X0 σ : ℤ}, 1 ≤ D → σ = 1 ∨ σ = -1 → ∀ {A_int Δ : Polynomial ℤ}, A_int ^ 2 - (Polynomial.C : ℤ → Polynomial ℤ) (D ^ 2) * BrocardFactorial.brocardPoly k = Δ → BrocardFactorial.PolyPosShift A_int X0 → BrocardFactorial.PolyPosShift ((Polynomial.C : ℤ → Polynomial ℤ) σ * Δ) X0 → BrocardFactorial.PolyPosShift ((Polynomial.C : ℤ → Polynomial ℤ) 2 * A_int - 1 - (Polynomial.C : ℤ → Polynomial ℤ) σ * Δ) X0 → ∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly k) = y ^ 2 → -(↑k : ℤ) - X0 ≤ x ∧ x < X0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion_both",
+      "statement": "∀ {k : ℕ}, Even k → ∀ {D X0 σ : ℤ}, 1 ≤ D → σ = 1 ∨ σ = -1 → ∀ {A_int Δ : Polynomial ℤ}, A_int ^ 2 - Polynomial.C (D ^ 2) * BrocardFactorial.brocardPoly k = Δ → BrocardFactorial.PolyPosShift A_int X0 → BrocardFactorial.PolyPosShift (Polynomial.C σ * Δ) X0 → BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 - Δ) X0 → BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 + Δ) X0 → ∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly k) = y ^ 2 → -↑k - X0 ≤ x ∧ x < X0",
+      "statement_sha256": "ee2b764920335ecd93822a15ccd507931a95c722230e2677f65d7fb85dc608c5",
+      "statement_typed": "∀ {k : ℕ}, Even k → ∀ {D X0 σ : ℤ}, 1 ≤ D → σ = 1 ∨ σ = -1 → ∀ {A_int Δ : Polynomial ℤ}, A_int ^ 2 - (Polynomial.C : ℤ → Polynomial ℤ) (D ^ 2) * BrocardFactorial.brocardPoly k = Δ → BrocardFactorial.PolyPosShift A_int X0 → BrocardFactorial.PolyPosShift ((Polynomial.C : ℤ → Polynomial ℤ) σ * Δ) X0 → BrocardFactorial.PolyPosShift ((Polynomial.C : ℤ → Polynomial ℤ) 2 * A_int - 1 - Δ) X0 → BrocardFactorial.PolyPosShift ((Polynomial.C : ℤ → Polynomial ℤ) 2 * A_int - 1 + Δ) X0 → ∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly k) = y ^ 2 → -(↑k : ℤ) - X0 ≤ x ∧ x < X0"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_3_solutions_k10",
+      "statement": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 10) = y ^ 2 ↔ (-10 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "statement_sha256": "b7ce8893f364125f4e4395679e19dbcbcb11c5af13c2ced24dc48d61749e5058"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_3_solutions_k12",
+      "statement": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 12) = y ^ 2 ↔ (-12 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "statement_sha256": "97347a04bd36195eb9e37d0afde2d74fd61ddd79b44621f89f5cfe33560e52f9"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_3_solutions_k14",
+      "statement": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 14) = y ^ 2 ↔ (-14 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "statement_sha256": "1f2c035420206cfb35aa053b702b6017d7e86044c597fd1c4950a3529005a69a"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_3_solutions_k16",
+      "statement": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 16) = y ^ 2 ↔ (-16 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "statement_sha256": "2ea7e9bde1f389d2e931c7f0a11d8826ab65d5124113de2c8906e6364707f54b"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_3_solutions_k2",
+      "statement": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 2) = y ^ 2 ↔ (x = -2 ∨ x = -1) ∧ (y = 1 ∨ y = -1)",
+      "statement_sha256": "dd5efc667110876e678ec89c0fb906b54f0c1a9978708003ab39b17facb0c1f3"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_3_solutions_k20",
+      "statement": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 20) = y ^ 2 ↔ (-20 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "statement_sha256": "04934387818c50e3a5b63675ab4a2eea59924604286e9c70aaf66cee781f66e6"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_3_solutions_k24",
+      "statement": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 24) = y ^ 2 ↔ (-24 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "statement_sha256": "b6306de5ed36bc3ec8f59c14ac529f6d2a4aefaa0c14e0572c952df9a9f82d02"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_3_solutions_k4",
+      "statement": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 4) = y ^ 2 ↔ y = x ^ 2 + 5 * x + 5 ∨ y = -(x ^ 2 + 5 * x + 5)",
+      "statement_sha256": "a2d52ec66e2fe80fe7819ed970139b0d506fdcaebad72275e3e1276f45a2bfea"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_3_solutions_k6",
+      "statement": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 6) = y ^ 2 ↔ (-6 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1) ∨ (x = 1 ∨ x = -8) ∧ (y = 71 ∨ y = -71)",
+      "statement_sha256": "86858e01e693e5b183fbac3e433f28d7a5293fcdbe2983dd29da778396c53263"
+    },
+    {
+      "name": "BrocardFactorial.theorem_1_3_solutions_k8",
+      "statement": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 8) = y ^ 2 ↔ (-8 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "statement_sha256": "8648a8de5db1f6fdb3c0d80e18909d5fc199c5b987af95e5575573e312f1b9e6"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ZMod p",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "BrocardFactorial.theorem_2_1_exists_odd_prime_nonresidue",
+      "statement": "∀ {A : ℤ}, A ≠ 0 → ¬IsSquare A → ∃ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p < 8 * A.natAbs ∧ ¬↑p ∣ A ∧ jacobiSym A p = -1 ∧ ¬IsSquare ↑A",
+      "statement_sha256": "d5c855e86ad9d431c94666cc9cb10c28e3559b49e9498b6eec41189dbc87d478",
+      "statement_typed": "∀ {A : ℤ}, A ≠ 0 → ¬IsSquare A → ∃ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p < 8 * A.natAbs ∧ ¬(↑p : ℤ) ∣ A ∧ jacobiSym A p = -1 ∧ ¬IsSquare (↑A : ZMod p)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "BrocardFactorial.theorem_2_1_no_factorial_shift_solution",
+      "statement": "∀ {A : ℤ}, A ≠ 0 → ¬IsSquare A → ∃ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p < 8 * A.natAbs ∧ ¬↑p ∣ A ∧ jacobiSym A p = -1 ∧ ∀ (n : ℕ), p ≤ n → ∀ (m : ℤ), ↑n.factorial + A ≠ m ^ 2",
+      "statement_sha256": "44798acd84f66a55e33d5a5e72fc5f52f06bd0ee91bf51f1cfd31a68264a385d",
+      "statement_typed": "∀ {A : ℤ}, A ≠ 0 → ¬IsSquare A → ∃ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p < 8 * A.natAbs ∧ ¬(↑p : ℤ) ∣ A ∧ jacobiSym A p = -1 ∧ ∀ (n : ℕ), p ≤ n → ∀ (m : ℤ), (↑n.factorial : ℤ) + A ≠ m ^ 2"
+    },
+    {
+      "name": "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff",
+      "statement": "∀ {u K_num K_den p_eps q_eps : ℕ}, 1 ≤ u → 1 ≤ K_num → 1 ≤ K_den → 1 ≤ p_eps → p_eps < q_eps → BrocardFactorial.WeakABC K_num K_den p_eps q_eps → ∀ {n m : ℕ}, n.factorial + u ^ 2 = m ^ 2 → n < BrocardFactorial.weakABCCutoff u K_num p_eps q_eps",
+      "statement_sha256": "f157748587f774684bf4ec489435186b7baf07eb4635d664eac19ab6fe186666"
+    },
+    {
+      "name": "BrocardFactorial.theorem_2_2_primorial_lt_three_pow",
+      "statement": "∀ (n : ℕ), 1 ≤ n → BrocardFactorial.primorial n < 3 ^ n",
+      "statement_sha256": "bff4cfd2c6f26e194fad7bc19e4f65a9e9709a2f3145069421e2920ae409e24e"
+    },
+    {
+      "name": "BrocardFactorial.theorem_2_2_two_adic_absorption",
+      "statement": "∀ {n u m : ℕ}, 1 ≤ u → n.factorial + u ^ 2 = m ^ 2 → 2 * padicValNat 2 u + 3 ≤ n - BrocardFactorial.binDigitSum n → padicValNat 2 (m - u) = padicValNat 2 u + 1 ∧ padicValNat 2 (m + u) = n - BrocardFactorial.binDigitSum n - padicValNat 2 u - 1 ∨ padicValNat 2 (m + u) = padicValNat 2 u + 1 ∧ padicValNat 2 (m - u) = n - BrocardFactorial.binDigitSum n - padicValNat 2 u - 1",
+      "statement_sha256": "77401c4bc4394d91ce2e6c4b5d6638c73879aa9a7740d86e334a4ef2f3947bbf"
+    },
+    {
+      "name": "BrocardFactorial.theorem_2_2_two_adic_absorption_finset",
+      "statement": "∀ {n u m : ℕ}, 1 ≤ u → n.factorial + u ^ 2 = m ^ 2 → 2 * padicValNat 2 u + 3 ≤ n - BrocardFactorial.binDigitSum n → {padicValNat 2 (m - u), padicValNat 2 (m + u)} = {padicValNat 2 u + 1, n - BrocardFactorial.binDigitSum n - padicValNat 2 u - 1}",
+      "statement_sha256": "b055d7fa1d6b1d461a0c72709abbb403140cdf0fff90f519b2794872f5e5940d"
+    },
+    {
+      "name": "BrocardFactorial.theorem_2_3_of_noBrownInInterval",
+      "statement": "∀ {N : ℕ}, 160504 ≤ N → BrocardFactorial.NoBrownInInterval 7 N → ∀ {n m : ℕ}, 7 < n → BrocardFactorial.IsBrownPair n m → 160505 ≤ n ∧ BrocardFactorial.radical (n.factorial * 1 * m ^ 2) ^ 5 < (m ^ 2) ^ 3",
+      "statement_sha256": "9f0a8c4f6b220442edbdb443c8cbc6a4244e8e7e0204a930a43df511d6be2e11"
+    },
+    {
+      "name": "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge",
+      "statement": "∀ {n m : ℕ}, 160505 ≤ n → BrocardFactorial.IsBrownPair n m → n.factorial.Coprime 1 ∧ BrocardFactorial.radical (n.factorial * 1 * m ^ 2) ^ 5 < (m ^ 2) ^ 3",
+      "statement_sha256": "d2b1193f35ee15f6f503fb7229ae087449bf00b5c59a3d5c092f90d6a060aa89"
+    },
+    {
+      "name": "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional",
+      "statement": "∀ {n m : ℕ}, 7 < n → BrocardFactorial.IsBrownPair n m → 160505 ≤ n ∧ BrocardFactorial.radical (n.factorial * 1 * m ^ 2) ^ 5 < (m ^ 2) ^ 3",
+      "statement_sha256": "f8fecc4bf94a95f713142cd18b17d04c1dff298690a674fbd94b9a0870ea3b49"
+    },
+    {
+      "name": "BrocardFactorial.theorem_2_3_reyssat_below_five_thirds",
+      "statement": "2 + 3 ^ 10 * 109 = 23 ^ 5 ∧ Nat.Coprime 2 (3 ^ 10 * 109) ∧ (23 ^ 5) ^ 3 < (2 * 3 * 109 * 23) ^ 5 ∧ 23 ^ 15 < 15042 ^ 5",
+      "statement_sha256": "754a7e1c5f7dd8324679cd80a54eb9dc5a8f00d46a8a71da7206189b50d8d352"
+    },
+    {
+      "name": "BrocardFactorial.theorem_2_3_reyssat_radical_below_five_thirds",
+      "statement": "2 + 3 ^ 10 * 109 = 23 ^ 5 ∧ Nat.Coprime 2 (3 ^ 10 * 109) ∧ (23 ^ 5) ^ 3 < BrocardFactorial.radical (2 * (3 ^ 10 * 109) * 23 ^ 5) ^ 5",
+      "statement_sha256": "68eb4aa8994302ff513acb2bda9fb06ad08c49050f7c90f0f2b5264ff33c7f46"
+    },
+    {
+      "name": "BrocardFactorial.theorem_2_3_reyssat_radical_eq",
+      "statement": "BrocardFactorial.radical (2 * (3 ^ 10 * 109) * 23 ^ 5) = 15042",
+      "statement_sha256": "a1b12e63a03bb480c6207bc940f7661caac0298e52d8b5b22b562e871cad7d90"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ_[p]",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ_[p]"
+      ],
+      "name": "BrocardFactorial.theorem_3_1_padic_and_real_solubility",
+      "statement": "∀ {n : ℕ}, 4 ≤ n → IsSquare ↑(n.factorial + 1) ∧ n.factorial + 1 ≡ 1 [MOD 8] ∧ ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], p ≤ n → IsSquare ↑(n.factorial + 1) ∧ IsSquare ↑(n.factorial + 1)",
+      "statement_sha256": "3271b1bb8e61f491e3b301f080bc16d4c27b5d8948dfd3176864b32d66b53e08",
+      "statement_typed": "∀ {n : ℕ}, 4 ≤ n → IsSquare (↑(n.factorial + 1) : ℝ) ∧ n.factorial + 1 ≡ 1 [MOD 8] ∧ ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], p ≤ n → IsSquare (↑(n.factorial + 1) : ℤ_[p]) ∧ IsSquare (↑(n.factorial + 1) : ℚ_[p])"
+    },
+    {
+      "name": "BrocardFactorial.theorem_3_1_universal_local_solubility",
+      "statement": "∀ {n : ℕ}, 4 ≤ n → (∀ (e : ℕ), ∃ (m : ℕ), m ^ 2 ≡ n.factorial + 1 [MOD 2 ^ e]) ∧ (∀ (p : ℕ), Nat.Prime p → p ≤ n → ∀ (e : ℕ), ∃ (m : ℕ), m ^ 2 ≡ n.factorial + 1 [MOD p ^ e]) ∧ ∀ (M : ℕ), 0 < M → (∀ p ∈ M.primeFactors, p ≤ n) → ∃ (m : ℕ), m ^ 2 ≡ n.factorial + 1 [MOD M]",
+      "statement_sha256": "6391cc5f59f1c67f76acb22ccf13631813f9268891fcd1eaa17c018d8de89e12"
+    },
+    {
+      "name": "BrocardFactorial.theorem_3_2_block_checkpoint_factorization",
+      "statement": "∀ (B q r : ℕ), (q * B + r).factorial = (q * B).factorial * ∏ j ∈ Finset.Icc 1 r, (q * B + j)",
+      "statement_sha256": "ca9467f99fd9fe80be8ec645eb03985a597a1ba6fe4bc0ee4a3525ec386f6f99"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "BrocardFactorial.theorem_3_2_checkpoint_step",
+      "statement": "∀ (B q : ℕ), ↑((q + 1) * B).factorial = ↑(q * B).factorial * Polynomial.eval (↑(q * B)) (BrocardFactorial.brocardProd B)",
+      "statement_sha256": "e62afcb6adb695effd1ce4570891246c9e25275ea0ae29e0f4985df3ff513e3f",
+      "statement_typed": "∀ (B q : ℕ), (↑((q + 1) * B).factorial : ℤ) = (↑(q * B).factorial : ℤ) * Polynomial.eval (↑(q * B) : ℤ) (BrocardFactorial.brocardProd B)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "BrocardFactorial.theorem_3_2_forward_diff_const",
+      "statement": "∀ (B : ℕ), BrocardFactorial.polyFwdDiff (↑B) B (BrocardFactorial.brocardProd B) = Polynomial.C (↑B.factorial * ↑B ^ B)",
+      "statement_sha256": "0f56d8b20e0b2029dddde368a4bf88be65bd6ff1fd88353bd44e309aadcad06b",
+      "statement_typed": "∀ (B : ℕ), BrocardFactorial.polyFwdDiff (↑B : ℤ) B (BrocardFactorial.brocardProd B) = (Polynomial.C : ℤ → Polynomial ℤ) ((↑B.factorial : ℤ) * (↑B : ℤ) ^ B)"
+    },
+    {
+      "name": "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops",
+      "statement": "∀ {N K : ℕ}, 1 ≤ N → K ≤ Nat.log 2 N + 1 → ∀ (S : ℕ → ℕ), (∀ i < K, S i ≤ N / 2 ^ i) → ∑ i ∈ Finset.range K, BrocardFactorial.sharedCheckpointMulPassCost N (BrocardFactorial.mulStride i) (S i) ≤ 12 * N",
+      "statement_sha256": "11cba9247b0130649deafb2538b177415afbcbd4c7e5ba6ee2f6cef137e5be21"
+    },
+    {
+      "name": "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops",
+      "statement": "∀ {N K : ℕ}, 1 ≤ N → K ≤ Nat.log 2 N + 1 → ∀ (S : ℕ → ℕ), (∀ i < K, S i ≤ N / 2 ^ i) → ∑ i ∈ Finset.range K, BrocardFactorial.sharedCheckpointRingPassCost N (BrocardFactorial.ringStride N i) (S i) ≤ 3 * N * (Nat.log 2 (Nat.log 2 N + 1) + 1) + 266 * N",
+      "statement_sha256": "6ac897fbc395f165ece5b393fb3b7b5d2f0e24a84f70575766163a144b416de4"
+    },
+    {
+      "name": "BrocardFactorial.theorem_3_2_sieve_prime_gt",
+      "statement": "∀ {n p e : ℕ}, 4 ≤ n → Nat.Prime p → (∀ (m : ℕ), ¬m ^ 2 ≡ n.factorial + 1 [MOD p ^ e]) → n < p",
+      "statement_sha256": "a77919edde827fa56c703679254da7ad85af146e6755bb7d77b94d55b9797891"
+    },
+    {
+      "name": "BrocardFactorial.theorem_3_2_two_regime_lower_bound",
+      "statement": "∀ {N K : ℕ}, 1 ≤ N → Nat.log 2 N / 2 ≤ K → ∀ (S : ℕ → ℕ), (∀ i < Nat.log 2 N / 2, N / 2 ^ i ≤ S i) → Nat.log 2 N / 2 * N ≤ BrocardFactorial.twoRegimeTotalCost N K S",
+      "statement_sha256": "91121947d361995b906afda68fee3bb8c0d74d92e45051b24e160ca8d003b43b"
+    },
+    {
+      "name": "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound",
+      "statement": "∀ (N K : ℕ) (S : ℕ → ℕ), (∀ i < K, S i ≤ N / 2 ^ i) → ∑ i ∈ Finset.Ico (Nat.log 2 N / 2 + 1) K, BrocardFactorial.twoRegimePassCost N (S i) ≤ 2 * N",
+      "statement_sha256": "fe85c7dcd08a8e1ba79cfb94f88c1334af7f8ed8db58ca121141edd6e5e04105"
+    }
+  ]
+}

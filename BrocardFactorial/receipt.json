@@ -1,0 +1,4626 @@
+{
+  "status": "PASS",
+  "pure_init_fast_path": false,
+  "verify_file": "BrocardFactorial/Verify.lean",
+  "declarations_verified": 233,
+  "axioms_stdout_sha256": "cecfd2367c3f15ff437ffe742cfc3cb1b2a06cef20a9ab564acc3f7a75c18a2a",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 122,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.brocardDelta",
+      "snippet": "(laurentIntPoly r) ^ 2 - Polynomial.C ((laurentDenom r : ℤ) ^ 2) * brocardPoly (2 * r)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 111,
+      "kind": "division_operator",
+      "declaration": "BrocardFactorial.laurentDenomFormula",
+      "snippet": "else if r % 4 = 2 then 2 ^ padicValNat 2 (r / 2).factorial",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "BrocardFactorial.laurentDenomFormula",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 112,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.laurentDenomFormula",
+      "snippet": "else 2 ^ (2 * r - binDigitSum r)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 274,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.laurentDenom_odd",
+      "snippet": "laurentDenom (2 * m + 1) = 2 ^ (2 * (2 * m + 1) - binDigitSum (2 * m + 1))",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 118,
+      "kind": "division_operator",
+      "declaration": "BrocardFactorial.laurentIntPoly",
+      "snippet": "((laurentDenom r / ((laurentTrunc r).coeff i).den : ℕ) : ℤ)) * Polynomial.X ^ i",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 98,
+      "kind": "division_operator",
+      "declaration": "BrocardFactorial.laurentSeries",
+      "snippet": "(PowerSeries.binomialSeries ℚ (1 / 2 : ℚ))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 97,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.laurentSeries",
+      "snippet": "PowerSeries.subst ((brocardRevPolyQ (2 * r) : PowerSeries ℚ) - 1)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 238,
+      "kind": "junk_value_api",
+      "declaration": "BrocardFactorial.laurentTrunc_natDegree",
+      "api": ".natDegree",
+      "snippet": "theorem laurentTrunc_natDegree (r : ℕ) : (laurentTrunc r).natDegree = r",
+      "details": [
+        ".natDegree",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 242,
+      "kind": "junk_value_api",
+      "declaration": "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le",
+      "api": ".natDegree",
+      "snippet": "((laurentTrunc r) ^ 2 - brocardPolyQ (2 * r)).natDegree ≤ r - 1",
+      "details": [
+        ".natDegree",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 242,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le",
+      "snippet": "((laurentTrunc r) ^ 2 - brocardPolyQ (2 * r)).natDegree ≤ r - 1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 246,
+      "kind": "junk_value_api",
+      "declaration": "BrocardFactorial.laurentTrunc_unique",
+      "api": ".natDegree",
+      "snippet": "(hmonic : P.Monic) (hdeg : P.natDegree = r)",
+      "details": [
+        ".natDegree",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 247,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.laurentTrunc_unique",
+      "snippet": "(hsub : (P ^ 2 - brocardPolyQ (2 * r)).natDegree ≤ r - 1) :",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 194,
+      "kind": "division_operator",
+      "declaration": "BrocardFactorial.mulStride",
+      "snippet": "2 ^ (i / 2)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 204,
+      "kind": "division_operator",
+      "declaration": "BrocardFactorial.ringStride",
+      "snippet": "else min (Nat.sqrt N) (2 ^ (2 * i / 3))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 203,
+      "kind": "junk_value_api",
+      "declaration": "BrocardFactorial.ringStride",
+      "api": "Nat.log",
+      "snippet": "if i < 3 * (Nat.log 2 (Nat.log 2 N + 1) + 1) then 1",
+      "details": [
+        "Nat.log",
+        "Nat.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 190,
+      "kind": "division_operator",
+      "declaration": "BrocardFactorial.sharedCheckpointMulPassCost",
+      "snippet": "(N / B + 1) + B ^ 2 + survivors * B",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 199,
+      "kind": "division_operator",
+      "declaration": "BrocardFactorial.sharedCheckpointRingPassCost",
+      "snippet": "else (N / B + B) * (Nat.log 2 B + 1) ^ 2 + survivors * B",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 199,
+      "kind": "junk_value_api",
+      "declaration": "BrocardFactorial.sharedCheckpointRingPassCost",
+      "api": "Nat.log",
+      "snippet": "else (N / B + B) * (Nat.log 2 B + 1) ^ 2 + survivors * B",
+      "details": [
+        "Nat.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 287,
+      "kind": "junk_value_api",
+      "declaration": "BrocardFactorial.theorem_1_3_delta_natDegree_le",
+      "api": ".natDegree",
+      "snippet": "(brocardDelta r).natDegree ≤ r - 1",
+      "details": [
+        ".natDegree",
+        "Polynomial.natDegree"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 287,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.theorem_1_3_delta_natDegree_le",
+      "snippet": "(brocardDelta r).natDegree ≤ r - 1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 301,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion",
+      "snippet": "(hrel : A_int ^ 2 - Polynomial.C (D ^ 2) * brocardPoly k = Δ)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 311,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion_both",
+      "snippet": "(hrel : A_int ^ 2 - Polynomial.C (D ^ 2) * brocardPoly k = Δ)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 373,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.theorem_2_2_two_adic_absorption",
+      "snippet": "(hval : 2 * padicValNat 2 u + 3 ≤ n - binDigitSum n) :",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 382,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.theorem_2_2_two_adic_absorption_finset",
+      "snippet": "(hval : 2 * padicValNat 2 u + 3 ≤ n - binDigitSum n) :",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 495,
+      "kind": "division_operator",
+      "declaration": "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops",
+      "snippet": "(hK : K ≤ Nat.log 2 N + 1) (S : ℕ → ℕ) (hS : ∀ i < K, S i ≤ N / 2 ^ i) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 495,
+      "kind": "junk_value_api",
+      "declaration": "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops",
+      "api": "Nat.log",
+      "snippet": "(hK : K ≤ Nat.log 2 N + 1) (S : ℕ → ℕ) (hS : ∀ i < K, S i ≤ N / 2 ^ i) :",
+      "details": [
+        "Nat.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 500,
+      "kind": "division_operator",
+      "declaration": "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops",
+      "snippet": "(hK : K ≤ Nat.log 2 N + 1) (S : ℕ → ℕ) (hS : ∀ i < K, S i ≤ N / 2 ^ i) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 500,
+      "kind": "junk_value_api",
+      "declaration": "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops",
+      "api": "Nat.log",
+      "snippet": "(hK : K ≤ Nat.log 2 N + 1) (S : ℕ → ℕ) (hS : ∀ i < K, S i ≤ N / 2 ^ i) :",
+      "details": [
+        "Nat.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 469,
+      "kind": "division_operator",
+      "declaration": "BrocardFactorial.theorem_3_2_two_regime_lower_bound",
+      "snippet": "(hK : Nat.log 2 N / 2 ≤ K) (S : ℕ → ℕ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 469,
+      "kind": "junk_value_api",
+      "declaration": "BrocardFactorial.theorem_3_2_two_regime_lower_bound",
+      "api": "Nat.log",
+      "snippet": "(hK : Nat.log 2 N / 2 ≤ K) (S : ℕ → ℕ)",
+      "details": [
+        "Nat.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 475,
+      "kind": "division_operator",
+      "declaration": "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound",
+      "snippet": "(hS : ∀ i < K, S i ≤ N / 2 ^ i) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 476,
+      "kind": "junk_value_api",
+      "declaration": "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound",
+      "api": "Nat.log",
+      "snippet": "(∑ i ∈ Finset.Ico (Nat.log 2 N / 2 + 1) K, twoRegimePassCost N (S i)) ≤ 2 * N",
+      "details": [
+        "Nat.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 93,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.truncRev",
+      "snippet": "∑ t ∈ Finset.range (r + 1), Polynomial.C (PowerSeries.coeff t S) * Polynomial.X ^ (r - t)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 173,
+      "kind": "junk_value_api",
+      "declaration": "BrocardFactorial.twoRegimePassCost",
+      "api": "Nat.sqrt",
+      "snippet": "min N (survivors * Nat.sqrt N)",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 153,
+      "kind": "division_operator",
+      "declaration": "BrocardFactorial.weakABCCutoff",
+      "snippet": "let e1 := (4 * (q_eps + p_eps) + d - 1) / d",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 152,
+      "kind": "nat_truncating_sub",
+      "declaration": "BrocardFactorial.weakABCCutoff",
+      "snippet": "let d := q_eps - p_eps",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 63,
+    "exact_lean_claims": 63,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 63,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "auditors_count": 1,
+    "errors": [],
+    "nonvacuity_counts": {
+      "witnessed": 59,
+      "conditional-on-open-problem": 4,
+      "unbound": 0
+    },
+    "conditional_claims": [
+      {
+        "claim_id": "C42",
+        "lean_theorem": "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_2_effective_weak_abc_cutoff_conditional",
+        "open_problem": "BrocardFactorial.WeakABCConjectureFails",
+        "kernel_bound": true,
+        "counted": true
+      },
+      {
+        "claim_id": "C50",
+        "lean_theorem": "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_of_ge_conditional",
+        "open_problem": "BrocardFactorial.BrocardNoSolutionGe160505",
+        "kernel_bound": true,
+        "counted": true
+      },
+      {
+        "claim_id": "C51",
+        "lean_theorem": "BrocardFactorial.theorem_2_3_of_noBrownInInterval",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_of_noBrownInInterval_conditional",
+        "open_problem": "BrocardFactorial.BrocardConjectureGivenSieve",
+        "kernel_bound": true,
+        "counted": true
+      },
+      {
+        "claim_id": "C63",
+        "lean_theorem": "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_unconditional_conditional",
+        "open_problem": "BrocardFactorial.BrocardNoSolutionGe160505",
+        "kernel_bound": true,
+        "counted": true
+      }
+    ],
+    "open_problems": [
+      "BrocardFactorial.BrocardConjectureGivenSieve",
+      "BrocardFactorial.BrocardNoSolutionGe160505",
+      "BrocardFactorial.WeakABCConjectureFails"
+    ]
+  },
+  "fidelity_evidence_sha256": "49cb47db90287d52fffff919d82dd4492113b32e8a086f5a2a74d7f31763171e",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "BrocardFactorial.brocardEvalNat": "Nat → Nat → Nat",
+      "BrocardFactorial.checkNonSqTable": "Nat → List (Prod Nat Nat) → Bool",
+      "BrocardFactorial.risingNat": "Nat → Nat → Nat",
+      "BrocardFactorial.brocardNat": "Nat → Nat → Nat",
+      "BrocardFactorial.risingMod": "Nat → Nat → Nat → Nat",
+      "BrocardFactorial.brocardMod": "Nat → Nat → Nat → Nat",
+      "BrocardFactorial.natPolyAdd": "List Nat → List Nat → List Nat",
+      "BrocardFactorial.natPolyScale": "Nat → List Nat → List Nat",
+      "BrocardFactorial.natPolyMul": "List Nat → List Nat → List Nat",
+      "BrocardFactorial.natBrocardProd": "Nat → List Nat",
+      "BrocardFactorial.natBrocardPoly": "Nat → List Nat",
+      "BrocardFactorial.natPolyShift": "Nat → List Nat → List Nat",
+      "BrocardFactorial.natListAllZero": "List Nat → Bool",
+      "BrocardFactorial.natPolyEq": "List Nat → List Nat → Bool",
+      "BrocardFactorial.masks14": "List (Prod Nat Nat)",
+      "BrocardFactorial.replayModulus": "Nat",
+      "BrocardFactorial.pickNat": "Bool → Nat → Nat → Nat",
+      "BrocardFactorial.pickPair": "Bool → Prod Nat Nat → Prod Nat Nat → Prod Nat Nat",
+      "BrocardFactorial.replayPrimeData": "Nat → Prod Nat Nat",
+      "BrocardFactorial.factNat": "Nat → Nat",
+      "BrocardFactorial.replayStepCheck": "Nat → Nat → Bool",
+      "BrocardFactorial.replayBlockOK": "Nat → Nat → Nat → Nat → Nat → Bool",
+      "BrocardFactorial.HasQnrWitness": "Nat → Prop",
+      "BrocardFactorial.SegmentOK": "Nat → Nat → Nat → Nat → Prop",
+      "BrocardFactorial.noDivRange": "Nat → Nat → Nat → Bool",
+      "BrocardFactorial.noDivBlocks": "Nat → Nat → Nat → Nat → Bool",
+      "BrocardFactorial.powModAux": "Nat → Nat → Nat → Nat → Nat → Nat",
+      "BrocardFactorial.twoRegimePassCost": "Nat → Nat → Nat",
+      "BrocardFactorial.IsBrownPair": "Nat → Nat → Prop",
+      "BrocardFactorial.instDecidableIsBrownPair": "(n m : Nat) → Decidable (BrocardFactorial.IsBrownPair n m)",
+      "BrocardFactorial.brown_four": "BrocardFactorial.IsBrownPair 4 5",
+      "BrocardFactorial.brown_five": "BrocardFactorial.IsBrownPair 5 11",
+      "BrocardFactorial.brown_seven": "BrocardFactorial.IsBrownPair 7 71",
+      "BrocardFactorial.brocardProd": "Nat → Polynomial Int",
+      "BrocardFactorial.brocardPoly": "Nat → Polynomial Int",
+      "BrocardFactorial.brocardProdQ": "Nat → Polynomial Rat",
+      "BrocardFactorial.brocardPolyQ": "Nat → Polynomial Rat",
+      "BrocardFactorial.brocardProdQ_eq_map": "∀ (k : Nat),   Eq (BrocardFactorial.brocardProdQ k) (Polynomial.map (Int.castRingHom Rat) (BrocardFactorial.brocardProd k))",
+      "BrocardFactorial.brocardPolyQ_eq_map": "∀ (k : Nat),   Eq (BrocardFactorial.brocardPolyQ k) (Polynomial.map (Int.castRingHom Rat) (BrocardFactorial.brocardPoly k))",
+      "BrocardFactorial.brocardProd_eval": "∀ (k : Nat) (x : Int),   Eq (Polynomial.eval x (BrocardFactorial.brocardProd k)) ((Finset.Icc 1 k).prod fun j => instHAdd.hAdd x j.cast)",
+      "BrocardFactorial.brocardPoly_eval": "∀ (k : Nat) (x : Int),   Eq (Polynomial.eval x (BrocardFactorial.brocardPoly k))     (instHAdd.hAdd ((Finset.Icc 1 k).prod fun j => instHAdd.hAdd x j.cast) 1)",
+      "BrocardFactorial.brocardProdQ_eval": "∀ (k : Nat) (x : Rat),   Eq (Polynomial.eval x (BrocardFactorial.brocardProdQ k)) ((Finset.Icc 1 k).prod fun j => instHAdd.hAdd x j.cast)",
+      "BrocardFactorial.brocardPolyQ_eval": "∀ (k : Nat) (x : Rat),   Eq (Polynomial.eval x (BrocardFactorial.brocardPolyQ k))     (instHAdd.hAdd ((Finset.Icc 1 k).prod fun j => instHAdd.hAdd x j.cast) 1)",
+      "BrocardFactorial.brocardProd_eval_zero": "∀ (k : Nat), Eq (Polynomial.eval 0 (BrocardFactorial.brocardProd k)) k.factorial.cast",
+      "BrocardFactorial.brocardPoly_eval_zero": "∀ (k : Nat), Eq (Polynomial.eval 0 (BrocardFactorial.brocardPoly k)) (instHAdd.hAdd k.factorial.cast 1)",
+      "BrocardFactorial.brocardPoly_eval_trivial": "∀ {k : Nat} {x : Int},   Int.instLEInt.le (Int.instNegInt.neg k.cast) x →     Int.instLEInt.le x (-1) → Eq (Polynomial.eval x (BrocardFactorial.brocardPoly k)) 1",
+      "BrocardFactorial.brocardPoly_eval_symm": "∀ {k : Nat},   Even k →     ∀ (x : Int),       Eq         (Polynomial.eval (instHSub.hSub (instHSub.hSub (Int.instNegInt.neg k.cast) 1) x)           (BrocardFactorial.brocardPoly k))         (Polynomial.eval x (BrocardFactorial.brocardPoly k))",
+      "BrocardFactorial.monic_prod_X_add_C": "∀ {R : Type u_1} [inst : CommRing R] [Nontrivial R] (S : Finset Nat),   (S.prod fun j => instHAdd.hAdd Polynomial.X (RingHom.instFunLike.coe Polynomial.C j.cast)).Monic",
+      "BrocardFactorial.natDegree_prod_X_add_C": "∀ {R : Type u_1} [inst : CommRing R] [Nontrivial R] (S : Finset Nat),   Eq (S.prod fun j => instHAdd.hAdd Polynomial.X (RingHom.instFunLike.coe Polynomial.C j.cast)).natDegree S.card",
+      "BrocardFactorial.brocardProd_monic": "∀ (k : Nat), (BrocardFactorial.brocardProd k).Monic",
+      "BrocardFactorial.brocardProd_natDegree": "∀ (k : Nat), Eq (BrocardFactorial.brocardProd k).natDegree k",
+      "BrocardFactorial.brocardProdQ_monic": "∀ (k : Nat), (BrocardFactorial.brocardProdQ k).Monic",
+      "BrocardFactorial.brocardProdQ_natDegree": "∀ (k : Nat), Eq (BrocardFactorial.brocardProdQ k).natDegree k",
+      "BrocardFactorial.brocardPoly_monic": "∀ {k : Nat}, instLENat.le 1 k → (BrocardFactorial.brocardPoly k).Monic",
+      "BrocardFactorial.brocardPoly_natDegree": "∀ {k : Nat}, instLENat.le 1 k → Eq (BrocardFactorial.brocardPoly k).natDegree k",
+      "BrocardFactorial.brocardPolyQ_monic": "∀ {k : Nat}, instLENat.le 1 k → (BrocardFactorial.brocardPolyQ k).Monic",
+      "BrocardFactorial.brocardPolyQ_natDegree": "∀ {k : Nat}, instLENat.le 1 k → Eq (BrocardFactorial.brocardPolyQ k).natDegree k",
+      "BrocardFactorial.euler_k4_identity": "Eq (BrocardFactorial.brocardPoly 4)   (instHPow.hPow     (instHAdd.hAdd       (instHAdd.hAdd (instHPow.hPow Polynomial.X 2)         (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C 5) Polynomial.X))       (RingHom.instFunLike.coe Polynomial.C 5))     2)",
+      "BrocardFactorial.euler_k4_identity_Q": "Eq (BrocardFactorial.brocardPolyQ 4)   (instHPow.hPow     (instHAdd.hAdd       (instHAdd.hAdd (instHPow.hPow Polynomial.X 2)         (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C 5) Polynomial.X))       (RingHom.instFunLike.coe Polynomial.C 5))     2)",
+      "BrocardFactorial.euler_k4_eval": "∀ (x : Int),   Eq (Polynomial.eval x (BrocardFactorial.brocardPoly 4))     (instHPow.hPow (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow x 2) (instHMul.hMul 5 x)) 5) 2)",
+      "BrocardFactorial.brown_six_at_one": "Eq (Polynomial.eval 1 (BrocardFactorial.brocardPoly 6)) (instHPow.hPow 71 2)",
+      "BrocardFactorial.brown_six_at_neg_eight": "Eq (Polynomial.eval (-8) (BrocardFactorial.brocardPoly 6)) (instHPow.hPow 71 2)",
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPolyQ_iff": "∀ {k : Nat}, instLENat.le 1 k → Iff (IsSquare (BrocardFactorial.brocardPolyQ k)) (Eq k 4)",
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPoly_iff": "∀ {k : Nat}, instLENat.le 1 k → Iff (IsSquare (BrocardFactorial.brocardPoly k)) (Eq k 4)",
+      "BrocardFactorial.binDigitSum": "Nat → Nat",
+      "BrocardFactorial.binDigitSum_le": "∀ (n : Nat), instLENat.le (BrocardFactorial.binDigitSum n) n",
+      "BrocardFactorial.padicValNat_two_factorial": "∀ (n : Nat), Eq (padicValNat 2 n.factorial) (instHSub.hSub n (BrocardFactorial.binDigitSum n))",
+      "BrocardFactorial.add_padicValNat_two_factorial": "∀ (n : Nat),   Eq (instHAdd.hAdd n (padicValNat 2 n.factorial)) (instHSub.hSub (instHMul.hMul 2 n) (BrocardFactorial.binDigitSum n))",
+      "BrocardFactorial.padicValNat_two_factorial_mono": "∀ {a b : Nat}, instLENat.le a b → instLENat.le (padicValNat 2 a.factorial) (padicValNat 2 b.factorial)",
+      "BrocardFactorial.padicValNat_two_factorial_add_le": "∀ (a b : Nat),   instLENat.le (instHAdd.hAdd (padicValNat 2 a.factorial) (padicValNat 2 b.factorial))     (padicValNat 2 (instHAdd.hAdd a b).factorial)",
+      "BrocardFactorial.IsClearedBy": "Nat → Rat → Prop",
+      "BrocardFactorial.PolyClearedBy": "Nat → Polynomial Rat → Prop",
+      "BrocardFactorial.isClearedBy_iff_den_dvd": "∀ (d : Nat) (q : Rat), Iff (BrocardFactorial.IsClearedBy d q) (Nat.instDvd.dvd q.den d)",
+      "BrocardFactorial.rat_den_eq_two_pow_of_odd": "∀ {E : Nat} {q : Rat} {c : Int},   Odd c → Eq (instHMul.hMul (instHPow.hPow 2 E).cast q) c.cast → Eq q.den (instHPow.hPow 2 E)",
+      "BrocardFactorial.four_pow_mul_choose_half": "∀ {n : Nat},   instLENat.le 1 n →     Eq (instHMul.hMul (instHPow.hPow 4 n) (Ring.choose (1 / 2) n))       (instHMul.hMul (instHMul.hMul (instHPow.hPow (-1) (instHSub.hSub n 1)) 2) (catalan (instHSub.hSub n 1)).cast)",
+      "BrocardFactorial.sqrtOneAddFourX": "PowerSeries Int",
+      "BrocardFactorial.sqrtOneAddFourX_sq": "Eq (instHPow.hPow BrocardFactorial.sqrtOneAddFourX 2) (instHAdd.hAdd 1 (instHMul.hMul 4 PowerSeries.X))",
+      "BrocardFactorial.brocardRevPoly": "Nat → Polynomial Int",
+      "BrocardFactorial.brocardRevPolyQ": "Nat → Polynomial Rat",
+      "BrocardFactorial.brocardRevPolyQ_eq_map": "∀ (k : Nat),   Eq (BrocardFactorial.brocardRevPolyQ k) (Polynomial.map (Int.castRingHom Rat) (BrocardFactorial.brocardRevPoly k))",
+      "BrocardFactorial.brocardProdQ_coeff_rev": "∀ (k s : Nat),   instLENat.le s k →     Eq (Finsupp.instFunLike.coe (BrocardFactorial.brocardProdQ k).coeff (instHSub.hSub k s))       (Finsupp.instFunLike.coe (BrocardFactorial.brocardRevPolyQ k).coeff s)",
+      "BrocardFactorial.brocardRevPoly_constantCoeff": "∀ (k : Nat), Eq (RingHom.instFunLike.coe PowerSeries.constantCoeff (BrocardFactorial.brocardRevPoly k).toPowerSeries) 1",
+      "BrocardFactorial.brocardRevPolyQ_constantCoeff": "∀ (k : Nat), Eq (RingHom.instFunLike.coe PowerSeries.constantCoeff (BrocardFactorial.brocardRevPolyQ k).toPowerSeries) 1",
+      "BrocardFactorial.powerSeries_sqrt_unique": "∀ {S₁ S₂ : PowerSeries Rat},   Eq (RingHom.instFunLike.coe PowerSeries.constantCoeff S₁) 1 →     Eq (RingHom.instFunLike.coe PowerSeries.constantCoeff S₂) 1 →       Eq (instHPow.hPow S₁ 2) (instHPow.hPow S₂ 2) → Eq S₁ S₂",
+      "BrocardFactorial.truncRev": "Nat → PowerSeries Rat → Polynomial Rat",
+      "BrocardFactorial.truncRev_coeff": "∀ (r : Nat) (S : PowerSeries Rat) (i : Nat),   Eq (Finsupp.instFunLike.coe (BrocardFactorial.truncRev r S).coeff i)     (ite (instLENat.le i r) (LinearMap.instFunLike.coe (PowerSeries.coeff (instHSub.hSub r i)) S) 0)",
+      "BrocardFactorial.truncRev_coeff_zero": "∀ (r : Nat) (S : PowerSeries Rat),   Eq (Finsupp.instFunLike.coe (BrocardFactorial.truncRev r S).coeff 0)     (LinearMap.instFunLike.coe (PowerSeries.coeff r) S)",
+      "BrocardFactorial.truncRev_natDegree": "∀ {r : Nat} {S : PowerSeries Rat},   Eq (RingHom.instFunLike.coe PowerSeries.constantCoeff S) 1 → Eq (BrocardFactorial.truncRev r S).natDegree r",
+      "BrocardFactorial.truncRev_monic": "∀ {r : Nat} {S : PowerSeries Rat},   Eq (RingHom.instFunLike.coe PowerSeries.constantCoeff S) 1 → (BrocardFactorial.truncRev r S).Monic",
+      "BrocardFactorial.laurentSeries": "Nat → PowerSeries Rat",
+      "BrocardFactorial.laurentSeries_constantCoeff": "∀ (r : Nat), Eq (RingHom.instFunLike.coe PowerSeries.constantCoeff (BrocardFactorial.laurentSeries r)) 1",
+      "BrocardFactorial.laurentSeries_sq": "∀ (r : Nat),   Eq (instHPow.hPow (BrocardFactorial.laurentSeries r) 2)     (BrocardFactorial.brocardRevPolyQ (instHMul.hMul 2 r)).toPowerSeries",
+      "BrocardFactorial.laurentTrunc": "Nat → Polynomial Rat",
+      "BrocardFactorial.laurentTrunc_monic": "∀ (r : Nat), (BrocardFactorial.laurentTrunc r).Monic",
+      "BrocardFactorial.laurentTrunc_natDegree": "∀ (r : Nat), Eq (BrocardFactorial.laurentTrunc r).natDegree r",
+      "BrocardFactorial.laurentTrunc_sq_sub_coeff_eq_zero": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {i : Nat},       instLENat.le r i →         Eq           (Finsupp.instFunLike.coe             (instHSub.hSub (instHPow.hPow (BrocardFactorial.laurentTrunc r) 2)                 (BrocardFactorial.brocardPolyQ (instHMul.hMul 2 r))).coeff             i)           0",
+      "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le": "∀ {r : Nat},   instLENat.le 1 r →     instLENat.le       (instHSub.hSub (instHPow.hPow (BrocardFactorial.laurentTrunc r) 2)           (BrocardFactorial.brocardPolyQ (instHMul.hMul 2 r))).natDegree       (instHSub.hSub r 1)",
+      "BrocardFactorial.laurentTrunc_unique": "∀ {r : Nat},   instLENat.le 1 r →     ∀ {P : Polynomial Rat},       P.Monic →         Eq P.natDegree r →           instLENat.le (instHSub.hSub (instHPow.hPow P 2) (BrocardFactorial.brocardPolyQ (instHMul.hMul 2 r))).natDegree               (instHSub.hSub r 1) →             Eq P (BrocardFactorial.laurentTrunc r)",
+      "BrocardFactorial.laurentDenom": "Nat → Nat",
+      "BrocardFactorial.laurentDenomFormula": "Nat → Nat",
+      "BrocardFactorial.laurentDenom_pos": "∀ (r : Nat), instLTNat.lt 0 (BrocardFactorial.laurentDenom r)",
+      "BrocardFactorial.polyClearedBy_laurentTrunc_iff": "∀ (r d : Nat),   Iff (BrocardFactorial.PolyClearedBy d (BrocardFactorial.laurentTrunc r))     (Nat.instDvd.dvd (BrocardFactorial.laurentDenom r) d)",
+      "BrocardFactorial.laurentDenom_clears": "∀ (r : Nat), BrocardFactorial.PolyClearedBy (BrocardFactorial.laurentDenom r) (BrocardFactorial.laurentTrunc r)",
+      "BrocardFactorial.laurentDenom_le_of_polyClearedBy": "∀ {r d : Nat},   instLTNat.lt 0 d →     BrocardFactorial.PolyClearedBy d (BrocardFactorial.laurentTrunc r) →       instLENat.le (BrocardFactorial.laurentDenom r) d",
+      "BrocardFactorial.laurentDenom_mod_four_eq_zero": "∀ (s : Nat), Eq (BrocardFactorial.laurentDenom (instHMul.hMul 4 s)) 1",
+      "BrocardFactorial.exists_int_poly_laurentTrunc_four_mul": "∀ (s : Nat),   Exists fun P => Eq (Polynomial.map (Int.castRingHom Rat) P) (BrocardFactorial.laurentTrunc (instHMul.hMul 4 s))",
+      "BrocardFactorial.laurentDenom_mod_four_eq_two": "∀ (s : Nat),   Eq (BrocardFactorial.laurentDenom (instHAdd.hAdd (instHMul.hMul 4 s) 2))     (instHPow.hPow 2 (padicValNat 2 (instHAdd.hAdd (instHMul.hMul 2 s) 1).factorial))",
+      "BrocardFactorial.laurentDenom_odd": "∀ (m : Nat),   Eq (BrocardFactorial.laurentDenom (instHAdd.hAdd (instHMul.hMul 2 m) 1))     (instHPow.hPow 2       (instHSub.hSub (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 m) 1))         (BrocardFactorial.binDigitSum (instHAdd.hAdd (instHMul.hMul 2 m) 1))))",
+      "BrocardFactorial.theorem_1_2_laurent_denom_trichotomy": "∀ (r : Nat), Eq (BrocardFactorial.laurentDenom r) (BrocardFactorial.laurentDenomFormula r)",
+      "BrocardFactorial.laurentDenom_one": "Eq (BrocardFactorial.laurentDenom 1) 2",
+      "BrocardFactorial.laurentDenom_two": "Eq (BrocardFactorial.laurentDenom 2) 1",
+      "BrocardFactorial.laurentDenom_three": "Eq (BrocardFactorial.laurentDenom 3) 16",
+      "BrocardFactorial.laurentDenom_four": "Eq (BrocardFactorial.laurentDenom 4) 1",
+      "BrocardFactorial.laurentDenom_six": "Eq (BrocardFactorial.laurentDenom 6) 2",
+      "BrocardFactorial.laurentIntPoly": "Nat → Polynomial Int",
+      "BrocardFactorial.laurentIntPoly_map": "∀ (r : Nat),   Eq (Polynomial.map (Int.castRingHom Rat) (BrocardFactorial.laurentIntPoly r))     (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C (BrocardFactorial.laurentDenom r).cast)       (BrocardFactorial.laurentTrunc r))",
+      "BrocardFactorial.exists_laurentIntPoly": "∀ (r : Nat),   Exists fun P =>     Eq (Polynomial.map (Int.castRingHom Rat) P)       (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C (BrocardFactorial.laurentDenom r).cast)         (BrocardFactorial.laurentTrunc r))",
+      "BrocardFactorial.brocardDelta": "Nat → Polynomial Int",
+      "BrocardFactorial.brocardDelta_map": "∀ (r : Nat),   Eq (Polynomial.map (Int.castRingHom Rat) (BrocardFactorial.brocardDelta r))     (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C (instHPow.hPow (BrocardFactorial.laurentDenom r).cast 2))       (instHSub.hSub (instHPow.hPow (BrocardFactorial.laurentTrunc r) 2)         (BrocardFactorial.brocardPolyQ (instHMul.hMul 2 r))))",
+      "BrocardFactorial.theorem_1_3_delta_natDegree_le": "∀ {r : Nat}, instLENat.le 1 r → instLENat.le (BrocardFactorial.brocardDelta r).natDegree (instHSub.hSub r 1)",
+      "BrocardFactorial.theorem_1_3_delta_ne_zero": "∀ {r : Nat}, instLENat.le 1 r → Ne r 2 → Ne (BrocardFactorial.brocardDelta r) 0",
+      "BrocardFactorial.abs_sq_sub_sq_ge": "∀ {X Y : Int},   Int.instLEInt.le 1 X →     Int.instLEInt.le 0 Y →       Ne X Y →         Int.instLEInt.le (instHSub.hSub (instHMul.hMul 2 X) 1)           (abs (instHSub.hSub (instHPow.hPow X 2) (instHPow.hPow Y 2)))",
+      "BrocardFactorial.PolyPosShift": "Polynomial Int → Int → Prop",
+      "BrocardFactorial.eval_pos_of_polyPosShift": "∀ {P : Polynomial Int} {X0 x : Int},   BrocardFactorial.PolyPosShift P X0 → Int.instLEInt.le X0 x → Int.instLTInt.lt 0 (Polynomial.eval x P)",
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion": "∀ {k : Nat},   Even k →     ∀ {D X0 σ : Int},       Int.instLEInt.le 1 D →         Or (Eq σ 1) (Eq σ (-1)) →           ∀ {A_int Δ : Polynomial Int},             Eq                 (instHSub.hSub (instHPow.hPow A_int 2)                   (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C (instHPow.hPow D 2))                     (BrocardFactorial.brocardPoly k)))                 Δ →               BrocardFactorial.PolyPosShift A_int X0 →                 BrocardFactorial.PolyPosShift (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C σ) Δ) X0 →                   BrocardFactorial.PolyPosShift                       (instHSub.hSub (instHSub.hSub (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C 2) A_int) 1)                         (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C σ) Δ))                       X0 →                     ∀ (x y : Int),                       Eq (Polynomial.eval x (BrocardFactorial.brocardPoly k)) (instHPow.hPow y 2) →                         And (Int.instLEInt.le (instHSub.hSub (Int.instNegInt.neg k.cast) X0) x) (Int.instLTInt.lt x X0)",
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion_both": "∀ {k : Nat},   Even k →     ∀ {D X0 σ : Int},       Int.instLEInt.le 1 D →         Or (Eq σ 1) (Eq σ (-1)) →           ∀ {A_int Δ : Polynomial Int},             Eq                 (instHSub.hSub (instHPow.hPow A_int 2)                   (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C (instHPow.hPow D 2))                     (BrocardFactorial.brocardPoly k)))                 Δ →               BrocardFactorial.PolyPosShift A_int X0 →                 BrocardFactorial.PolyPosShift (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C σ) Δ) X0 →                   BrocardFactorial.PolyPosShift                       (instHSub.hSub (instHSub.hSub (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C 2) A_int) 1) Δ)                       X0 →                     BrocardFactorial.PolyPosShift                         (instHAdd.hAdd (instHSub.hSub (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C 2) A_int) 1)                           Δ)                         X0 →                       ∀ (x y : Int),                         Eq (Polynomial.eval x (BrocardFactorial.brocardPoly k)) (instHPow.hPow y 2) →                           And (Int.instLEInt.le (instHSub.hSub (Int.instNegInt.neg k.cast) X0) x)                             (Int.instLTInt.lt x X0)",
+      "BrocardFactorial.brocardPoly_eval_natCast": "∀ (k x : Nat), Eq (Polynomial.eval x.cast (BrocardFactorial.brocardPoly k)) (BrocardFactorial.brocardEvalNat k x).cast",
+      "BrocardFactorial.theorem_1_3_solutions_k2": "∀ (x y : Int),   Iff (Eq (Polynomial.eval x (BrocardFactorial.brocardPoly 2)) (instHPow.hPow y 2))     (And (Or (Eq x (-2)) (Eq x (-1))) (Or (Eq y 1) (Eq y (-1))))",
+      "BrocardFactorial.theorem_1_3_solutions_k4": "∀ (x y : Int),   Iff (Eq (Polynomial.eval x (BrocardFactorial.brocardPoly 4)) (instHPow.hPow y 2))     (Or (Eq y (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow x 2) (instHMul.hMul 5 x)) 5))       (Eq y (Int.instNegInt.neg (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow x 2) (instHMul.hMul 5 x)) 5))))",
+      "BrocardFactorial.theorem_1_3_solutions_k6": "∀ (x y : Int),   Iff (Eq (Polynomial.eval x (BrocardFactorial.brocardPoly 6)) (instHPow.hPow y 2))     (Or (And (And (Int.instLEInt.le (-6) x) (Int.instLEInt.le x (-1))) (Or (Eq y 1) (Eq y (-1))))       (And (Or (Eq x 1) (Eq x (-8))) (Or (Eq y 71) (Eq y (-71)))))",
+      "BrocardFactorial.theorem_1_3_solutions_k8": "∀ (x y : Int),   Iff (Eq (Polynomial.eval x (BrocardFactorial.brocardPoly 8)) (instHPow.hPow y 2))     (And (And (Int.instLEInt.le (-8) x) (Int.instLEInt.le x (-1))) (Or (Eq y 1) (Eq y (-1))))",
+      "BrocardFactorial.theorem_1_3_solutions_k12": "∀ (x y : Int),   Iff (Eq (Polynomial.eval x (BrocardFactorial.brocardPoly 12)) (instHPow.hPow y 2))     (And (And (Int.instLEInt.le (-12) x) (Int.instLEInt.le x (-1))) (Or (Eq y 1) (Eq y (-1))))",
+      "BrocardFactorial.theorem_2_1_exists_odd_prime_nonresidue": "∀ {A : Int},   Ne A 0 →     Not (IsSquare A) →       Exists fun p =>         And (Nat.Prime p)           (And (Ne p 2)             (And (instLTNat.lt p (instHMul.hMul 8 A.natAbs))               (And (Not (Int.instDvd.dvd p.cast A)) (And (Eq (jacobiSym A p) (-1)) (Not (IsSquare A.cast))))))",
+      "BrocardFactorial.theorem_2_1_no_factorial_shift_solution": "∀ {A : Int},   Ne A 0 →     Not (IsSquare A) →       Exists fun p =>         And (Nat.Prime p)           (And (Ne p 2)             (And (instLTNat.lt p (instHMul.hMul 8 A.natAbs))               (And (Not (Int.instDvd.dvd p.cast A))                 (And (Eq (jacobiSym A p) (-1))                   (∀ (n : Nat),                     instLENat.le p n → ∀ (m : Int), Ne (instHAdd.hAdd n.factorial.cast A) (instHPow.hPow m 2))))))",
+      "BrocardFactorial.buildQrMaskAux": "Nat → Nat → Nat → Nat",
+      "BrocardFactorial.buildQrMask": "Nat → Nat",
+      "BrocardFactorial.buildBadMaskAux": "Nat → Nat → Nat → Nat → Nat → Nat",
+      "BrocardFactorial.buildBadMask": "Nat → Nat → Nat",
+      "BrocardFactorial.buildBadMask_sound": "∀ {k p x : Nat},   instLTNat.lt 0 p →     Eq ((BrocardFactorial.buildBadMask k p).testBit (instHMod.hMod x p)) Bool.true →       ∀ (y : Nat), Ne (BrocardFactorial.brocardNat k x) (instHMul.hMul y y)",
+      "BrocardFactorial.rotMask": "Nat → Nat → Nat → Nat",
+      "BrocardFactorial.repeatTo": "Nat → Nat → Nat → Nat → Nat",
+      "BrocardFactorial.sieveWindowAux": "Nat → Nat → Nat → List (Prod Nat Nat) → Nat",
+      "BrocardFactorial.checkWindow": "Nat → Nat → List (Prod Nat Nat) → Bool",
+      "BrocardFactorial.checkWindow_sound": "∀ {k W x0 : Nat} {masks : List (Prod Nat Nat)},   (∀ (pm : Prod Nat Nat),       List.instMembership.mem masks pm →         And (instLTNat.lt 0 pm.fst) (Eq pm.snd (BrocardFactorial.buildBadMask k pm.fst))) →     Eq (BrocardFactorial.checkWindow W x0 masks) Bool.true →       ∀ (n : Nat),         instLENat.le x0 n →           instLTNat.lt n (instHAdd.hAdd x0 W) → ∀ (y : Nat), Ne (BrocardFactorial.brocardNat k n) (instHMul.hMul y y)",
+      "BrocardFactorial.validMasks_nil": "∀ (k : Nat) (pm : Prod Nat Nat),   List.instMembership.mem List.nil pm → And (instLTNat.lt 0 pm.fst) (Eq pm.snd (BrocardFactorial.buildBadMask k pm.fst))",
+      "BrocardFactorial.validMasks_cons": "∀ {k p m : Nat} {rest : List (Prod Nat Nat)},   instLTNat.lt 0 p →     Eq (BrocardFactorial.buildBadMask k p) m →       (∀ (pm : Prod Nat Nat),           List.instMembership.mem rest pm →             And (instLTNat.lt 0 pm.fst) (Eq pm.snd (BrocardFactorial.buildBadMask k pm.fst))) →         ∀ (pm : Prod Nat Nat),           List.instMembership.mem (List.cons { fst := p, snd := m } rest) pm →             And (instLTNat.lt 0 pm.fst) (Eq pm.snd (BrocardFactorial.buildBadMask k pm.fst))",
+      "BrocardFactorial.box10_no_sq": "∀ (n : Nat), instLTNat.lt n 20276 → ∀ (y : Nat), Ne (BrocardFactorial.brocardNat 10 n) (instHMul.hMul y y)",
+      "BrocardFactorial.masks14_valid": "∀ (pm : Prod Nat Nat),   List.instMembership.mem BrocardFactorial.masks14 pm →     And (instLTNat.lt 0 pm.fst) (Eq pm.snd (BrocardFactorial.buildBadMask 14 pm.fst))",
+      "BrocardFactorial.box14_shard0": "∀ (n : Nat), instLTNat.lt n 5242880 → ∀ (y : Nat), Ne (BrocardFactorial.brocardNat 14 n) (instHMul.hMul y y)",
+      "BrocardFactorial.box14_shard1": "∀ (n : Nat),   instLENat.le 5242880 n →     instLTNat.lt n 10485760 → ∀ (y : Nat), Ne (BrocardFactorial.brocardNat 14 n) (instHMul.hMul y y)",
+      "BrocardFactorial.box14_shard2": "∀ (n : Nat),   instLENat.le 10485760 n →     instLTNat.lt n 15728640 → ∀ (y : Nat), Ne (BrocardFactorial.brocardNat 14 n) (instHMul.hMul y y)",
+      "BrocardFactorial.box14_shard3": "∀ (n : Nat),   instLENat.le 15728640 n →     instLTNat.lt n 20606983 → ∀ (y : Nat), Ne (BrocardFactorial.brocardNat 14 n) (instHMul.hMul y y)",
+      "BrocardFactorial.box16_no_sq": "∀ (n : Nat), instLTNat.lt n 1014 → ∀ (y : Nat), Ne (BrocardFactorial.brocardNat 16 n) (instHMul.hMul y y)",
+      "BrocardFactorial.box20_no_sq": "∀ (n : Nat), instLTNat.lt n 56145 → ∀ (y : Nat), Ne (BrocardFactorial.brocardNat 20 n) (instHMul.hMul y y)",
+      "BrocardFactorial.box24_no_sq": "∀ (n : Nat), instLTNat.lt n 464066 → ∀ (y : Nat), Ne (BrocardFactorial.brocardNat 24 n) (instHMul.hMul y y)",
+      "BrocardFactorial.box14_no_sq": "∀ (n : Nat), instLTNat.lt n 20606983 → ∀ (y : Nat), Ne (BrocardFactorial.brocardNat 14 n) (instHMul.hMul y y)",
+      "BrocardFactorial.theorem_1_3_solutions_k10": "∀ (x y : Int),   Iff (Eq (Polynomial.eval x (BrocardFactorial.brocardPoly 10)) (instHPow.hPow y 2))     (And (And (Int.instLEInt.le (-10) x) (Int.instLEInt.le x (-1))) (Or (Eq y 1) (Eq y (-1))))",
+      "BrocardFactorial.theorem_1_3_solutions_k14": "∀ (x y : Int),   Iff (Eq (Polynomial.eval x (BrocardFactorial.brocardPoly 14)) (instHPow.hPow y 2))     (And (And (Int.instLEInt.le (-14) x) (Int.instLEInt.le x (-1))) (Or (Eq y 1) (Eq y (-1))))",
+      "BrocardFactorial.theorem_1_3_solutions_k16": "∀ (x y : Int),   Iff (Eq (Polynomial.eval x (BrocardFactorial.brocardPoly 16)) (instHPow.hPow y 2))     (And (And (Int.instLEInt.le (-16) x) (Int.instLEInt.le x (-1))) (Or (Eq y 1) (Eq y (-1))))",
+      "BrocardFactorial.theorem_1_3_solutions_k20": "∀ (x y : Int),   Iff (Eq (Polynomial.eval x (BrocardFactorial.brocardPoly 20)) (instHPow.hPow y 2))     (And (And (Int.instLEInt.le (-20) x) (Int.instLEInt.le x (-1))) (Or (Eq y 1) (Eq y (-1))))",
+      "BrocardFactorial.theorem_1_3_solutions_k24": "∀ (x y : Int),   Iff (Eq (Polynomial.eval x (BrocardFactorial.brocardPoly 24)) (instHPow.hPow y 2))     (And (And (Int.instLEInt.le (-24) x) (Int.instLEInt.le x (-1))) (Or (Eq y 1) (Eq y (-1))))",
+      "BrocardFactorial.theorem_2_2_two_adic_absorption": "∀ {n u m : Nat},   instLENat.le 1 u →     Eq (instHAdd.hAdd n.factorial (instHPow.hPow u 2)) (instHPow.hPow m 2) →       instLENat.le (instHAdd.hAdd (instHMul.hMul 2 (padicValNat 2 u)) 3)           (instHSub.hSub n (BrocardFactorial.binDigitSum n)) →         Or           (And (Eq (padicValNat 2 (instHSub.hSub m u)) (instHAdd.hAdd (padicValNat 2 u) 1))             (Eq (padicValNat 2 (instHAdd.hAdd m u))               (instHSub.hSub (instHSub.hSub (instHSub.hSub n (BrocardFactorial.binDigitSum n)) (padicValNat 2 u)) 1)))           (And (Eq (padicValNat 2 (instHAdd.hAdd m u)) (instHAdd.hAdd (padicValNat 2 u) 1))             (Eq (padicValNat 2 (instHSub.hSub m u))               (instHSub.hSub (instHSub.hSub (instHSub.hSub n (BrocardFactorial.binDigitSum n)) (padicValNat 2 u)) 1)))",
+      "BrocardFactorial.theorem_2_2_two_adic_absorption_finset": "∀ {n u m : Nat},   instLENat.le 1 u →     Eq (instHAdd.hAdd n.factorial (instHPow.hPow u 2)) (instHPow.hPow m 2) →       instLENat.le (instHAdd.hAdd (instHMul.hMul 2 (padicValNat 2 u)) 3)           (instHSub.hSub n (BrocardFactorial.binDigitSum n)) →         Eq           (Finset.instInsert.insert (padicValNat 2 (instHSub.hSub m u))             (Finset.instSingleton.singleton (padicValNat 2 (instHAdd.hAdd m u))))           (Finset.instInsert.insert (instHAdd.hAdd (padicValNat 2 u) 1)             (Finset.instSingleton.singleton               (instHSub.hSub (instHSub.hSub (instHSub.hSub n (BrocardFactorial.binDigitSum n)) (padicValNat 2 u)) 1)))",
+      "BrocardFactorial.primorial": "Nat → Nat",
+      "BrocardFactorial.radical": "Nat → Nat",
+      "BrocardFactorial.primorial_pos": "∀ (n : Nat), instLTNat.lt 0 (BrocardFactorial.primorial n)",
+      "BrocardFactorial.radical_pos": "∀ (n : Nat), instLTNat.lt 0 (BrocardFactorial.radical n)",
+      "BrocardFactorial.radical_le_self": "∀ {n : Nat}, instLTNat.lt 0 n → instLENat.le (BrocardFactorial.radical n) n",
+      "BrocardFactorial.radical_mul_le": "∀ {a b : Nat},   Ne a 0 →     Ne b 0 →       instLENat.le (BrocardFactorial.radical (instHMul.hMul a b))         (instHMul.hMul (BrocardFactorial.radical a) (BrocardFactorial.radical b))",
+      "BrocardFactorial.radical_pow_eq": "∀ {m k : Nat}, instLENat.le 1 k → Eq (BrocardFactorial.radical (instHPow.hPow m k)) (BrocardFactorial.radical m)",
+      "BrocardFactorial.radical_le_primorial_of_primeFactors_le": "∀ {x n : Nat},   (∀ (p : Nat), SetLike.instMembership.mem x.primeFactors p → instLENat.le p n) →     instLENat.le (BrocardFactorial.radical x) (BrocardFactorial.primorial n)",
+      "BrocardFactorial.theorem_2_2_primorial_lt_three_pow": "∀ (n : Nat), instLENat.le 1 n → instLTNat.lt (BrocardFactorial.primorial n) (instHPow.hPow 3 n)",
+      "BrocardFactorial.WeakABC": "Nat → Nat → Nat → Nat → Prop",
+      "BrocardFactorial.WeakABCConjectureFails": "Prop",
+      "BrocardFactorial.weakABCCutoff": "Nat → Nat → Nat → Nat → Nat",
+      "BrocardFactorial.half_succ_pow_le_factorial_sq": "∀ (n : Nat), instLENat.le (instHPow.hPow (instHAdd.hAdd (instHDiv.hDiv n 2) 1) n) (instHPow.hPow n.factorial 2)",
+      "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff": "∀ {u K_num K_den p_eps q_eps : Nat},   instLENat.le 1 u →     instLENat.le 1 K_num →       instLENat.le 1 K_den →         instLENat.le 1 p_eps →           instLTNat.lt p_eps q_eps →             BrocardFactorial.WeakABC K_num K_den p_eps q_eps →               ∀ {n m : Nat},                 Eq (instHAdd.hAdd n.factorial (instHPow.hPow u 2)) (instHPow.hPow m 2) →                   instLTNat.lt n (BrocardFactorial.weakABCCutoff u K_num p_eps q_eps)",
+      "BrocardFactorial.theorem_2_3_reyssat_below_five_thirds": "And (Eq (instHAdd.hAdd 2 (instHMul.hMul (instHPow.hPow 3 10) 109)) (instHPow.hPow 23 5))   (And (Nat.Coprime 2 (instHMul.hMul (instHPow.hPow 3 10) 109))     (And       (instLTNat.lt (instHPow.hPow (instHPow.hPow 23 5) 3)         (instHPow.hPow (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 3) 109) 23) 5))       (instLTNat.lt (instHPow.hPow 23 15) (instHPow.hPow 15042 5))))",
+      "BrocardFactorial.theorem_2_3_reyssat_radical_eq": "Eq   (BrocardFactorial.radical     (instHMul.hMul (instHMul.hMul 2 (instHMul.hMul (instHPow.hPow 3 10) 109)) (instHPow.hPow 23 5)))   15042",
+      "BrocardFactorial.theorem_2_3_reyssat_radical_below_five_thirds": "And (Eq (instHAdd.hAdd 2 (instHMul.hMul (instHPow.hPow 3 10) 109)) (instHPow.hPow 23 5))   (And (Nat.Coprime 2 (instHMul.hMul (instHPow.hPow 3 10) 109))     (instLTNat.lt (instHPow.hPow (instHPow.hPow 23 5) 3)       (instHPow.hPow         (BrocardFactorial.radical           (instHMul.hMul (instHMul.hMul 2 (instHMul.hMul (instHPow.hPow 3 10) 109)) (instHPow.hPow 23 5)))         5)))",
+      "BrocardFactorial.factorial_gt_59049_pow_base": "instLTNat.lt (instHPow.hPow 59049 160505) (Nat.factorial 160505)",
+      "BrocardFactorial.factorial_lt_59049_pow_pred": "instLTNat.lt (Nat.factorial 160504) (instHPow.hPow 59049 160504)",
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul": "∀ {n : Nat}, instLENat.le 160505 n → instLTNat.lt (instHPow.hPow 3 (instHMul.hMul 10 n)) n.factorial",
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul_iff": "∀ (n : Nat), Iff (instLTNat.lt (instHPow.hPow 3 (instHMul.hMul 10 n)) n.factorial) (instLENat.le 160505 n)",
+      "BrocardFactorial.BrocardNoSolutionGe160505": "Prop",
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge": "∀ {n m : Nat},   instLENat.le 160505 n →     BrocardFactorial.IsBrownPair n m →       And (n.factorial.Coprime 1)         (instLTNat.lt           (instHPow.hPow (BrocardFactorial.radical (instHMul.hMul (instHMul.hMul n.factorial 1) (instHPow.hPow m 2))) 5)           (instHPow.hPow (instHPow.hPow m 2) 3))",
+      "BrocardFactorial.NoBrownInInterval": "Nat → Nat → Prop",
+      "BrocardFactorial.BrocardConjectureGivenSieve": "Prop",
+      "BrocardFactorial.NoBrownInRange": "Nat → Prop",
+      "BrocardFactorial.theorem_2_3_of_noBrownInInterval": "∀ {N : Nat},   instLENat.le 160504 N →     BrocardFactorial.NoBrownInInterval 7 N →       ∀ {n m : Nat},         instLTNat.lt 7 n →           BrocardFactorial.IsBrownPair n m →             And (instLENat.le 160505 n)               (instLTNat.lt                 (instHPow.hPow                   (BrocardFactorial.radical (instHMul.hMul (instHMul.hMul n.factorial 1) (instHPow.hPow m 2))) 5)                 (instHPow.hPow (instHPow.hPow m 2) 3))",
+      "BrocardFactorial.theorem_2_3_of_noBrownInRange": "∀ {N : Nat},   instLENat.le 160504 N →     BrocardFactorial.NoBrownInRange N →       ∀ {n m : Nat},         instLTNat.lt 7 n →           BrocardFactorial.IsBrownPair n m →             And (instLENat.le 160505 n)               (instLTNat.lt                 (instHPow.hPow                   (BrocardFactorial.radical (instHMul.hMul (instHMul.hMul n.factorial 1) (instHPow.hPow m 2))) 5)                 (instHPow.hPow (instHPow.hPow m 2) 3))",
+      "BrocardFactorial.hensel_sq_mod_two_pow": "∀ {a : Nat}, Nat.ModEq 8 a 1 → ∀ (e : Nat), Exists fun m => (instHPow.hPow 2 e).ModEq (instHPow.hPow m 2) a",
+      "BrocardFactorial.hensel_sq_mod_odd_prime_pow": "∀ {p a : Nat},   Nat.Prime p → Ne p 2 → p.ModEq a 1 → ∀ (e : Nat), Exists fun m => (instHPow.hPow p e).ModEq (instHPow.hPow m 2) a",
+      "BrocardFactorial.theorem_3_1_padic_and_real_solubility": "∀ {n : Nat},   instLENat.le 4 n →     And (IsSquare (instHAdd.hAdd n.factorial 1).cast)       (And (Nat.ModEq 8 (instHAdd.hAdd n.factorial 1) 1)         (∀ (p : Nat) [inst : Fact (Nat.Prime p)],           instLENat.le p n →             And (IsSquare (instHAdd.hAdd n.factorial 1).cast) (IsSquare (instHAdd.hAdd n.factorial 1).cast)))",
+      "BrocardFactorial.theorem_3_1_universal_local_solubility": "∀ {n : Nat},   instLENat.le 4 n →     And (∀ (e : Nat), Exists fun m => (instHPow.hPow 2 e).ModEq (instHPow.hPow m 2) (instHAdd.hAdd n.factorial 1))       (And         (∀ (p : Nat),           Nat.Prime p →             instLENat.le p n →               ∀ (e : Nat), Exists fun m => (instHPow.hPow p e).ModEq (instHPow.hPow m 2) (instHAdd.hAdd n.factorial 1))         (∀ (M : Nat),           instLTNat.lt 0 M →             (∀ (p : Nat), SetLike.instMembership.mem M.primeFactors p → instLENat.le p n) →               Exists fun m => M.ModEq (instHPow.hPow m 2) (instHAdd.hAdd n.factorial 1)))",
+      "BrocardFactorial.SegmentOK.trans": "∀ {a b c f_a f_b f_c : Nat},   BrocardFactorial.SegmentOK a b f_a f_b →     BrocardFactorial.SegmentOK b c f_b f_c → BrocardFactorial.SegmentOK a c f_a f_c",
+      "BrocardFactorial.replayBlockOK_sound": "∀ (k a f_a w f_b : Nat),   Eq (BrocardFactorial.replayBlockOK k (instHAdd.hAdd a 1) f_a w f_b) Bool.true →     BrocardFactorial.SegmentOK a (instHAdd.hAdd a k) f_a f_b",
+      "BrocardFactorial.replayBlockOK_seg": "∀ (k w : Nat) {a b f_a f_b : Nat},   Eq (instHAdd.hAdd a k) b →     Eq (BrocardFactorial.replayBlockOK k (instHAdd.hAdd a 1) f_a w f_b) Bool.true →       BrocardFactorial.SegmentOK a b f_a f_b",
+      "BrocardFactorial.noDivRange_sound": "∀ (p lo k : Nat),   Eq (BrocardFactorial.noDivRange p lo k) Bool.true →     ∀ (d : Nat), instLENat.le lo d → instLTNat.lt d (instHAdd.hAdd lo k) → Ne (instHMod.hMod p d) 0",
+      "BrocardFactorial.noDivBlocks_sound": "∀ (p step lo blocks : Nat),   Eq (BrocardFactorial.noDivBlocks p step lo blocks) Bool.true →     ∀ (d : Nat),       instLENat.le lo d → instLTNat.lt d (instHAdd.hAdd lo (instHMul.hMul blocks step)) → Ne (instHMod.hMod p d) 0",
+      "BrocardFactorial.factorialReplay_shard00": "BrocardFactorial.SegmentOK 7 10087 5040   208954909526876466481679704108613547618348305418264632601005856771034452729286009231007338928772755",
+      "BrocardFactorial.factorialReplay_shard01": "BrocardFactorial.SegmentOK 10087 20167   208954909526876466481679704108613547618348305418264632601005856771034452729286009231007338928772755   254190764953394295076741133854618372223557747615862974661226529189285112402240632203151544665948240",
+      "BrocardFactorial.factorialReplay_shard02": "BrocardFactorial.SegmentOK 20167 30247   254190764953394295076741133854618372223557747615862974661226529189285112402240632203151544665948240   261957059794677258504270386290032497429755216413504786149554622150931000693197576802389424448016710",
+      "BrocardFactorial.factorialReplay_shard03": "BrocardFactorial.SegmentOK 30247 40327   261957059794677258504270386290032497429755216413504786149554622150931000693197576802389424448016710   856536495211362450511048473264168209836442008791869330595909021496934625748076626669562514857923779",
+      "BrocardFactorial.factorialReplay_shard04": "BrocardFactorial.SegmentOK 40327 50407   856536495211362450511048473264168209836442008791869330595909021496934625748076626669562514857923779   159215171717225921279049056461365322321168336207581456280768733512208224746673604880409512561611175",
+      "BrocardFactorial.factorialReplay_shard05": "BrocardFactorial.SegmentOK 50407 60487   159215171717225921279049056461365322321168336207581456280768733512208224746673604880409512561611175   278167075690902317376238509867756414455846382099164927044964660141011662868771708411288601084528199",
+      "BrocardFactorial.factorialReplay_shard06": "BrocardFactorial.SegmentOK 60487 70567   278167075690902317376238509867756414455846382099164927044964660141011662868771708411288601084528199   185958981684597744831808180104617473354956175216250468344382219110971549274618408170171858354494782",
+      "BrocardFactorial.factorialReplay_shard07": "BrocardFactorial.SegmentOK 70567 80647   185958981684597744831808180104617473354956175216250468344382219110971549274618408170171858354494782   321767910655724913517710553033180773979789464629636911641338274127744611908940573628892917138465995",
+      "BrocardFactorial.factorialReplay_shard08": "BrocardFactorial.SegmentOK 80647 90695   321767910655724913517710553033180773979789464629636911641338274127744611908940573628892917138465995   323136216103925603010855568116397156612417259129494271829743709449659343682163768673971197478969728",
+      "BrocardFactorial.factorialReplay_shard09": "BrocardFactorial.SegmentOK 90695 100743   323136216103925603010855568116397156612417259129494271829743709449659343682163768673971197478969728   817471485205714243425104791059363205216298229745638371011790500177303903398395140574998273447483292",
+      "BrocardFactorial.factorialReplay_shard10": "BrocardFactorial.SegmentOK 100743 110791   817471485205714243425104791059363205216298229745638371011790500177303903398395140574998273447483292   807680081104433445134504632994224569906991370425671309522583225375728146858867091662853728952796308",
+      "BrocardFactorial.factorialReplay_shard11": "BrocardFactorial.SegmentOK 110791 120839   807680081104433445134504632994224569906991370425671309522583225375728146858867091662853728952796308   600684900640307963437014797870126918475382100118240623175398214178376309705266200674692553592961384",
+      "BrocardFactorial.factorialReplay_shard12": "BrocardFactorial.SegmentOK 120839 130887   600684900640307963437014797870126918475382100118240623175398214178376309705266200674692553592961384   120397771088293117329522234858657252265245258332897182014418613459614505535520938438889488004855652",
+      "BrocardFactorial.factorialReplay_shard13": "BrocardFactorial.SegmentOK 130887 140935   120397771088293117329522234858657252265245258332897182014418613459614505535520938438889488004855652   481996860025441932165462169763665864399742335924205060485730400957438216772470735214996389682537841",
+      "BrocardFactorial.factorialReplay_shard14": "BrocardFactorial.SegmentOK 140935 150983   481996860025441932165462169763665864399742335924205060485730400957438216772470735214996389682537841   719010973136804204679232168956315383818412088077520616072428648689830221783196876959086437635595845",
+      "BrocardFactorial.factorialReplay_shard15": "BrocardFactorial.SegmentOK 150983 161000   719010973136804204679232168956315383818412088077520616072428648689830221783196876959086437635595845   667213817853343301230905769525078652125359175255553290814526629880261769476593942374773346794817210",
+      "BrocardFactorial.no_brown_solutions_8_to_161000": "BrocardFactorial.NoBrownInInterval 7 161000",
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional": "∀ {n m : Nat},   instLTNat.lt 7 n →     BrocardFactorial.IsBrownPair n m →       And (instLENat.le 160505 n)         (instLTNat.lt           (instHPow.hPow (BrocardFactorial.radical (instHMul.hMul (instHMul.hMul n.factorial 1) (instHPow.hPow m 2))) 5)           (instHPow.hPow (instHPow.hPow m 2) 3))",
+      "BrocardFactorial.theorem_3_2_sieve_prime_gt": "∀ {n p e : Nat},   instLENat.le 4 n →     Nat.Prime p →       (∀ (m : Nat), Not ((instHPow.hPow p e).ModEq (instHPow.hPow m 2) (instHAdd.hAdd n.factorial 1))) →         instLTNat.lt n p",
+      "BrocardFactorial.twoRegimeTotalCost": "Nat → Nat → (Nat → Nat) → Nat",
+      "BrocardFactorial.theorem_3_2_two_regime_lower_bound": "∀ {N K : Nat},   instLENat.le 1 N →     instLENat.le (instHDiv.hDiv (Nat.log 2 N) 2) K →       ∀ (S : Nat → Nat),         (∀ (i : Nat),             instLTNat.lt i (instHDiv.hDiv (Nat.log 2 N) 2) → instLENat.le (instHDiv.hDiv N (instHPow.hPow 2 i)) (S i)) →           instLENat.le (instHMul.hMul (instHDiv.hDiv (Nat.log 2 N) 2) N) (BrocardFactorial.twoRegimeTotalCost N K S)",
+      "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound": "∀ (N K : Nat) (S : Nat → Nat),   (∀ (i : Nat), instLTNat.lt i K → instLENat.le (S i) (instHDiv.hDiv N (instHPow.hPow 2 i))) →     instLENat.le       ((Finset.Ico (instHAdd.hAdd (instHDiv.hDiv (Nat.log 2 N) 2) 1) K).sum fun i =>         BrocardFactorial.twoRegimePassCost N (S i))       (instHMul.hMul 2 N)",
+      "BrocardFactorial.theorem_3_2_block_checkpoint_factorization": "∀ (B q r : Nat),   Eq (instHAdd.hAdd (instHMul.hMul q B) r).factorial     (instHMul.hMul (instHMul.hMul q B).factorial ((Finset.Icc 1 r).prod fun j => instHAdd.hAdd (instHMul.hMul q B) j))",
+      "BrocardFactorial.theorem_3_2_checkpoint_step": "∀ (B q : Nat),   Eq (instHMul.hMul (instHAdd.hAdd q 1) B).factorial.cast     (instHMul.hMul (instHMul.hMul q B).factorial.cast       (Polynomial.eval (instHMul.hMul q B).cast (BrocardFactorial.brocardProd B)))",
+      "BrocardFactorial.polyFwdDiffStep": "Int → Polynomial Int → Polynomial Int",
+      "BrocardFactorial.polyFwdDiff": "Int → Nat → Polynomial Int → Polynomial Int",
+      "BrocardFactorial.theorem_3_2_forward_diff_const": "∀ (B : Nat),   Eq (BrocardFactorial.polyFwdDiff B.cast B (BrocardFactorial.brocardProd B))     (RingHom.instFunLike.coe Polynomial.C (instHMul.hMul B.factorial.cast (instHPow.hPow B.cast B)))",
+      "BrocardFactorial.sharedCheckpointMulPassCost": "Nat → Nat → Nat → Nat",
+      "BrocardFactorial.mulStride": "Nat → Nat",
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops": "∀ {N K : Nat},   instLENat.le 1 N →     instLENat.le K (instHAdd.hAdd (Nat.log 2 N) 1) →       ∀ (S : Nat → Nat),         (∀ (i : Nat), instLTNat.lt i K → instLENat.le (S i) (instHDiv.hDiv N (instHPow.hPow 2 i))) →           instLENat.le             ((Finset.range K).sum fun i =>               BrocardFactorial.sharedCheckpointMulPassCost N (BrocardFactorial.mulStride i) (S i))             (instHMul.hMul 12 N)",
+      "BrocardFactorial.sharedCheckpointRingPassCost": "Nat → Nat → Nat → Nat",
+      "BrocardFactorial.ringStride": "Nat → Nat → Nat",
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops": "∀ {N K : Nat},   instLENat.le 1 N →     instLENat.le K (instHAdd.hAdd (Nat.log 2 N) 1) →       ∀ (S : Nat → Nat),         (∀ (i : Nat), instLTNat.lt i K → instLENat.le (S i) (instHDiv.hDiv N (instHPow.hPow 2 i))) →           instLENat.le             ((Finset.range K).sum fun i =>               BrocardFactorial.sharedCheckpointRingPassCost N (BrocardFactorial.ringStride N i) (S i))             (instHAdd.hAdd               (instHMul.hMul (instHMul.hMul 3 N) (instHAdd.hAdd (Nat.log 2 (instHAdd.hAdd (Nat.log 2 N) 1)) 1))               (instHMul.hMul 266 N))"
+    },
+    "trusted_definition_surface": [],
+    "custom_definition_count": 0,
+    "spec_comparator_checked": 98,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "BrocardFactorial.brown_four": "BrocardFactorial.IsBrownPair 4 5",
+      "BrocardFactorial.brown_five": "BrocardFactorial.IsBrownPair 5 11",
+      "BrocardFactorial.brown_seven": "BrocardFactorial.IsBrownPair 7 71",
+      "BrocardFactorial.brown_six_at_one": "Polynomial.eval 1 (BrocardFactorial.brocardPoly 6) = 71 ^ 2",
+      "BrocardFactorial.brown_six_at_neg_eight": "Polynomial.eval (-8) (BrocardFactorial.brocardPoly 6) = 71 ^ 2",
+      "BrocardFactorial.euler_k4_identity": "BrocardFactorial.brocardPoly 4 = (Polynomial.X ^ 2 + Polynomial.C 5 * Polynomial.X + Polynomial.C 5) ^ 2",
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPolyQ_iff": "∀ {k : ℕ}, 1 ≤ k → (IsSquare (BrocardFactorial.brocardPolyQ k) ↔ k = 4)",
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPoly_iff": "∀ {k : ℕ}, 1 ≤ k → (IsSquare (BrocardFactorial.brocardPoly k) ↔ k = 4)",
+      "BrocardFactorial.laurentTrunc_monic": "∀ (r : ℕ), (BrocardFactorial.laurentTrunc r).Monic",
+      "BrocardFactorial.laurentTrunc_natDegree": "∀ (r : ℕ), (BrocardFactorial.laurentTrunc r).natDegree = r",
+      "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le": "∀ {r : ℕ}, 1 ≤ r → (BrocardFactorial.laurentTrunc r ^ 2 - BrocardFactorial.brocardPolyQ (2 * r)).natDegree ≤ r - 1",
+      "BrocardFactorial.laurentTrunc_unique": "∀ {r : ℕ}, 1 ≤ r → ∀ {P : Polynomial ℚ}, P.Monic → P.natDegree = r → (P ^ 2 - BrocardFactorial.brocardPolyQ (2 * r)).natDegree ≤ r - 1 → P = BrocardFactorial.laurentTrunc r",
+      "BrocardFactorial.laurentDenom_pos": "∀ (r : ℕ), 0 < BrocardFactorial.laurentDenom r",
+      "BrocardFactorial.polyClearedBy_laurentTrunc_iff": "∀ (r d : ℕ), BrocardFactorial.PolyClearedBy d (BrocardFactorial.laurentTrunc r) ↔ BrocardFactorial.laurentDenom r ∣ d",
+      "BrocardFactorial.laurentDenom_le_of_polyClearedBy": "∀ {r d : ℕ}, 0 < d → BrocardFactorial.PolyClearedBy d (BrocardFactorial.laurentTrunc r) → BrocardFactorial.laurentDenom r ≤ d",
+      "BrocardFactorial.laurentDenom_mod_four_eq_zero": "∀ (s : ℕ), BrocardFactorial.laurentDenom (4 * s) = 1",
+      "BrocardFactorial.exists_int_poly_laurentTrunc_four_mul": "∀ (s : ℕ), ∃ (P : Polynomial ℤ), Polynomial.map (Int.castRingHom ℚ) P = BrocardFactorial.laurentTrunc (4 * s)",
+      "BrocardFactorial.laurentDenom_mod_four_eq_two": "∀ (s : ℕ), BrocardFactorial.laurentDenom (4 * s + 2) = 2 ^ padicValNat 2 (2 * s + 1).factorial",
+      "BrocardFactorial.laurentDenom_odd": "∀ (m : ℕ), BrocardFactorial.laurentDenom (2 * m + 1) = 2 ^ (2 * (2 * m + 1) - BrocardFactorial.binDigitSum (2 * m + 1))",
+      "BrocardFactorial.theorem_1_2_laurent_denom_trichotomy": "∀ (r : ℕ), BrocardFactorial.laurentDenom r = BrocardFactorial.laurentDenomFormula r",
+      "BrocardFactorial.laurentIntPoly_map": "∀ (r : ℕ), Polynomial.map (Int.castRingHom ℚ) (BrocardFactorial.laurentIntPoly r) = Polynomial.C ↑(BrocardFactorial.laurentDenom r) * BrocardFactorial.laurentTrunc r",
+      "BrocardFactorial.theorem_1_3_delta_natDegree_le": "∀ {r : ℕ}, 1 ≤ r → (BrocardFactorial.brocardDelta r).natDegree ≤ r - 1",
+      "BrocardFactorial.theorem_1_3_delta_ne_zero": "∀ {r : ℕ}, 1 ≤ r → r ≠ 2 → BrocardFactorial.brocardDelta r ≠ 0",
+      "BrocardFactorial.abs_sq_sub_sq_ge": "∀ {X Y : ℤ}, 1 ≤ X → 0 ≤ Y → X ≠ Y → 2 * X - 1 ≤ |X ^ 2 - Y ^ 2|",
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion": "∀ {k : ℕ}, Even k → ∀ {D X0 σ : ℤ}, 1 ≤ D → σ = 1 ∨ σ = -1 → ∀ {A_int Δ : Polynomial ℤ}, A_int ^ 2 - Polynomial.C (D ^ 2) * BrocardFactorial.brocardPoly k = Δ → BrocardFactorial.PolyPosShift A_int X0 → BrocardFactorial.PolyPosShift (Polynomial.C σ * Δ) X0 → BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 - Polynomial.C σ * Δ) X0 → ∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly k) = y ^ 2 → -↑k - X0 ≤ x ∧ x < X0",
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion_both": "∀ {k : ℕ}, Even k → ∀ {D X0 σ : ℤ}, 1 ≤ D → σ = 1 ∨ σ = -1 → ∀ {A_int Δ : Polynomial ℤ}, A_int ^ 2 - Polynomial.C (D ^ 2) * BrocardFactorial.brocardPoly k = Δ → BrocardFactorial.PolyPosShift A_int X0 → BrocardFactorial.PolyPosShift (Polynomial.C σ * Δ) X0 → BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 - Δ) X0 → BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 + Δ) X0 → ∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly k) = y ^ 2 → -↑k - X0 ≤ x ∧ x < X0",
+      "BrocardFactorial.theorem_1_3_solutions_k2": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 2) = y ^ 2 ↔ (x = -2 ∨ x = -1) ∧ (y = 1 ∨ y = -1)",
+      "BrocardFactorial.theorem_1_3_solutions_k4": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 4) = y ^ 2 ↔ y = x ^ 2 + 5 * x + 5 ∨ y = -(x ^ 2 + 5 * x + 5)",
+      "BrocardFactorial.theorem_1_3_solutions_k6": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 6) = y ^ 2 ↔ (-6 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1) ∨ (x = 1 ∨ x = -8) ∧ (y = 71 ∨ y = -71)",
+      "BrocardFactorial.theorem_1_3_solutions_k8": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 8) = y ^ 2 ↔ (-8 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "BrocardFactorial.theorem_1_3_solutions_k12": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 12) = y ^ 2 ↔ (-12 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "BrocardFactorial.theorem_1_3_solutions_k10": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 10) = y ^ 2 ↔ (-10 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "BrocardFactorial.theorem_1_3_solutions_k14": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 14) = y ^ 2 ↔ (-14 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "BrocardFactorial.theorem_1_3_solutions_k16": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 16) = y ^ 2 ↔ (-16 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "BrocardFactorial.theorem_1_3_solutions_k20": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 20) = y ^ 2 ↔ (-20 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "BrocardFactorial.theorem_1_3_solutions_k24": "∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 24) = y ^ 2 ↔ (-24 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)",
+      "BrocardFactorial.theorem_2_1_exists_odd_prime_nonresidue": "∀ {A : ℤ}, A ≠ 0 → ¬IsSquare A → ∃ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p < 8 * A.natAbs ∧ ¬↑p ∣ A ∧ jacobiSym A p = -1 ∧ ¬IsSquare ↑A",
+      "BrocardFactorial.theorem_2_1_no_factorial_shift_solution": "∀ {A : ℤ}, A ≠ 0 → ¬IsSquare A → ∃ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p < 8 * A.natAbs ∧ ¬↑p ∣ A ∧ jacobiSym A p = -1 ∧ ∀ (n : ℕ), p ≤ n → ∀ (m : ℤ), ↑n.factorial + A ≠ m ^ 2",
+      "BrocardFactorial.theorem_2_2_two_adic_absorption": "∀ {n u m : ℕ}, 1 ≤ u → n.factorial + u ^ 2 = m ^ 2 → 2 * padicValNat 2 u + 3 ≤ n - BrocardFactorial.binDigitSum n → padicValNat 2 (m - u) = padicValNat 2 u + 1 ∧ padicValNat 2 (m + u) = n - BrocardFactorial.binDigitSum n - padicValNat 2 u - 1 ∨ padicValNat 2 (m + u) = padicValNat 2 u + 1 ∧ padicValNat 2 (m - u) = n - BrocardFactorial.binDigitSum n - padicValNat 2 u - 1",
+      "BrocardFactorial.theorem_2_2_two_adic_absorption_finset": "∀ {n u m : ℕ}, 1 ≤ u → n.factorial + u ^ 2 = m ^ 2 → 2 * padicValNat 2 u + 3 ≤ n - BrocardFactorial.binDigitSum n → {padicValNat 2 (m - u), padicValNat 2 (m + u)} = {padicValNat 2 u + 1, n - BrocardFactorial.binDigitSum n - padicValNat 2 u - 1}",
+      "BrocardFactorial.theorem_2_2_primorial_lt_three_pow": "∀ (n : ℕ), 1 ≤ n → BrocardFactorial.primorial n < 3 ^ n",
+      "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff": "∀ {u K_num K_den p_eps q_eps : ℕ}, 1 ≤ u → 1 ≤ K_num → 1 ≤ K_den → 1 ≤ p_eps → p_eps < q_eps → BrocardFactorial.WeakABC K_num K_den p_eps q_eps → ∀ {n m : ℕ}, n.factorial + u ^ 2 = m ^ 2 → n < BrocardFactorial.weakABCCutoff u K_num p_eps q_eps",
+      "BrocardFactorial.theorem_2_3_reyssat_below_five_thirds": "2 + 3 ^ 10 * 109 = 23 ^ 5 ∧ Nat.Coprime 2 (3 ^ 10 * 109) ∧ (23 ^ 5) ^ 3 < (2 * 3 * 109 * 23) ^ 5 ∧ 23 ^ 15 < 15042 ^ 5",
+      "BrocardFactorial.theorem_2_3_reyssat_radical_eq": "BrocardFactorial.radical (2 * (3 ^ 10 * 109) * 23 ^ 5) = 15042",
+      "BrocardFactorial.theorem_2_3_reyssat_radical_below_five_thirds": "2 + 3 ^ 10 * 109 = 23 ^ 5 ∧ Nat.Coprime 2 (3 ^ 10 * 109) ∧ (23 ^ 5) ^ 3 < BrocardFactorial.radical (2 * (3 ^ 10 * 109) * 23 ^ 5) ^ 5",
+      "BrocardFactorial.factorial_gt_59049_pow_base": "59049 ^ 160505 < Nat.factorial 160505",
+      "BrocardFactorial.factorial_lt_59049_pow_pred": "Nat.factorial 160504 < 59049 ^ 160504",
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul": "∀ {n : ℕ}, 160505 ≤ n → 3 ^ (10 * n) < n.factorial",
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul_iff": "∀ (n : ℕ), 3 ^ (10 * n) < n.factorial ↔ 160505 ≤ n",
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge": "∀ {n m : ℕ}, 160505 ≤ n → BrocardFactorial.IsBrownPair n m → n.factorial.Coprime 1 ∧ BrocardFactorial.radical (n.factorial * 1 * m ^ 2) ^ 5 < (m ^ 2) ^ 3",
+      "BrocardFactorial.theorem_2_3_of_noBrownInInterval": "∀ {N : ℕ}, 160504 ≤ N → BrocardFactorial.NoBrownInInterval 7 N → ∀ {n m : ℕ}, 7 < n → BrocardFactorial.IsBrownPair n m → 160505 ≤ n ∧ BrocardFactorial.radical (n.factorial * 1 * m ^ 2) ^ 5 < (m ^ 2) ^ 3",
+      "BrocardFactorial.no_brown_solutions_8_to_161000": "BrocardFactorial.NoBrownInInterval 7 161000",
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional": "∀ {n m : ℕ}, 7 < n → BrocardFactorial.IsBrownPair n m → 160505 ≤ n ∧ BrocardFactorial.radical (n.factorial * 1 * m ^ 2) ^ 5 < (m ^ 2) ^ 3",
+      "BrocardFactorial.theorem_3_1_padic_and_real_solubility": "∀ {n : ℕ}, 4 ≤ n → IsSquare ↑(n.factorial + 1) ∧ n.factorial + 1 ≡ 1 [MOD 8] ∧ ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], p ≤ n → IsSquare ↑(n.factorial + 1) ∧ IsSquare ↑(n.factorial + 1)",
+      "BrocardFactorial.theorem_3_1_universal_local_solubility": "∀ {n : ℕ}, 4 ≤ n → (∀ (e : ℕ), ∃ (m : ℕ), m ^ 2 ≡ n.factorial + 1 [MOD 2 ^ e]) ∧ (∀ (p : ℕ), Nat.Prime p → p ≤ n → ∀ (e : ℕ), ∃ (m : ℕ), m ^ 2 ≡ n.factorial + 1 [MOD p ^ e]) ∧ ∀ (M : ℕ), 0 < M → (∀ p ∈ M.primeFactors, p ≤ n) → ∃ (m : ℕ), m ^ 2 ≡ n.factorial + 1 [MOD M]",
+      "BrocardFactorial.theorem_3_2_sieve_prime_gt": "∀ {n p e : ℕ}, 4 ≤ n → Nat.Prime p → (∀ (m : ℕ), ¬m ^ 2 ≡ n.factorial + 1 [MOD p ^ e]) → n < p",
+      "BrocardFactorial.theorem_3_2_two_regime_lower_bound": "∀ {N K : ℕ}, 1 ≤ N → Nat.log 2 N / 2 ≤ K → ∀ (S : ℕ → ℕ), (∀ i < Nat.log 2 N / 2, N / 2 ^ i ≤ S i) → Nat.log 2 N / 2 * N ≤ BrocardFactorial.twoRegimeTotalCost N K S",
+      "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound": "∀ (N K : ℕ) (S : ℕ → ℕ), (∀ i < K, S i ≤ N / 2 ^ i) → ∑ i ∈ Finset.Ico (Nat.log 2 N / 2 + 1) K, BrocardFactorial.twoRegimePassCost N (S i) ≤ 2 * N",
+      "BrocardFactorial.theorem_3_2_block_checkpoint_factorization": "∀ (B q r : ℕ), (q * B + r).factorial = (q * B).factorial * ∏ j ∈ Finset.Icc 1 r, (q * B + j)",
+      "BrocardFactorial.theorem_3_2_checkpoint_step": "∀ (B q : ℕ), ↑((q + 1) * B).factorial = ↑(q * B).factorial * Polynomial.eval (↑(q * B)) (BrocardFactorial.brocardProd B)",
+      "BrocardFactorial.theorem_3_2_forward_diff_const": "∀ (B : ℕ), BrocardFactorial.polyFwdDiff (↑B) B (BrocardFactorial.brocardProd B) = Polynomial.C (↑B.factorial * ↑B ^ B)",
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops": "∀ {N K : ℕ}, 1 ≤ N → K ≤ Nat.log 2 N + 1 → ∀ (S : ℕ → ℕ), (∀ i < K, S i ≤ N / 2 ^ i) → ∑ i ∈ Finset.range K, BrocardFactorial.sharedCheckpointMulPassCost N (BrocardFactorial.mulStride i) (S i) ≤ 12 * N",
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops": "∀ {N K : ℕ}, 1 ≤ N → K ≤ Nat.log 2 N + 1 → ∀ (S : ℕ → ℕ), (∀ i < K, S i ≤ N / 2 ^ i) → ∑ i ∈ Finset.range K, BrocardFactorial.sharedCheckpointRingPassCost N (BrocardFactorial.ringStride N i) (S i) ≤ 3 * N * (Nat.log 2 (Nat.log 2 N + 1) + 1) + 266 * N"
+    },
+    "statement_sha256": {
+      "BrocardFactorial.brown_four": "fb2c23362b401d4cf4c70de5136e884e10065df44d9c6b39c2c991d25ba51630",
+      "BrocardFactorial.brown_five": "dfd4ebd03d6a3dd9266fa7bf15aa5e28b6717ad8092813887f7ffab87082eade",
+      "BrocardFactorial.brown_seven": "3e3fbb3e6b549907518ffe97105e334b2365061d6dfc5d8b139479edaa7d3348",
+      "BrocardFactorial.brown_six_at_one": "a6ce75f925d60bcbbe01ef50181fac45eedc071e79d11e8c169476ccf1c5fe5c",
+      "BrocardFactorial.brown_six_at_neg_eight": "f43ca612c7bfb4fff9d48b2e59955b6a6fcd2996a179952e608ead07e4e8b7a0",
+      "BrocardFactorial.euler_k4_identity": "0300f0205bc7377da24439ad83f039354eff7348cc842a9e00084babe1bdd962",
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPolyQ_iff": "54a9b59118d6e6beb000b1c98fa7d82c0f3f0d0372fbe59e4662f0524c38abac",
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPoly_iff": "832dc0ad437c52e29b6c10734fec01183c976f0408918073079b0d3981430f62",
+      "BrocardFactorial.laurentTrunc_monic": "941b1e8c3a95b0b6f68b42af9fa603f25a755eea5ff384dbbdf55f386cc8bd0e",
+      "BrocardFactorial.laurentTrunc_natDegree": "8387759b4a00cf850a7b5f3807fc6c27dfdf5817ce4425eb87b3ac5f370949e9",
+      "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le": "38a18e7df99fc7aec12beb283e75b8a14e5c9acbe76ff26ab55660199ae4df1d",
+      "BrocardFactorial.laurentTrunc_unique": "e6a576110cbedb85857eba73dac2d1f56a18c0c673942bdc798db63d1699aa89",
+      "BrocardFactorial.laurentDenom_pos": "48f58aaa881f3af34cb01167d40a7a9b2080fea47b3e3aa7339c06c9eb01af12",
+      "BrocardFactorial.polyClearedBy_laurentTrunc_iff": "db0bedb59aea949943df21e519d670078295c397f393f52a9141a373d7a2d1c5",
+      "BrocardFactorial.laurentDenom_le_of_polyClearedBy": "f17d18b1f42fca763320f8dc68555f571b9a97c267989612c91c3860122b4cdd",
+      "BrocardFactorial.laurentDenom_mod_four_eq_zero": "b288adb3b75ce3ed5b8a1e07601b10285ed4c49ff58f3a66bfa0ba5ebab2ad49",
+      "BrocardFactorial.exists_int_poly_laurentTrunc_four_mul": "6f04d325b324aa21ef47e6e9b2b721a8eb485d7f74b0fff8e4fe75c348368da8",
+      "BrocardFactorial.laurentDenom_mod_four_eq_two": "67f7055c690c190f7316158a47f26a51164129f183d88efe2a0e2c2688800f14",
+      "BrocardFactorial.laurentDenom_odd": "0fb869f01284738e083977ef46cfb77f83e421557f1e949d4912a501dd1d516e",
+      "BrocardFactorial.theorem_1_2_laurent_denom_trichotomy": "c9b87b5263c8826908e894669c81595b4b683d352c66961529dc61e8a01de9bd",
+      "BrocardFactorial.laurentIntPoly_map": "a9c9b8ef92ac9035494dfdb06fad122f5759ee57e0c527c0b55baf893d989105",
+      "BrocardFactorial.theorem_1_3_delta_natDegree_le": "7e9eb3b8ee79545bb258b86f9a7b8cbe6293d1b046c1b63dfa11dc601cbd6ba5",
+      "BrocardFactorial.theorem_1_3_delta_ne_zero": "2f2c64fa5924cd1e3d08ec62d67150e04ab35e60b45b326338452f70fb5ecd2e",
+      "BrocardFactorial.abs_sq_sub_sq_ge": "e19312b09f0c801beca6ab2c78294959eef4192e5b57bcd5c89fadca783e0e4d",
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion": "d288c747344c2e073d42ef6d4ec262fbbbf3e926b715176e5ef223a79b6d50f3",
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion_both": "ee2b764920335ecd93822a15ccd507931a95c722230e2677f65d7fb85dc608c5",
+      "BrocardFactorial.theorem_1_3_solutions_k2": "dd5efc667110876e678ec89c0fb906b54f0c1a9978708003ab39b17facb0c1f3",
+      "BrocardFactorial.theorem_1_3_solutions_k4": "a2d52ec66e2fe80fe7819ed970139b0d506fdcaebad72275e3e1276f45a2bfea",
+      "BrocardFactorial.theorem_1_3_solutions_k6": "86858e01e693e5b183fbac3e433f28d7a5293fcdbe2983dd29da778396c53263",
+      "BrocardFactorial.theorem_1_3_solutions_k8": "8648a8de5db1f6fdb3c0d80e18909d5fc199c5b987af95e5575573e312f1b9e6",
+      "BrocardFactorial.theorem_1_3_solutions_k12": "97347a04bd36195eb9e37d0afde2d74fd61ddd79b44621f89f5cfe33560e52f9",
+      "BrocardFactorial.theorem_1_3_solutions_k10": "b7ce8893f364125f4e4395679e19dbcbcb11c5af13c2ced24dc48d61749e5058",
+      "BrocardFactorial.theorem_1_3_solutions_k14": "1f2c035420206cfb35aa053b702b6017d7e86044c597fd1c4950a3529005a69a",
+      "BrocardFactorial.theorem_1_3_solutions_k16": "2ea7e9bde1f389d2e931c7f0a11d8826ab65d5124113de2c8906e6364707f54b",
+      "BrocardFactorial.theorem_1_3_solutions_k20": "04934387818c50e3a5b63675ab4a2eea59924604286e9c70aaf66cee781f66e6",
+      "BrocardFactorial.theorem_1_3_solutions_k24": "b6306de5ed36bc3ec8f59c14ac529f6d2a4aefaa0c14e0572c952df9a9f82d02",
+      "BrocardFactorial.theorem_2_1_exists_odd_prime_nonresidue": "d5c855e86ad9d431c94666cc9cb10c28e3559b49e9498b6eec41189dbc87d478",
+      "BrocardFactorial.theorem_2_1_no_factorial_shift_solution": "44798acd84f66a55e33d5a5e72fc5f52f06bd0ee91bf51f1cfd31a68264a385d",
+      "BrocardFactorial.theorem_2_2_two_adic_absorption": "77401c4bc4394d91ce2e6c4b5d6638c73879aa9a7740d86e334a4ef2f3947bbf",
+      "BrocardFactorial.theorem_2_2_two_adic_absorption_finset": "b055d7fa1d6b1d461a0c72709abbb403140cdf0fff90f519b2794872f5e5940d",
+      "BrocardFactorial.theorem_2_2_primorial_lt_three_pow": "bff4cfd2c6f26e194fad7bc19e4f65a9e9709a2f3145069421e2920ae409e24e",
+      "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff": "f157748587f774684bf4ec489435186b7baf07eb4635d664eac19ab6fe186666",
+      "BrocardFactorial.theorem_2_3_reyssat_below_five_thirds": "754a7e1c5f7dd8324679cd80a54eb9dc5a8f00d46a8a71da7206189b50d8d352",
+      "BrocardFactorial.theorem_2_3_reyssat_radical_eq": "a1b12e63a03bb480c6207bc940f7661caac0298e52d8b5b22b562e871cad7d90",
+      "BrocardFactorial.theorem_2_3_reyssat_radical_below_five_thirds": "68eb4aa8994302ff513acb2bda9fb06ad08c49050f7c90f0f2b5264ff33c7f46",
+      "BrocardFactorial.factorial_gt_59049_pow_base": "ce52564b15ebfc6b69689247564dfb3912cef85e13ea89a7f405163f5d37081d",
+      "BrocardFactorial.factorial_lt_59049_pow_pred": "663b82daf741f63e212aabfdad0f1869b49c80e99cacba077968b2d25273e251",
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul": "d7361f26759f535548d49e9aba423664829fd31b407041a74bff25dde1ca55c0",
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul_iff": "279b016f861b222f96704f77b2b15b30749e8f9cdb72d94bed173fd55717fd37",
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge": "d2b1193f35ee15f6f503fb7229ae087449bf00b5c59a3d5c092f90d6a060aa89",
+      "BrocardFactorial.theorem_2_3_of_noBrownInInterval": "9f0a8c4f6b220442edbdb443c8cbc6a4244e8e7e0204a930a43df511d6be2e11",
+      "BrocardFactorial.no_brown_solutions_8_to_161000": "521ceb31d2bc736be16c2ccbacd908bc8fbdd6c211af6cbe46d103c60ce768fa",
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional": "f8fecc4bf94a95f713142cd18b17d04c1dff298690a674fbd94b9a0870ea3b49",
+      "BrocardFactorial.theorem_3_1_padic_and_real_solubility": "3271b1bb8e61f491e3b301f080bc16d4c27b5d8948dfd3176864b32d66b53e08",
+      "BrocardFactorial.theorem_3_1_universal_local_solubility": "6391cc5f59f1c67f76acb22ccf13631813f9268891fcd1eaa17c018d8de89e12",
+      "BrocardFactorial.theorem_3_2_sieve_prime_gt": "a77919edde827fa56c703679254da7ad85af146e6755bb7d77b94d55b9797891",
+      "BrocardFactorial.theorem_3_2_two_regime_lower_bound": "91121947d361995b906afda68fee3bb8c0d74d92e45051b24e160ca8d003b43b",
+      "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound": "fe85c7dcd08a8e1ba79cfb94f88c1334af7f8ed8db58ca121141edd6e5e04105",
+      "BrocardFactorial.theorem_3_2_block_checkpoint_factorization": "ca9467f99fd9fe80be8ec645eb03985a597a1ba6fe4bc0ee4a3525ec386f6f99",
+      "BrocardFactorial.theorem_3_2_checkpoint_step": "e62afcb6adb695effd1ce4570891246c9e25275ea0ae29e0f4985df3ff513e3f",
+      "BrocardFactorial.theorem_3_2_forward_diff_const": "0f56d8b20e0b2029dddde368a4bf88be65bd6ff1fd88353bd44e309aadcad06b",
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops": "11cba9247b0130649deafb2538b177415afbcbd4c7e5ba6ee2f6cef137e5be21",
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops": "6ac897fbc395f165ece5b393fb3b7b5d2f0e24a84f70575766163a144b416de4"
+    },
+    "binders": {
+      "BrocardFactorial.brown_four": 0,
+      "BrocardFactorial.brown_five": 0,
+      "BrocardFactorial.brown_seven": 0,
+      "BrocardFactorial.brown_six_at_one": 0,
+      "BrocardFactorial.brown_six_at_neg_eight": 0,
+      "BrocardFactorial.euler_k4_identity": 0,
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPolyQ_iff": 2,
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPoly_iff": 2,
+      "BrocardFactorial.laurentTrunc_monic": 1,
+      "BrocardFactorial.laurentTrunc_natDegree": 1,
+      "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le": 2,
+      "BrocardFactorial.laurentTrunc_unique": 6,
+      "BrocardFactorial.laurentDenom_pos": 1,
+      "BrocardFactorial.polyClearedBy_laurentTrunc_iff": 2,
+      "BrocardFactorial.laurentDenom_le_of_polyClearedBy": 4,
+      "BrocardFactorial.laurentDenom_mod_four_eq_zero": 1,
+      "BrocardFactorial.exists_int_poly_laurentTrunc_four_mul": 1,
+      "BrocardFactorial.laurentDenom_mod_four_eq_two": 1,
+      "BrocardFactorial.laurentDenom_odd": 1,
+      "BrocardFactorial.theorem_1_2_laurent_denom_trichotomy": 1,
+      "BrocardFactorial.laurentIntPoly_map": 1,
+      "BrocardFactorial.theorem_1_3_delta_natDegree_le": 2,
+      "BrocardFactorial.theorem_1_3_delta_ne_zero": 3,
+      "BrocardFactorial.abs_sq_sub_sq_ge": 5,
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion": 16,
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion_both": 17,
+      "BrocardFactorial.theorem_1_3_solutions_k2": 2,
+      "BrocardFactorial.theorem_1_3_solutions_k4": 2,
+      "BrocardFactorial.theorem_1_3_solutions_k6": 2,
+      "BrocardFactorial.theorem_1_3_solutions_k8": 2,
+      "BrocardFactorial.theorem_1_3_solutions_k12": 2,
+      "BrocardFactorial.theorem_1_3_solutions_k10": 2,
+      "BrocardFactorial.theorem_1_3_solutions_k14": 2,
+      "BrocardFactorial.theorem_1_3_solutions_k16": 2,
+      "BrocardFactorial.theorem_1_3_solutions_k20": 2,
+      "BrocardFactorial.theorem_1_3_solutions_k24": 2,
+      "BrocardFactorial.theorem_2_1_exists_odd_prime_nonresidue": 3,
+      "BrocardFactorial.theorem_2_1_no_factorial_shift_solution": 3,
+      "BrocardFactorial.theorem_2_2_two_adic_absorption": 6,
+      "BrocardFactorial.theorem_2_2_two_adic_absorption_finset": 6,
+      "BrocardFactorial.theorem_2_2_primorial_lt_three_pow": 2,
+      "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff": 14,
+      "BrocardFactorial.theorem_2_3_reyssat_below_five_thirds": 0,
+      "BrocardFactorial.theorem_2_3_reyssat_radical_eq": 0,
+      "BrocardFactorial.theorem_2_3_reyssat_radical_below_five_thirds": 0,
+      "BrocardFactorial.factorial_gt_59049_pow_base": 0,
+      "BrocardFactorial.factorial_lt_59049_pow_pred": 0,
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul": 2,
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul_iff": 1,
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge": 4,
+      "BrocardFactorial.theorem_2_3_of_noBrownInInterval": 7,
+      "BrocardFactorial.no_brown_solutions_8_to_161000": 4,
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional": 4,
+      "BrocardFactorial.theorem_3_1_padic_and_real_solubility": 2,
+      "BrocardFactorial.theorem_3_1_universal_local_solubility": 2,
+      "BrocardFactorial.theorem_3_2_sieve_prime_gt": 6,
+      "BrocardFactorial.theorem_3_2_two_regime_lower_bound": 6,
+      "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound": 4,
+      "BrocardFactorial.theorem_3_2_block_checkpoint_factorization": 3,
+      "BrocardFactorial.theorem_3_2_checkpoint_step": 2,
+      "BrocardFactorial.theorem_3_2_forward_diff_const": 1,
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops": 6,
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops": 6
+    },
+    "nonvacuity": {
+      "BrocardFactorial.brown_four": "True",
+      "BrocardFactorial.brown_five": "True",
+      "BrocardFactorial.brown_seven": "True",
+      "BrocardFactorial.brown_six_at_one": "True",
+      "BrocardFactorial.brown_six_at_neg_eight": "True",
+      "BrocardFactorial.euler_k4_identity": "True",
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPolyQ_iff": "∃ (k : ℕ) (_ : 1 ≤ k), True",
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPoly_iff": "∃ (k : ℕ) (_ : 1 ≤ k), True",
+      "BrocardFactorial.laurentTrunc_monic": "∃ (r : ℕ), True",
+      "BrocardFactorial.laurentTrunc_natDegree": "∃ (r : ℕ), True",
+      "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le": "∃ (r : ℕ) (_ : 1 ≤ r), True",
+      "BrocardFactorial.laurentTrunc_unique": "∃ (r : ℕ) (_ : 1 ≤ r) (P : Polynomial ℚ) (_ : P.Monic) (_ : P.natDegree = r) (_ : (P ^ 2 - BrocardFactorial.brocardPolyQ (2 * r)).natDegree ≤ r - 1), True",
+      "BrocardFactorial.laurentDenom_pos": "∃ (r : ℕ), True",
+      "BrocardFactorial.polyClearedBy_laurentTrunc_iff": "∃ (r : ℕ) (d : ℕ), True",
+      "BrocardFactorial.laurentDenom_le_of_polyClearedBy": "∃ (r : ℕ) (d : ℕ) (_ : 0 < d) (_ : BrocardFactorial.PolyClearedBy d (BrocardFactorial.laurentTrunc r)), True",
+      "BrocardFactorial.laurentDenom_mod_four_eq_zero": "∃ (s : ℕ), True",
+      "BrocardFactorial.exists_int_poly_laurentTrunc_four_mul": "∃ (s : ℕ), True",
+      "BrocardFactorial.laurentDenom_mod_four_eq_two": "∃ (s : ℕ), True",
+      "BrocardFactorial.laurentDenom_odd": "∃ (m : ℕ), True",
+      "BrocardFactorial.theorem_1_2_laurent_denom_trichotomy": "∃ (r : ℕ), True",
+      "BrocardFactorial.laurentIntPoly_map": "∃ (r : ℕ), True",
+      "BrocardFactorial.theorem_1_3_delta_natDegree_le": "∃ (r : ℕ) (_ : 1 ≤ r), True",
+      "BrocardFactorial.theorem_1_3_delta_ne_zero": "∃ (r : ℕ) (_ : 1 ≤ r) (_ : r ≠ 2), True",
+      "BrocardFactorial.abs_sq_sub_sq_ge": "∃ (X : ℤ) (Y : ℤ) (_ : 1 ≤ X) (_ : 0 ≤ Y) (_ : X ≠ Y), True",
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion": "∃ (k : ℕ) (_ : Even k) (D : ℤ) (X0 : ℤ) (σ : ℤ) (_ : 1 ≤ D) (_ : σ = 1 ∨ σ = -1) (A_int : Polynomial ℤ) (Δ : Polynomial ℤ) (_ : A_int ^ 2 - Polynomial.C (D ^ 2) * BrocardFactorial.brocardPoly k = Δ) (_ : BrocardFactorial.PolyPosShift A_int X0) (_ : BrocardFactorial.PolyPosShift (Polynomial.C σ * Δ) X0) (_ : BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 - Polynomial.C σ * Δ) X0) (x : ℤ) (y : ℤ) (_ : Polynomial.eval x (BrocardFactorial.brocardPoly k) = y ^ 2), True",
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion_both": "∃ (k : ℕ) (_ : Even k) (D : ℤ) (X0 : ℤ) (σ : ℤ) (_ : 1 ≤ D) (_ : σ = 1 ∨ σ = -1) (A_int : Polynomial ℤ) (Δ : Polynomial ℤ) (_ : A_int ^ 2 - Polynomial.C (D ^ 2) * BrocardFactorial.brocardPoly k = Δ) (_ : BrocardFactorial.PolyPosShift A_int X0) (_ : BrocardFactorial.PolyPosShift (Polynomial.C σ * Δ) X0) (_ : BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 - Δ) X0) (_ : BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 + Δ) X0) (x : ℤ) (y : ℤ) (_ : Polynomial.eval x (BrocardFactorial.brocardPoly k) = y ^ 2), True",
+      "BrocardFactorial.theorem_1_3_solutions_k2": "∃ (x : ℤ) (y : ℤ), True",
+      "BrocardFactorial.theorem_1_3_solutions_k4": "∃ (x : ℤ) (y : ℤ), True",
+      "BrocardFactorial.theorem_1_3_solutions_k6": "∃ (x : ℤ) (y : ℤ), True",
+      "BrocardFactorial.theorem_1_3_solutions_k8": "∃ (x : ℤ) (y : ℤ), True",
+      "BrocardFactorial.theorem_1_3_solutions_k12": "∃ (x : ℤ) (y : ℤ), True",
+      "BrocardFactorial.theorem_1_3_solutions_k10": "∃ (x : ℤ) (y : ℤ), True",
+      "BrocardFactorial.theorem_1_3_solutions_k14": "∃ (x : ℤ) (y : ℤ), True",
+      "BrocardFactorial.theorem_1_3_solutions_k16": "∃ (x : ℤ) (y : ℤ), True",
+      "BrocardFactorial.theorem_1_3_solutions_k20": "∃ (x : ℤ) (y : ℤ), True",
+      "BrocardFactorial.theorem_1_3_solutions_k24": "∃ (x : ℤ) (y : ℤ), True",
+      "BrocardFactorial.theorem_2_1_exists_odd_prime_nonresidue": "∃ (A : ℤ) (_ : A ≠ 0) (_ : ¬IsSquare A), True",
+      "BrocardFactorial.theorem_2_1_no_factorial_shift_solution": "∃ (A : ℤ) (_ : A ≠ 0) (_ : ¬IsSquare A), True",
+      "BrocardFactorial.theorem_2_2_two_adic_absorption": "∃ (n : ℕ) (u : ℕ) (m : ℕ) (_ : 1 ≤ u) (_ : n.factorial + u ^ 2 = m ^ 2) (_ : 2 * padicValNat 2 u + 3 ≤ n - BrocardFactorial.binDigitSum n), True",
+      "BrocardFactorial.theorem_2_2_two_adic_absorption_finset": "∃ (n : ℕ) (u : ℕ) (m : ℕ) (_ : 1 ≤ u) (_ : n.factorial + u ^ 2 = m ^ 2) (_ : 2 * padicValNat 2 u + 3 ≤ n - BrocardFactorial.binDigitSum n), True",
+      "BrocardFactorial.theorem_2_2_primorial_lt_three_pow": "∃ (n : ℕ) (_ : 1 ≤ n), True",
+      "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff": "∃ (u : ℕ) (K_num : ℕ) (K_den : ℕ) (p_eps : ℕ) (q_eps : ℕ) (_ : 1 ≤ u) (_ : 1 ≤ K_num) (_ : 1 ≤ K_den) (_ : 1 ≤ p_eps) (_ : p_eps < q_eps) (_ : BrocardFactorial.WeakABC K_num K_den p_eps q_eps) (n : ℕ) (m : ℕ) (_ : n.factorial + u ^ 2 = m ^ 2), True",
+      "BrocardFactorial.theorem_2_3_reyssat_below_five_thirds": "True",
+      "BrocardFactorial.theorem_2_3_reyssat_radical_eq": "True",
+      "BrocardFactorial.theorem_2_3_reyssat_radical_below_five_thirds": "True",
+      "BrocardFactorial.factorial_gt_59049_pow_base": "True",
+      "BrocardFactorial.factorial_lt_59049_pow_pred": "True",
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul": "∃ (n : ℕ) (_ : 160505 ≤ n), True",
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul_iff": "∃ (n : ℕ), True",
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge": "∃ (n : ℕ) (m : ℕ) (_ : 160505 ≤ n) (_ : BrocardFactorial.IsBrownPair n m), True",
+      "BrocardFactorial.theorem_2_3_of_noBrownInInterval": "∃ (N : ℕ) (_ : 160504 ≤ N) (_ : BrocardFactorial.NoBrownInInterval 7 N) (n : ℕ) (m : ℕ) (_ : 7 < n) (_ : BrocardFactorial.IsBrownPair n m), True",
+      "BrocardFactorial.no_brown_solutions_8_to_161000": "∃ (n : ℕ) (m : ℕ) (_ : 7 < n) (_ : n ≤ 161000), True",
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional": "∃ (n : ℕ) (m : ℕ) (_ : 7 < n) (_ : BrocardFactorial.IsBrownPair n m), True",
+      "BrocardFactorial.theorem_3_1_padic_and_real_solubility": "∃ (n : ℕ) (_ : 4 ≤ n), True",
+      "BrocardFactorial.theorem_3_1_universal_local_solubility": "∃ (n : ℕ) (_ : 4 ≤ n), True",
+      "BrocardFactorial.theorem_3_2_sieve_prime_gt": "∃ (n : ℕ) (p : ℕ) (e : ℕ) (_ : 4 ≤ n) (_ : Nat.Prime p) (_ : ∀ (m : ℕ), ¬m ^ 2 ≡ n.factorial + 1 [MOD p ^ e]), True",
+      "BrocardFactorial.theorem_3_2_two_regime_lower_bound": "∃ (N : ℕ) (K : ℕ) (_ : 1 ≤ N) (_ : Nat.log 2 N / 2 ≤ K) (S : ℕ → ℕ) (_ : ∀ i < Nat.log 2 N / 2, N / 2 ^ i ≤ S i), True",
+      "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound": "∃ (N : ℕ) (K : ℕ) (S : ℕ → ℕ) (_ : ∀ i < K, S i ≤ N / 2 ^ i), True",
+      "BrocardFactorial.theorem_3_2_block_checkpoint_factorization": "∃ (B : ℕ) (q : ℕ) (r : ℕ), True",
+      "BrocardFactorial.theorem_3_2_checkpoint_step": "∃ (B : ℕ) (q : ℕ), True",
+      "BrocardFactorial.theorem_3_2_forward_diff_const": "∃ (B : ℕ), True",
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops": "∃ (N : ℕ) (K : ℕ) (_ : 1 ≤ N) (_ : K ≤ Nat.log 2 N + 1) (S : ℕ → ℕ) (_ : ∀ i < K, S i ≤ N / 2 ^ i), True",
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops": "∃ (N : ℕ) (K : ℕ) (_ : 1 ≤ N) (_ : K ≤ Nat.log 2 N + 1) (S : ℕ → ℕ) (_ : ∀ i < K, S i ≤ N / 2 ^ i), True"
+    },
+    "witnesses": {
+      "BrocardFactorial.abs_sq_sub_sq_ge": [
+        "BrocardFactorial.Sanity.abs_sq_sub_sq_ge_nonvacuous"
+      ],
+      "BrocardFactorial.brown_five": [],
+      "BrocardFactorial.brown_four": [],
+      "BrocardFactorial.brown_seven": [],
+      "BrocardFactorial.brown_six_at_neg_eight": [],
+      "BrocardFactorial.brown_six_at_one": [],
+      "BrocardFactorial.euler_k4_identity": [],
+      "BrocardFactorial.exists_int_poly_laurentTrunc_four_mul": [
+        "BrocardFactorial.Sanity.nat_one_binder_nonvacuous"
+      ],
+      "BrocardFactorial.factorial_gt_59049_pow_base": [],
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul": [
+        "BrocardFactorial.Sanity.nat_ge_160505_nonvacuous"
+      ],
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul_iff": [
+        "BrocardFactorial.Sanity.nat_one_binder_nonvacuous"
+      ],
+      "BrocardFactorial.factorial_lt_59049_pow_pred": [],
+      "BrocardFactorial.laurentDenom_le_of_polyClearedBy": [
+        "BrocardFactorial.Sanity.laurentDenom_le_of_polyClearedBy_nonvacuous"
+      ],
+      "BrocardFactorial.laurentDenom_mod_four_eq_two": [
+        "BrocardFactorial.Sanity.nat_one_binder_nonvacuous"
+      ],
+      "BrocardFactorial.laurentDenom_mod_four_eq_zero": [
+        "BrocardFactorial.Sanity.nat_one_binder_nonvacuous"
+      ],
+      "BrocardFactorial.laurentDenom_odd": [
+        "BrocardFactorial.Sanity.nat_one_binder_nonvacuous"
+      ],
+      "BrocardFactorial.laurentDenom_pos": [
+        "BrocardFactorial.Sanity.nat_one_binder_nonvacuous"
+      ],
+      "BrocardFactorial.laurentIntPoly_map": [
+        "BrocardFactorial.Sanity.nat_one_binder_nonvacuous"
+      ],
+      "BrocardFactorial.laurentTrunc_monic": [
+        "BrocardFactorial.Sanity.nat_one_binder_nonvacuous"
+      ],
+      "BrocardFactorial.laurentTrunc_natDegree": [
+        "BrocardFactorial.Sanity.nat_one_binder_nonvacuous"
+      ],
+      "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le": [
+        "BrocardFactorial.Sanity.nat_ge_one_nonvacuous"
+      ],
+      "BrocardFactorial.laurentTrunc_unique": [
+        "BrocardFactorial.Sanity.laurentTrunc_unique_nonvacuous"
+      ],
+      "BrocardFactorial.no_brown_solutions_8_to_161000": [
+        "BrocardFactorial.Sanity.no_brown_solutions_8_to_161000_nonvacuous"
+      ],
+      "BrocardFactorial.polyClearedBy_laurentTrunc_iff": [
+        "BrocardFactorial.Sanity.nat_two_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPolyQ_iff": [
+        "BrocardFactorial.Sanity.nat_ge_one_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPoly_iff": [
+        "BrocardFactorial.Sanity.nat_ge_one_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_2_laurent_denom_trichotomy": [
+        "BrocardFactorial.Sanity.nat_one_binder_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_delta_natDegree_le": [
+        "BrocardFactorial.Sanity.nat_ge_one_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_delta_ne_zero": [
+        "BrocardFactorial.Sanity.theorem_1_3_delta_ne_zero_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion": [
+        "BrocardFactorial.Sanity.theorem_1_3_horner_taylor_runge_exclusion_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion_both": [
+        "BrocardFactorial.Sanity.theorem_1_3_horner_taylor_runge_exclusion_both_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_solutions_k10": [
+        "BrocardFactorial.Sanity.int_two_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_solutions_k12": [
+        "BrocardFactorial.Sanity.int_two_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_solutions_k14": [
+        "BrocardFactorial.Sanity.int_two_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_solutions_k16": [
+        "BrocardFactorial.Sanity.int_two_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_solutions_k2": [
+        "BrocardFactorial.Sanity.int_two_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_solutions_k20": [
+        "BrocardFactorial.Sanity.int_two_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_solutions_k24": [
+        "BrocardFactorial.Sanity.int_two_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_solutions_k4": [
+        "BrocardFactorial.Sanity.int_two_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_solutions_k6": [
+        "BrocardFactorial.Sanity.int_two_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_1_3_solutions_k8": [
+        "BrocardFactorial.Sanity.int_two_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_2_1_exists_odd_prime_nonresidue": [
+        "BrocardFactorial.Sanity.theorem_2_1_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_2_1_no_factorial_shift_solution": [
+        "BrocardFactorial.Sanity.theorem_2_1_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff": [],
+      "BrocardFactorial.theorem_2_2_primorial_lt_three_pow": [
+        "BrocardFactorial.Sanity.nat_ge_one_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_2_2_two_adic_absorption": [
+        "BrocardFactorial.Sanity.theorem_2_2_two_adic_absorption_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_2_2_two_adic_absorption_finset": [
+        "BrocardFactorial.Sanity.theorem_2_2_two_adic_absorption_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_2_3_of_noBrownInInterval": [],
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge": [],
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional": [],
+      "BrocardFactorial.theorem_2_3_reyssat_below_five_thirds": [],
+      "BrocardFactorial.theorem_2_3_reyssat_radical_below_five_thirds": [],
+      "BrocardFactorial.theorem_2_3_reyssat_radical_eq": [],
+      "BrocardFactorial.theorem_3_1_padic_and_real_solubility": [
+        "BrocardFactorial.Sanity.nat_ge_four_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_3_1_universal_local_solubility": [
+        "BrocardFactorial.Sanity.nat_ge_four_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_3_2_block_checkpoint_factorization": [
+        "BrocardFactorial.Sanity.nat_three_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_3_2_checkpoint_step": [
+        "BrocardFactorial.Sanity.nat_two_binders_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_3_2_forward_diff_const": [
+        "BrocardFactorial.Sanity.nat_one_binder_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops": [
+        "BrocardFactorial.Sanity.theorem_3_2_shared_checkpoint_ops_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops": [
+        "BrocardFactorial.Sanity.theorem_3_2_shared_checkpoint_ops_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_3_2_sieve_prime_gt": [
+        "BrocardFactorial.Sanity.theorem_3_2_sieve_prime_gt_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_3_2_two_regime_lower_bound": [
+        "BrocardFactorial.Sanity.theorem_3_2_two_regime_lower_bound_nonvacuous"
+      ],
+      "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound": [
+        "BrocardFactorial.Sanity.theorem_3_2_two_regime_tail_upper_bound_nonvacuous"
+      ]
+    },
+    "surface": [
+      "BrocardFactorial.IsBrownPair",
+      "BrocardFactorial.brocardPoly",
+      "BrocardFactorial.brocardProd",
+      "BrocardFactorial.brocardPolyQ",
+      "BrocardFactorial.brocardProdQ",
+      "BrocardFactorial.laurentTrunc",
+      "BrocardFactorial.laurentSeries",
+      "BrocardFactorial.brocardRevPolyQ",
+      "BrocardFactorial.truncRev",
+      "BrocardFactorial.laurentDenom",
+      "BrocardFactorial.PolyClearedBy",
+      "BrocardFactorial.IsClearedBy",
+      "BrocardFactorial.binDigitSum",
+      "BrocardFactorial.laurentDenomFormula",
+      "BrocardFactorial.laurentIntPoly",
+      "BrocardFactorial.brocardDelta",
+      "BrocardFactorial.PolyPosShift",
+      "BrocardFactorial.primorial",
+      "BrocardFactorial.weakABCCutoff",
+      "BrocardFactorial.WeakABC",
+      "BrocardFactorial.radical",
+      "BrocardFactorial.NoBrownInInterval",
+      "BrocardFactorial.twoRegimeTotalCost",
+      "BrocardFactorial.twoRegimePassCost",
+      "BrocardFactorial.polyFwdDiff",
+      "BrocardFactorial.polyFwdDiffStep",
+      "BrocardFactorial.mulStride",
+      "BrocardFactorial.sharedCheckpointMulPassCost",
+      "BrocardFactorial.ringStride",
+      "BrocardFactorial.sharedCheckpointRingPassCost",
+      "BrocardFactorial.BrocardConjectureGivenSieve",
+      "BrocardFactorial.BrocardNoSolutionGe160505",
+      "BrocardFactorial.WeakABCConjectureFails"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BrocardFactorial.laurentDenomFormula",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "BrocardFactorial.laurentDenomFormula",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BrocardFactorial.laurentDenomFormula",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BrocardFactorial.laurentDenom_odd",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BrocardFactorial.laurentIntPoly",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BrocardFactorial.laurentSeries",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BrocardFactorial.laurentTrunc_natDegree",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BrocardFactorial.laurentTrunc_unique",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BrocardFactorial.laurentTrunc_unique",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BrocardFactorial.mulStride",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BrocardFactorial.ringStride",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BrocardFactorial.ringStride",
+        "details": [
+          "Nat.log",
+          "Nat.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BrocardFactorial.sharedCheckpointMulPassCost",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BrocardFactorial.sharedCheckpointRingPassCost",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BrocardFactorial.sharedCheckpointRingPassCost",
+        "details": [
+          "Nat.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BrocardFactorial.theorem_1_3_delta_natDegree_le",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BrocardFactorial.theorem_1_3_delta_natDegree_le",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BrocardFactorial.theorem_2_2_two_adic_absorption",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BrocardFactorial.theorem_2_2_two_adic_absorption_finset",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops",
+        "details": [
+          "Nat.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops",
+        "details": [
+          "Nat.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BrocardFactorial.theorem_3_2_two_regime_lower_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BrocardFactorial.theorem_3_2_two_regime_lower_bound",
+        "details": [
+          "Nat.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound",
+        "details": [
+          "Nat.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BrocardFactorial.truncRev",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BrocardFactorial.twoRegimePassCost",
+        "details": [
+          "Nat.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BrocardFactorial.weakABCCutoff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BrocardFactorial.weakABCCutoff",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.ringStride"
+        ],
+        "name": "BrocardFactorial.Sanity.ringStride_neg",
+        "statement": "BrocardFactorial.ringStride 16 0 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.binDigitSum"
+        ],
+        "name": "BrocardFactorial.Sanity.theorem_2_2_two_adic_absorption_nonvacuous",
+        "statement": "∃ (n : ℕ) (u : ℕ) (m : ℕ) (_ : 1 ≤ u) (_ : n.factorial + u ^ 2 = m ^ 2) (_ : 2 * padicValNat 2 u + 3 ≤ n - BrocardFactorial.binDigitSum n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.IsBrownPair",
+          "BrocardFactorial.BrocardNoSolutionGe160505"
+        ],
+        "name": "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_of_ge_conditional",
+        "statement": "(∃ (n : ℕ) (m : ℕ) (_ : 160505 ≤ n) (_ : BrocardFactorial.IsBrownPair n m), True) ↔ ¬BrocardFactorial.BrocardNoSolutionGe160505"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.theorem_3_2_sieve_prime_gt_nonvacuous",
+        "statement": "∃ (n : ℕ) (p : ℕ) (e : ℕ) (_ : 4 ≤ n) (_ : Nat.Prime p) (_ : ∀ (m : ℕ), ¬m ^ 2 ≡ n.factorial + 1 [MOD p ^ e]), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.int_two_binders_nonvacuous",
+        "statement": "∃ (_x : ℤ) (_y : ℤ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.theorem_3_2_shared_checkpoint_ops_nonvacuous",
+        "statement": "∃ (N : ℕ) (K : ℕ) (_ : 1 ≤ N) (_ : K ≤ Nat.log 2 N + 1) (S : ℕ → ℕ) (_ : ∀ i < K, S i ≤ N / 2 ^ i), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.binDigitSum"
+        ],
+        "name": "BrocardFactorial.Sanity.binDigitSum_aff",
+        "statement": "BrocardFactorial.binDigitSum 7 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.NoBrownInInterval"
+        ],
+        "name": "BrocardFactorial.Sanity.noBrownInInterval_aff",
+        "statement": "BrocardFactorial.NoBrownInInterval 7 8"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.brocardPolyQ"
+        ],
+        "name": "BrocardFactorial.Sanity.brocardPolyQ_aff",
+        "statement": "(BrocardFactorial.brocardPolyQ 2).natDegree = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.radical"
+        ],
+        "name": "BrocardFactorial.Sanity.radical_aff",
+        "statement": "BrocardFactorial.radical (2 * (3 ^ 10 * 109) * 23 ^ 5) = 15042"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.polyFwdDiff"
+        ],
+        "name": "BrocardFactorial.Sanity.polyFwdDiff_aff",
+        "statement": "BrocardFactorial.polyFwdDiff 1 1 Polynomial.X = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.no_brown_solutions_8_to_161000_nonvacuous",
+        "statement": "∃ (n : ℕ) (m : ℕ) (_ : 7 < n) (_ : n ≤ 161000), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.IsClearedBy"
+        ],
+        "name": "BrocardFactorial.Sanity.isClearedBy_neg",
+        "statement": "¬BrocardFactorial.IsClearedBy 1 (1 / 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.laurentDenomFormula"
+        ],
+        "name": "BrocardFactorial.Sanity.laurentDenomFormula_aff",
+        "statement": "BrocardFactorial.laurentDenomFormula 1 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.primorial"
+        ],
+        "name": "BrocardFactorial.Sanity.primorial_neg",
+        "statement": "BrocardFactorial.primorial 5 ≠ 120"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.twoRegimePassCost"
+        ],
+        "name": "BrocardFactorial.Sanity.twoRegimePassCost_aff",
+        "statement": "BrocardFactorial.twoRegimePassCost 16 2 = 8"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.theorem_2_1_nonvacuous",
+        "statement": "∃ (A : ℤ) (_ : A ≠ 0) (_ : ¬IsSquare A), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.laurentDenom"
+        ],
+        "name": "BrocardFactorial.Sanity.laurentDenom_neg",
+        "statement": "BrocardFactorial.laurentDenom 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.IsClearedBy"
+        ],
+        "name": "BrocardFactorial.Sanity.isClearedBy_aff",
+        "statement": "BrocardFactorial.IsClearedBy 2 (1 / 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.WeakABC"
+        ],
+        "name": "BrocardFactorial.Sanity.weakABC_aff",
+        "statement": "BrocardFactorial.WeakABC 1 0 1 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.WeakABC",
+          "BrocardFactorial.WeakABCConjectureFails"
+        ],
+        "name": "BrocardFactorial.Sanity.theorem_2_2_effective_weak_abc_cutoff_conditional",
+        "statement": "(∃ (u : ℕ) (K_num : ℕ) (K_den : ℕ) (p_eps : ℕ) (q_eps : ℕ) (_ : 1 ≤ u) (_ : 1 ≤ K_num) (_ : 1 ≤ K_den) (_ : 1 ≤ p_eps) (_ : p_eps < q_eps) (_ : BrocardFactorial.WeakABC K_num K_den p_eps q_eps) (n : ℕ) (m : ℕ) (_ : n.factorial + u ^ 2 = m ^ 2), True) ↔ ¬BrocardFactorial.WeakABCConjectureFails"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.nat_three_binders_nonvacuous",
+        "statement": "∃ (_B : ℕ) (_q : ℕ) (_r : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.IsBrownPair"
+        ],
+        "name": "BrocardFactorial.Sanity.isBrownPair_neg",
+        "statement": "¬BrocardFactorial.IsBrownPair 3 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.theorem_1_3_delta_ne_zero_nonvacuous",
+        "statement": "∃ (r : ℕ) (_ : 1 ≤ r) (_ : r ≠ 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.twoRegimeTotalCost"
+        ],
+        "name": "BrocardFactorial.Sanity.twoRegimeTotalCost_aff",
+        "statement": "(BrocardFactorial.twoRegimeTotalCost 16 2 fun (i : ℕ) => 16 / 2 ^ i) = 32"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.brocardPolyQ"
+        ],
+        "name": "BrocardFactorial.Sanity.laurentTrunc_unique_nonvacuous",
+        "statement": "∃ (r : ℕ) (_ : 1 ≤ r) (P : Polynomial ℚ) (_ : P.Monic) (_ : P.natDegree = r) (_ : (P ^ 2 - BrocardFactorial.brocardPolyQ (2 * r)).natDegree ≤ r - 1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.theorem_3_2_two_regime_lower_bound_nonvacuous",
+        "statement": "∃ (N : ℕ) (K : ℕ) (_ : 1 ≤ N) (_ : Nat.log 2 N / 2 ≤ K) (S : ℕ → ℕ) (_ : ∀ i < Nat.log 2 N / 2, N / 2 ^ i ≤ S i), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.primorial"
+        ],
+        "name": "BrocardFactorial.Sanity.primorial_aff",
+        "statement": "BrocardFactorial.primorial 5 = 30"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.brocardProd"
+        ],
+        "name": "BrocardFactorial.Sanity.brocardProd_aff",
+        "statement": "Polynomial.eval 0 (BrocardFactorial.brocardProd 2) = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.polyFwdDiff"
+        ],
+        "name": "BrocardFactorial.Sanity.polyFwdDiff_neg",
+        "statement": "BrocardFactorial.polyFwdDiff 1 1 Polynomial.X ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.PolyClearedBy",
+          "BrocardFactorial.laurentTrunc"
+        ],
+        "name": "BrocardFactorial.Sanity.laurentDenom_le_of_polyClearedBy_nonvacuous",
+        "statement": "∃ (r : ℕ) (d : ℕ) (_ : 0 < d) (_ : BrocardFactorial.PolyClearedBy d (BrocardFactorial.laurentTrunc r)), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.PolyPosShift"
+        ],
+        "name": "BrocardFactorial.Sanity.polyPosShift_aff",
+        "statement": "BrocardFactorial.PolyPosShift (Polynomial.X + 1) 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.polyFwdDiffStep"
+        ],
+        "name": "BrocardFactorial.Sanity.polyFwdDiffStep_aff",
+        "statement": "BrocardFactorial.polyFwdDiffStep 1 Polynomial.X = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.PolyPosShift"
+        ],
+        "name": "BrocardFactorial.Sanity.polyPosShift_neg",
+        "statement": "¬BrocardFactorial.PolyPosShift (-1) 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.laurentTrunc"
+        ],
+        "name": "BrocardFactorial.Sanity.laurentTrunc_aff",
+        "statement": "(BrocardFactorial.laurentTrunc 1).natDegree = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.brocardPolyQ"
+        ],
+        "name": "BrocardFactorial.Sanity.brocardPolyQ_neg",
+        "statement": "(BrocardFactorial.brocardPolyQ 2).natDegree ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.radical"
+        ],
+        "name": "BrocardFactorial.Sanity.radical_neg",
+        "statement": "BrocardFactorial.radical (2 * (3 ^ 10 * 109) * 23 ^ 5) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.brocardProdQ"
+        ],
+        "name": "BrocardFactorial.Sanity.brocardProdQ_neg",
+        "statement": "(BrocardFactorial.brocardProdQ 2).natDegree ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.brocardRevPolyQ"
+        ],
+        "name": "BrocardFactorial.Sanity.brocardRevPolyQ_neg",
+        "statement": "PowerSeries.constantCoeff ↑(BrocardFactorial.brocardRevPolyQ 2) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.brocardRevPolyQ"
+        ],
+        "name": "BrocardFactorial.Sanity.brocardRevPolyQ_aff",
+        "statement": "PowerSeries.constantCoeff ↑(BrocardFactorial.brocardRevPolyQ 2) = 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.weakABCCutoff"
+        ],
+        "name": "BrocardFactorial.Sanity.weakABCCutoff_neg",
+        "statement": "BrocardFactorial.weakABCCutoff 1 1 1 2 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.sharedCheckpointRingPassCost"
+        ],
+        "name": "BrocardFactorial.Sanity.sharedCheckpointRingPassCost_aff",
+        "statement": "BrocardFactorial.sharedCheckpointRingPassCost 16 1 8 = 16"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.binDigitSum"
+        ],
+        "name": "BrocardFactorial.Sanity.binDigitSum_neg",
+        "statement": "BrocardFactorial.binDigitSum 7 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.brocardPoly",
+          "BrocardFactorial.PolyPosShift"
+        ],
+        "name": "BrocardFactorial.Sanity.theorem_1_3_horner_taylor_runge_exclusion_both_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Even k) (D : ℤ) (X0 : ℤ) (σ : ℤ) (_ : 1 ≤ D) (_ : σ = 1 ∨ σ = -1) (A_int : Polynomial ℤ) (Δ : Polynomial ℤ) (_ : A_int ^ 2 - Polynomial.C (D ^ 2) * BrocardFactorial.brocardPoly k = Δ) (_ : BrocardFactorial.PolyPosShift A_int X0) (_ : BrocardFactorial.PolyPosShift (Polynomial.C σ * Δ) X0) (_ : BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 - Δ) X0) (_ : BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 + Δ) X0) (x : ℤ) (y : ℤ) (_ : Polynomial.eval x (BrocardFactorial.brocardPoly k) = y ^ 2), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.mulStride"
+        ],
+        "name": "BrocardFactorial.Sanity.mulStride_aff",
+        "statement": "BrocardFactorial.mulStride 4 = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.laurentIntPoly",
+          "BrocardFactorial.laurentTrunc"
+        ],
+        "name": "BrocardFactorial.Sanity.laurentIntPoly_aff",
+        "statement": "Polynomial.map (Int.castRingHom ℚ) (BrocardFactorial.laurentIntPoly 1) = Polynomial.C 2 * BrocardFactorial.laurentTrunc 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.WeakABC"
+        ],
+        "name": "BrocardFactorial.Sanity.weakABC_neg",
+        "statement": "¬BrocardFactorial.WeakABC 1 2 1 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.weakABCCutoff"
+        ],
+        "name": "BrocardFactorial.Sanity.weakABCCutoff_aff",
+        "statement": "BrocardFactorial.weakABCCutoff 1 1 1 2 = 2 * 3 ^ 12"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.nat_ge_four_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 4 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.brocardProd"
+        ],
+        "name": "BrocardFactorial.Sanity.brocardProd_neg",
+        "statement": "Polynomial.eval 0 (BrocardFactorial.brocardProd 2) ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.brocardProdQ"
+        ],
+        "name": "BrocardFactorial.Sanity.brocardProdQ_aff",
+        "statement": "(BrocardFactorial.brocardProdQ 2).natDegree = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.abs_sq_sub_sq_ge_nonvacuous",
+        "statement": "∃ (X : ℤ) (Y : ℤ) (_ : 1 ≤ X) (_ : 0 ≤ Y) (_ : X ≠ Y), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.theorem_3_2_two_regime_tail_upper_bound_nonvacuous",
+        "statement": "∃ (N : ℕ) (K : ℕ) (S : ℕ → ℕ) (_ : ∀ i < K, S i ≤ N / 2 ^ i), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.brocardPoly"
+        ],
+        "name": "BrocardFactorial.Sanity.brocardPoly_neg",
+        "statement": "Polynomial.eval 0 (BrocardFactorial.brocardPoly 2) ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.PolyClearedBy",
+          "BrocardFactorial.laurentTrunc"
+        ],
+        "name": "BrocardFactorial.Sanity.polyClearedBy_aff",
+        "statement": "BrocardFactorial.PolyClearedBy 2 (BrocardFactorial.laurentTrunc 1)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.mulStride"
+        ],
+        "name": "BrocardFactorial.Sanity.mulStride_neg",
+        "statement": "BrocardFactorial.mulStride 4 ≠ 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.nat_ge_one_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.brocardPoly"
+        ],
+        "name": "BrocardFactorial.Sanity.brocardPoly_aff",
+        "statement": "Polynomial.eval 0 (BrocardFactorial.brocardPoly 2) = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.ringStride"
+        ],
+        "name": "BrocardFactorial.Sanity.ringStride_aff",
+        "statement": "BrocardFactorial.ringStride 16 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.PolyClearedBy",
+          "BrocardFactorial.laurentTrunc"
+        ],
+        "name": "BrocardFactorial.Sanity.polyClearedBy_neg",
+        "statement": "¬BrocardFactorial.PolyClearedBy 1 (BrocardFactorial.laurentTrunc 1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.laurentDenom"
+        ],
+        "name": "BrocardFactorial.Sanity.laurentDenom_aff",
+        "statement": "BrocardFactorial.laurentDenom 1 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.laurentSeries"
+        ],
+        "name": "BrocardFactorial.Sanity.laurentSeries_aff",
+        "statement": "PowerSeries.constantCoeff (BrocardFactorial.laurentSeries 1) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.twoRegimePassCost"
+        ],
+        "name": "BrocardFactorial.Sanity.twoRegimePassCost_neg",
+        "statement": "BrocardFactorial.twoRegimePassCost 16 2 ≠ 16"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.laurentDenomFormula"
+        ],
+        "name": "BrocardFactorial.Sanity.laurentDenomFormula_neg",
+        "statement": "BrocardFactorial.laurentDenomFormula 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.sharedCheckpointRingPassCost"
+        ],
+        "name": "BrocardFactorial.Sanity.sharedCheckpointRingPassCost_neg",
+        "statement": "BrocardFactorial.sharedCheckpointRingPassCost 16 1 8 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.sharedCheckpointMulPassCost"
+        ],
+        "name": "BrocardFactorial.Sanity.sharedCheckpointMulPassCost_neg",
+        "statement": "BrocardFactorial.sharedCheckpointMulPassCost 16 2 4 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.laurentSeries"
+        ],
+        "name": "BrocardFactorial.Sanity.laurentSeries_neg",
+        "statement": "PowerSeries.constantCoeff (BrocardFactorial.laurentSeries 1) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.NoBrownInInterval"
+        ],
+        "name": "BrocardFactorial.Sanity.noBrownInInterval_neg",
+        "statement": "¬BrocardFactorial.NoBrownInInterval 3 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.polyFwdDiffStep"
+        ],
+        "name": "BrocardFactorial.Sanity.polyFwdDiffStep_neg",
+        "statement": "BrocardFactorial.polyFwdDiffStep 1 Polynomial.X ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.IsBrownPair",
+          "BrocardFactorial.BrocardNoSolutionGe160505"
+        ],
+        "name": "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_unconditional_conditional",
+        "statement": "(∃ (n : ℕ) (m : ℕ) (_ : 7 < n) (_ : BrocardFactorial.IsBrownPair n m), True) ↔ ¬BrocardFactorial.BrocardNoSolutionGe160505"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.truncRev",
+          "BrocardFactorial.laurentSeries"
+        ],
+        "name": "BrocardFactorial.Sanity.truncRev_aff",
+        "statement": "(BrocardFactorial.truncRev 1 (BrocardFactorial.laurentSeries 1)).natDegree = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.brocardDelta"
+        ],
+        "name": "BrocardFactorial.Sanity.brocardDelta_neg",
+        "statement": "BrocardFactorial.brocardDelta 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.sharedCheckpointMulPassCost"
+        ],
+        "name": "BrocardFactorial.Sanity.sharedCheckpointMulPassCost_aff",
+        "statement": "BrocardFactorial.sharedCheckpointMulPassCost 16 2 4 = 21"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.brocardPoly",
+          "BrocardFactorial.PolyPosShift"
+        ],
+        "name": "BrocardFactorial.Sanity.theorem_1_3_horner_taylor_runge_exclusion_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : Even k) (D : ℤ) (X0 : ℤ) (σ : ℤ) (_ : 1 ≤ D) (_ : σ = 1 ∨ σ = -1) (A_int : Polynomial ℤ) (Δ : Polynomial ℤ) (_ : A_int ^ 2 - Polynomial.C (D ^ 2) * BrocardFactorial.brocardPoly k = Δ) (_ : BrocardFactorial.PolyPosShift A_int X0) (_ : BrocardFactorial.PolyPosShift (Polynomial.C σ * Δ) X0) (_ : BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 - Polynomial.C σ * Δ) X0) (x : ℤ) (y : ℤ) (_ : Polynomial.eval x (BrocardFactorial.brocardPoly k) = y ^ 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.brocardDelta"
+        ],
+        "name": "BrocardFactorial.Sanity.brocardDelta_aff",
+        "statement": "(BrocardFactorial.brocardDelta 1).natDegree ≤ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.NoBrownInInterval",
+          "BrocardFactorial.IsBrownPair",
+          "BrocardFactorial.BrocardConjectureGivenSieve"
+        ],
+        "name": "BrocardFactorial.Sanity.theorem_2_3_of_noBrownInInterval_conditional",
+        "statement": "(∃ (N : ℕ) (_ : 160504 ≤ N) (_ : BrocardFactorial.NoBrownInInterval 7 N) (n : ℕ) (m : ℕ) (_ : 7 < n) (_ : BrocardFactorial.IsBrownPair n m), True) ↔ ¬BrocardFactorial.BrocardConjectureGivenSieve"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BrocardFactorial.IsBrownPair"
+        ],
+        "name": "BrocardFactorial.Sanity.isBrownPair_aff",
+        "statement": "BrocardFactorial.IsBrownPair 4 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.nat_one_binder_nonvacuous",
+        "statement": "∃ (_r : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.truncRev",
+          "BrocardFactorial.laurentSeries"
+        ],
+        "name": "BrocardFactorial.Sanity.truncRev_neg",
+        "statement": "(BrocardFactorial.truncRev 1 (BrocardFactorial.laurentSeries 1)).natDegree ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.twoRegimeTotalCost"
+        ],
+        "name": "BrocardFactorial.Sanity.twoRegimeTotalCost_neg",
+        "statement": "(BrocardFactorial.twoRegimeTotalCost 16 2 fun (i : ℕ) => 16 / 2 ^ i) ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.nat_ge_160505_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 160505 ≤ n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BrocardFactorial.Sanity.nat_two_binders_nonvacuous",
+        "statement": "∃ (_r : ℕ) (_d : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.laurentTrunc"
+        ],
+        "name": "BrocardFactorial.Sanity.laurentTrunc_neg",
+        "statement": "(BrocardFactorial.laurentTrunc 1).natDegree ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BrocardFactorial.laurentIntPoly"
+        ],
+        "name": "BrocardFactorial.Sanity.laurentIntPoly_neg",
+        "statement": "BrocardFactorial.laurentIntPoly 1 ≠ 0"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "cbd8e8bb48c193836df328240a4b57af887e8d836cc0cefe27bda137afc037c9",
+    "open_problems": {
+      "BrocardFactorial.BrocardConjectureGivenSieve": {
+        "statement": "BrocardFactorial.NoBrownInInterval 7 160504 → ∀ (n m : ℕ), 7 < n → ¬BrocardFactorial.IsBrownPair n m",
+        "statement_sha256": "aed60327f1625df05a384d2edc7505751d7b3e170eb0b5ade822bd2e0c31290e"
+      },
+      "BrocardFactorial.BrocardNoSolutionGe160505": {
+        "statement": "∀ (n m : ℕ), 160505 ≤ n → ¬BrocardFactorial.IsBrownPair n m",
+        "statement_sha256": "de3707822acd880232958c582afb6755e0e4bb2e7555f6cb0b7d37e5c8a38972"
+      },
+      "BrocardFactorial.WeakABCConjectureFails": {
+        "statement": "∀ (K_num K_den p_eps q_eps : ℕ), 1 ≤ K_num → 1 ≤ K_den → 1 ≤ p_eps → p_eps < q_eps → ¬BrocardFactorial.WeakABC K_num K_den p_eps q_eps",
+        "statement_sha256": "748e58d208fcd0cbc0a3ba2c32d1a3c5aeb195f99cf74756f6df07b5c51e1587"
+      }
+    },
+    "conditional": {
+      "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff": {
+        "claim_id": "C42",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_2_effective_weak_abc_cutoff_conditional",
+        "open_problem": "BrocardFactorial.WeakABCConjectureFails",
+        "proposition": "∃ (u : ℕ) (K_num : ℕ) (K_den : ℕ) (p_eps : ℕ) (q_eps : ℕ) (_ : 1 ≤ u) (_ : 1 ≤ K_num) (_ : 1 ≤ K_den) (_ : 1 ≤ p_eps) (_ : p_eps < q_eps) (_ : BrocardFactorial.WeakABC K_num K_den p_eps q_eps) (n : ℕ) (m : ℕ) (_ : n.factorial + u ^ 2 = m ^ 2), True"
+      },
+      "BrocardFactorial.theorem_2_3_of_noBrownInInterval": {
+        "claim_id": "C51",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_of_noBrownInInterval_conditional",
+        "open_problem": "BrocardFactorial.BrocardConjectureGivenSieve",
+        "proposition": "∃ (N : ℕ) (_ : 160504 ≤ N) (_ : BrocardFactorial.NoBrownInInterval 7 N) (n : ℕ) (m : ℕ) (_ : 7 < n) (_ : BrocardFactorial.IsBrownPair n m), True"
+      },
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge": {
+        "claim_id": "C50",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_of_ge_conditional",
+        "open_problem": "BrocardFactorial.BrocardNoSolutionGe160505",
+        "proposition": "∃ (n : ℕ) (m : ℕ) (_ : 160505 ≤ n) (_ : BrocardFactorial.IsBrownPair n m), True"
+      },
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional": {
+        "claim_id": "C63",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_unconditional_conditional",
+        "open_problem": "BrocardFactorial.BrocardNoSolutionGe160505",
+        "proposition": "∃ (n : ℕ) (m : ℕ) (_ : 7 < n) (_ : BrocardFactorial.IsBrownPair n m), True"
+      }
+    }
+  },
+  "target": "BrocardFactorial",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "BrocardFactorial/Sanity.lean",
+  "source_doc": "lean/sources/claims.md",
+  "source_files": 37,
+  "sources_sha256": "16493a91c6583d3c86ba1ac29951184118aa453d744638111f32990061137998",
+  "per_file_sha256": {
+    "BrocardFactorial.lean": "db49de144b53b3e9daaf9dd51f741c81ef6cdae2907fb10737cbe9dc7dd354ae",
+    "BrocardFactorial/Basic.lean": "2cef2283dae1c68e20a24ed5725c7e7de4077fda0c8827453b3ba671ab12346c",
+    "BrocardFactorial/Box10.lean": "27773b78d948c44fe437245fad554e96a29f42c298f4c2a4e81ad4f3812f70b9",
+    "BrocardFactorial/Box14Masks.lean": "1c88b6fdf121845a971bba76ecf9a451bf7bf3257cbdf16a5dc0792dffa00a07",
+    "BrocardFactorial/Box14Shard0.lean": "a1ba301c1e83dc2c14b31e614cd7d1d0b1ab491435e773589b9a7138f695d36f",
+    "BrocardFactorial/Box14Shard1.lean": "a48c249645eee8a6aec48d3d119c1c4c79aa02c063821f8bc4cf6aa93a8367b9",
+    "BrocardFactorial/Box14Shard2.lean": "9c8bbccac59ccafad0afee8646117d5979eccaa3615e90a250030d8d72d436c0",
+    "BrocardFactorial/Box14Shard3.lean": "2d66482e30d9a87f536c9701cee7c99451c6e57c84126fec79b4aebdc3f99faa",
+    "BrocardFactorial/Box16.lean": "2c90bc2da06138465872a4c348679be2a788b84a00bdc139c3370e9cbb788ebd",
+    "BrocardFactorial/Box20.lean": "829056dfe9d95016909295a43c5857cfaff3744fbe44f353e65fc9f150b6d30e",
+    "BrocardFactorial/Box24.lean": "47d3211536efaa944b6a42ecb88be8c0bf4abe02f7bd44b31e5aaf9294fd2abd",
+    "BrocardFactorial/BoxSieveCore.lean": "a7df7a352dc488708700ad6d0f99c2134eed932ea329c370b7e5c27de63f2438",
+    "BrocardFactorial/FactorialReplay.lean": "630ddf17aa2f2bec45574faa75feed0f574e14c4dd166a772f48a126cb75fb51",
+    "BrocardFactorial/FactorialReplayCore.lean": "623514cda8e0c0c622d2275058b6685ec74c9b58c5824186c3b65340dfd61630",
+    "BrocardFactorial/FactorialReplayShard00.lean": "48cfb4837e7161bc20700e50ae66d34849f27a7fc4f59cd10ff9309663b9588d",
+    "BrocardFactorial/FactorialReplayShard01.lean": "ab4f3b7b6b0310744c8d3ea525bb0e45012ca53584d082414ebf5ce5cdefc8f4",
+    "BrocardFactorial/FactorialReplayShard02.lean": "44dd975d44e0756e22d7dc788506367fd73384c364ff1194f66623191eb439b2",
+    "BrocardFactorial/FactorialReplayShard03.lean": "deddf7b265e0a6ac4b1a0cd78dc5b3ced5dd053d136bf11212e1f3bc734d248f",
+    "BrocardFactorial/FactorialReplayShard04.lean": "149054a9734c3af8291369aedf8422cc9f394f788a8163b295395d1630161e90",
+    "BrocardFactorial/FactorialReplayShard05.lean": "58b54f31cf1d5e658324ca31c7590d67063bbfcb5a641276b0908d9f7e149959",
+    "BrocardFactorial/FactorialReplayShard06.lean": "5985849aa714e5675668c615c38a865631525b958d412c851ae1da1ab98fb127",
+    "BrocardFactorial/FactorialReplayShard07.lean": "dcb34fb17fe18fb7ea3ee8097cc72e2a8d6a43c6d02e8f93dee4dc826ea2f5c0",
+    "BrocardFactorial/FactorialReplayShard08.lean": "65cd0e09e1bbecb5e69d072f7a6fa916bb00054656ed4719a00572535d135d7f",
+    "BrocardFactorial/FactorialReplayShard09.lean": "69380bbf640129bca219479e116d1f468805911d3fe2d99a993d7052a2a393b6",
+    "BrocardFactorial/FactorialReplayShard10.lean": "2b43e4ce2523ce3e422e4eff77d45117a64089da26dd4999bc1591e691110118",
+    "BrocardFactorial/FactorialReplayShard11.lean": "3e795c2e62c688ebfd5a0ffe0e1870d2144badeec222bf206f2551aa8d5d04b4",
+    "BrocardFactorial/FactorialReplayShard12.lean": "6012b1363e82410aa76f600a2652164ae379f1b20cc72a87c0d376eac81e4e2a",
+    "BrocardFactorial/FactorialReplayShard13.lean": "66372dc6651e388e87e5ae6dbd95097295416d5c14bba47b116a66b7cf045ba3",
+    "BrocardFactorial/FactorialReplayShard14.lean": "c5072839ec561a7078f27b469ccb703719d9516adf990a11fc8910a091bb48fa",
+    "BrocardFactorial/FactorialReplayShard15.lean": "e0a1729cf8215b99e5e3cb354eb3fb351a9f84e5077942148465f4ab156eb28d",
+    "BrocardFactorial/LargeBoxes.lean": "dc46241b5283ca9bc3b7dc1846146362388d9506608350cb928705a7d1f7d177",
+    "BrocardFactorial/LaurentTrichotomy.lean": "68b20e3102be01bb4e2755288aebaebdf39e47ea327b1c0d628594ff5fb7c3ac",
+    "BrocardFactorial/PrimorialAndLocal.lean": "e661a459c69f84f790b117c08cb19574c6110bf050e14b2429ad4a8c3b27548a",
+    "BrocardFactorial/RungeAndShifts.lean": "2104a275deab2eee5996c03f5f5207e956f25d8a2425333d620cfff51caed530",
+    "BrocardFactorial/Sanity.lean": "c1a004851e1dd40e69cbfc248c1fb266283b9f3de0a3fc3da1625a1aa164c887",
+    "BrocardFactorial/SieveComplexity.lean": "c68f04e2e6f638d3bcbbb4b341cbb6237af87e5038624c4ca92cc62b8fbeca43",
+    "BrocardFactorial/Verify.lean": "3e42d3fd53eaaddb00ae431eecc520278f1430dda821abd3a6b44a80a4d7fd9a"
+  },
+  "inputs_sha256": {
+    "BrocardFactorial/Verify.lean": "3e42d3fd53eaaddb00ae431eecc520278f1430dda821abd3a6b44a80a4d7fd9a",
+    "BrocardFactorial.lean": "db49de144b53b3e9daaf9dd51f741c81ef6cdae2907fb10737cbe9dc7dd354ae",
+    "BrocardFactorial/Basic.lean": "2cef2283dae1c68e20a24ed5725c7e7de4077fda0c8827453b3ba671ab12346c",
+    "BrocardFactorial/Box10.lean": "27773b78d948c44fe437245fad554e96a29f42c298f4c2a4e81ad4f3812f70b9",
+    "BrocardFactorial/Box14Masks.lean": "1c88b6fdf121845a971bba76ecf9a451bf7bf3257cbdf16a5dc0792dffa00a07",
+    "BrocardFactorial/Box14Shard0.lean": "a1ba301c1e83dc2c14b31e614cd7d1d0b1ab491435e773589b9a7138f695d36f",
+    "BrocardFactorial/Box14Shard1.lean": "a48c249645eee8a6aec48d3d119c1c4c79aa02c063821f8bc4cf6aa93a8367b9",
+    "BrocardFactorial/Box14Shard2.lean": "9c8bbccac59ccafad0afee8646117d5979eccaa3615e90a250030d8d72d436c0",
+    "BrocardFactorial/Box14Shard3.lean": "2d66482e30d9a87f536c9701cee7c99451c6e57c84126fec79b4aebdc3f99faa",
+    "BrocardFactorial/Box16.lean": "2c90bc2da06138465872a4c348679be2a788b84a00bdc139c3370e9cbb788ebd",
+    "BrocardFactorial/Box20.lean": "829056dfe9d95016909295a43c5857cfaff3744fbe44f353e65fc9f150b6d30e",
+    "BrocardFactorial/Box24.lean": "47d3211536efaa944b6a42ecb88be8c0bf4abe02f7bd44b31e5aaf9294fd2abd",
+    "BrocardFactorial/BoxSieveCore.lean": "a7df7a352dc488708700ad6d0f99c2134eed932ea329c370b7e5c27de63f2438",
+    "BrocardFactorial/FactorialReplay.lean": "630ddf17aa2f2bec45574faa75feed0f574e14c4dd166a772f48a126cb75fb51",
+    "BrocardFactorial/FactorialReplayCore.lean": "623514cda8e0c0c622d2275058b6685ec74c9b58c5824186c3b65340dfd61630",
+    "BrocardFactorial/FactorialReplayShard00.lean": "48cfb4837e7161bc20700e50ae66d34849f27a7fc4f59cd10ff9309663b9588d",
+    "BrocardFactorial/FactorialReplayShard01.lean": "ab4f3b7b6b0310744c8d3ea525bb0e45012ca53584d082414ebf5ce5cdefc8f4",
+    "BrocardFactorial/FactorialReplayShard02.lean": "44dd975d44e0756e22d7dc788506367fd73384c364ff1194f66623191eb439b2",
+    "BrocardFactorial/FactorialReplayShard03.lean": "deddf7b265e0a6ac4b1a0cd78dc5b3ced5dd053d136bf11212e1f3bc734d248f",
+    "BrocardFactorial/FactorialReplayShard04.lean": "149054a9734c3af8291369aedf8422cc9f394f788a8163b295395d1630161e90",
+    "BrocardFactorial/FactorialReplayShard05.lean": "58b54f31cf1d5e658324ca31c7590d67063bbfcb5a641276b0908d9f7e149959",
+    "BrocardFactorial/FactorialReplayShard06.lean": "5985849aa714e5675668c615c38a865631525b958d412c851ae1da1ab98fb127",
+    "BrocardFactorial/FactorialReplayShard07.lean": "dcb34fb17fe18fb7ea3ee8097cc72e2a8d6a43c6d02e8f93dee4dc826ea2f5c0",
+    "BrocardFactorial/FactorialReplayShard08.lean": "65cd0e09e1bbecb5e69d072f7a6fa916bb00054656ed4719a00572535d135d7f",
+    "BrocardFactorial/FactorialReplayShard09.lean": "69380bbf640129bca219479e116d1f468805911d3fe2d99a993d7052a2a393b6",
+    "BrocardFactorial/FactorialReplayShard10.lean": "2b43e4ce2523ce3e422e4eff77d45117a64089da26dd4999bc1591e691110118",
+    "BrocardFactorial/FactorialReplayShard11.lean": "3e795c2e62c688ebfd5a0ffe0e1870d2144badeec222bf206f2551aa8d5d04b4",
+    "BrocardFactorial/FactorialReplayShard12.lean": "6012b1363e82410aa76f600a2652164ae379f1b20cc72a87c0d376eac81e4e2a",
+    "BrocardFactorial/FactorialReplayShard13.lean": "66372dc6651e388e87e5ae6dbd95097295416d5c14bba47b116a66b7cf045ba3",
+    "BrocardFactorial/FactorialReplayShard14.lean": "c5072839ec561a7078f27b469ccb703719d9516adf990a11fc8910a091bb48fa",
+    "BrocardFactorial/FactorialReplayShard15.lean": "e0a1729cf8215b99e5e3cb354eb3fb351a9f84e5077942148465f4ab156eb28d",
+    "BrocardFactorial/LargeBoxes.lean": "dc46241b5283ca9bc3b7dc1846146362388d9506608350cb928705a7d1f7d177",
+    "BrocardFactorial/LaurentTrichotomy.lean": "68b20e3102be01bb4e2755288aebaebdf39e47ea327b1c0d628594ff5fb7c3ac",
+    "BrocardFactorial/PrimorialAndLocal.lean": "e661a459c69f84f790b117c08cb19574c6110bf050e14b2429ad4a8c3b27548a",
+    "BrocardFactorial/RungeAndShifts.lean": "2104a275deab2eee5996c03f5f5207e956f25d8a2425333d620cfff51caed530",
+    "BrocardFactorial/SieveComplexity.lean": "c68f04e2e6f638d3bcbbb4b341cbb6237af87e5038624c4ca92cc62b8fbeca43",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
+  },
+  "per_file_code_signatures": {
+    "BrocardFactorial.lean": {
+      "code_sha256": "f22c83fbef114f64a9c81d471650083582cf37a6f4f6903bd5af9d2445fc2ecf",
+      "code_lines": 35,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Basic.lean": {
+      "code_sha256": "93b663b16f917fc21aa49890440f335581f87acd712a3da8daa58a9b5d23f7dc",
+      "code_lines": 469,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "mod_doc"
+        ],
+        [
+          145,
+          false,
+          "mod_doc"
+        ],
+        [
+          168,
+          false,
+          "mod_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ],
+        [
+          458,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box10.lean": {
+      "code_sha256": "168d84b77d11ddbd3c63cbaebfd14c9fc29d2990a3a95d15e827b40118ce4243",
+      "code_lines": 69,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box14Masks.lean": {
+      "code_sha256": "227fba248d804f5088020cb82a0ef768b78dee641a804879c14e9891cda53ad6",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box14Shard0.lean": {
+      "code_sha256": "13a51dd200789a5ba04c2d97f0200d9dda9de10b0958126a398cc2976bf48002",
+      "code_lines": 31,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box14Shard1.lean": {
+      "code_sha256": "ba917e6cdcd33ba167440531864b283b79a935fc61fb3c55951dac5ff8a3c73d",
+      "code_lines": 31,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box14Shard2.lean": {
+      "code_sha256": "331993f20cceb747d708130d71e54502c6d6ee1cbcb228ae039c0f6832eae7c3",
+      "code_lines": 31,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box14Shard3.lean": {
+      "code_sha256": "49d3ae58551768ffac79befe0e189805aae6bf55dc97c98072686032c94338dc",
+      "code_lines": 31,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box16.lean": {
+      "code_sha256": "56a67817fc474e21426f2d4f0c46bca9319ebd9e6cec1f72f6f1f1586df286a8",
+      "code_lines": 57,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box20.lean": {
+      "code_sha256": "054ed14fe4d73c0b4eb4dfd07d0557eb708af489b724db0caa15f0c60d85f651",
+      "code_lines": 85,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box24.lean": {
+      "code_sha256": "93db7d2b504185546772d1e26d10431ba37cb4a5e2682d95f3ab427bed6159da",
+      "code_lines": 108,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/BoxSieveCore.lean": {
+      "code_sha256": "c423bbab916f3e4fd7ce62e3ecf35d4c7cc9e587bcb6cd3d56be9da7f0282fd5",
+      "code_lines": 302,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "mod_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplay.lean": {
+      "code_sha256": "3a004f3c3034a80ccac724f9f931c2f59e24175c7f5ca1ee7a3e220f58c4d6fb",
+      "code_lines": 352,
+      "doc_slots": [
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayCore.lean": {
+      "code_sha256": "710c59532de9356df91ee92b3255daa8fdd8e5f8c35775e0f6d9292e213d4cc6",
+      "code_lines": 170,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard00.lean": {
+      "code_sha256": "0d4fe118d0694bb5a755a9645b67e503302721f22ef1dcdcfaba6ad9c4a2754e",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard01.lean": {
+      "code_sha256": "e4891e4462d1789102943a2061d2f9e3de8df0d8487c2bf2cb5c594c6e74cb3c",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard02.lean": {
+      "code_sha256": "ef17242aeeb10fc0bf955e91b008613b6191a250ffa4030a057a0adb0efa52df",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard03.lean": {
+      "code_sha256": "0ebbc9dfe922386c599f8f89331f0712f00e2619e738c1626c0a323325ccc964",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard04.lean": {
+      "code_sha256": "d8279636c63a1ed9ab5ab794436cca7657e7f7275815b27a5c29cc6a3ff5ffbe",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard05.lean": {
+      "code_sha256": "5b75f7e564944055dec58370b2c8b83d5638aec131fc68ec56f6b3d0ee058566",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard06.lean": {
+      "code_sha256": "310240a34754611db59f817eeaaf967eded0754ba36f9b893a1616f18a148f52",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard07.lean": {
+      "code_sha256": "a28e311195340f02d3c424b18f12dddb3d51724637e07d80a05cb7480c224e3e",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard08.lean": {
+      "code_sha256": "ce006e46d13b11b145c09c8d6ee574c7ea30d53ae49f84e636986f9db038e05f",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard09.lean": {
+      "code_sha256": "6d288129f50a367c4a98e23f689f6bbc701229bfcd15df694441a7073583b97d",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard10.lean": {
+      "code_sha256": "16502e714fb8f7a201647515a7be7eadd125c1f0f52b81100ff45ab6e4df96d0",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard11.lean": {
+      "code_sha256": "11c709b17fc4b0dc8fb47b79e4b58952f46f90776f1c6dc9a5da8faab9cfc628",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard12.lean": {
+      "code_sha256": "ccf435ce04b1334d3b456137e973678b98d7124502215d255a84478eda1065f1",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard13.lean": {
+      "code_sha256": "68e39c5371563cfbd53f4e08ff89486339a8e5995370ed808bc0bb802848eaaf",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard14.lean": {
+      "code_sha256": "329211b714bd809ba1863206549cce1c1fc45a3a7926114f315b61e15c4da5c0",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard15.lean": {
+      "code_sha256": "2740cea785430432719334a23e22143dc5987a21abd6ec9745bf329ac1d4150e",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/LargeBoxes.lean": {
+      "code_sha256": "64e163561d5a1c2ddc8c117fd66d15ca32e3992096bc0e79f712aa86aaac55e2",
+      "code_lines": 317,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "mod_doc"
+        ],
+        [
+          216,
+          false,
+          "mod_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/LaurentTrichotomy.lean": {
+      "code_sha256": "d8ee7cc87ff7be9011fb9c13f15e012794018485b2e9f057daedadea27f8edaf",
+      "code_lines": 1634,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "mod_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "mod_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "mod_doc"
+        ],
+        [
+          309,
+          false,
+          "mod_doc"
+        ],
+        [
+          309,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ],
+        [
+          411,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          472,
+          false,
+          "decl_doc"
+        ],
+        [
+          478,
+          false,
+          "decl_doc"
+        ],
+        [
+          546,
+          false,
+          "decl_doc"
+        ],
+        [
+          579,
+          false,
+          "mod_doc"
+        ],
+        [
+          579,
+          false,
+          "decl_doc"
+        ],
+        [
+          635,
+          false,
+          "decl_doc"
+        ],
+        [
+          677,
+          false,
+          "mod_doc"
+        ],
+        [
+          781,
+          false,
+          "mod_doc"
+        ],
+        [
+          781,
+          false,
+          "decl_doc"
+        ],
+        [
+          815,
+          false,
+          "decl_doc"
+        ],
+        [
+          892,
+          false,
+          "mod_doc"
+        ],
+        [
+          892,
+          false,
+          "decl_doc"
+        ],
+        [
+          894,
+          false,
+          "decl_doc"
+        ],
+        [
+          924,
+          false,
+          "decl_doc"
+        ],
+        [
+          968,
+          false,
+          "decl_doc"
+        ],
+        [
+          993,
+          false,
+          "decl_doc"
+        ],
+        [
+          1278,
+          false,
+          "decl_doc"
+        ],
+        [
+          1597,
+          false,
+          "decl_doc"
+        ],
+        [
+          1618,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/PrimorialAndLocal.lean": {
+      "code_sha256": "f93a8eacb48c8d2ebb8d082d522aa76d09e7d784a33ce10cd8ee13cd8e344fc6",
+      "code_lines": 1392,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "mod_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ],
+        [
+          549,
+          false,
+          "decl_doc"
+        ],
+        [
+          656,
+          false,
+          "decl_doc"
+        ],
+        [
+          696,
+          false,
+          "mod_doc"
+        ],
+        [
+          696,
+          false,
+          "decl_doc"
+        ],
+        [
+          699,
+          false,
+          "decl_doc"
+        ],
+        [
+          702,
+          false,
+          "decl_doc"
+        ],
+        [
+          707,
+          false,
+          "decl_doc"
+        ],
+        [
+          734,
+          false,
+          "decl_doc"
+        ],
+        [
+          884,
+          false,
+          "mod_doc"
+        ],
+        [
+          884,
+          false,
+          "decl_doc"
+        ],
+        [
+          890,
+          false,
+          "decl_doc"
+        ],
+        [
+          904,
+          false,
+          "decl_doc"
+        ],
+        [
+          911,
+          false,
+          "decl_doc"
+        ],
+        [
+          919,
+          false,
+          "decl_doc"
+        ],
+        [
+          978,
+          false,
+          "decl_doc"
+        ],
+        [
+          1063,
+          false,
+          "decl_doc"
+        ],
+        [
+          1076,
+          false,
+          "decl_doc"
+        ],
+        [
+          1118,
+          false,
+          "decl_doc"
+        ],
+        [
+          1120,
+          false,
+          "decl_doc"
+        ],
+        [
+          1154,
+          false,
+          "decl_doc"
+        ],
+        [
+          1156,
+          false,
+          "decl_doc"
+        ],
+        [
+          1158,
+          false,
+          "decl_doc"
+        ],
+        [
+          1160,
+          false,
+          "decl_doc"
+        ],
+        [
+          1168,
+          false,
+          "decl_doc"
+        ],
+        [
+          1172,
+          false,
+          "mod_doc"
+        ],
+        [
+          1172,
+          false,
+          "decl_doc"
+        ],
+        [
+          1220,
+          false,
+          "decl_doc"
+        ],
+        [
+          1282,
+          false,
+          "decl_doc"
+        ],
+        [
+          1334,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/RungeAndShifts.lean": {
+      "code_sha256": "15606373d5d028851c27c654c34523a49b7bf45e5c431316deed4c728094d6ee",
+      "code_lines": 886,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "mod_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "mod_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ],
+        [
+          579,
+          false,
+          "mod_doc"
+        ],
+        [
+          614,
+          false,
+          "decl_doc"
+        ],
+        [
+          869,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Sanity.lean": {
+      "code_sha256": "928b72f5591b6cfc136c7ad19290b576c8e1b71d95c4ae3d1f9224c2ae09fe24",
+      "code_lines": 433,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          210,
+          false,
+          "mod_doc"
+        ],
+        [
+          378,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/SieveComplexity.lean": {
+      "code_sha256": "46f981cde1a8612bf2c6aff62611aaefdd0b351910286d9a29b4955468498d50",
+      "code_lines": 576,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          137,
+          false,
+          "mod_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "mod_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "mod_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          345,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          394,
+          false,
+          "decl_doc"
+        ],
+        [
+          397,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Verify.lean": {
+      "code_sha256": "0e88f3661615f3bd28f427d6cd50c68298e8b4e35f7a6c040d11c2fcf94c5d69",
+      "code_lines": 468,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lakefile.toml": "5947128a08280c0e900ed2e4436fcb022c80bc3e3beee3789bba68c988b4ae2e"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "fidelity_graded": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "BrocardFactorial.Sanity.isBrownPair_aff",
+      "BrocardFactorial.Sanity.isBrownPair_neg",
+      "BrocardFactorial.Sanity.brocardProd_aff",
+      "BrocardFactorial.Sanity.brocardProd_neg",
+      "BrocardFactorial.Sanity.brocardPoly_aff",
+      "BrocardFactorial.Sanity.brocardPoly_neg",
+      "BrocardFactorial.Sanity.brocardProdQ_aff",
+      "BrocardFactorial.Sanity.brocardProdQ_neg",
+      "BrocardFactorial.Sanity.brocardPolyQ_aff",
+      "BrocardFactorial.Sanity.brocardPolyQ_neg",
+      "BrocardFactorial.Sanity.binDigitSum_aff",
+      "BrocardFactorial.Sanity.binDigitSum_neg",
+      "BrocardFactorial.Sanity.isClearedBy_aff",
+      "BrocardFactorial.Sanity.isClearedBy_neg",
+      "BrocardFactorial.Sanity.polyClearedBy_aff",
+      "BrocardFactorial.Sanity.polyClearedBy_neg",
+      "BrocardFactorial.Sanity.brocardRevPolyQ_aff",
+      "BrocardFactorial.Sanity.brocardRevPolyQ_neg",
+      "BrocardFactorial.Sanity.truncRev_aff",
+      "BrocardFactorial.Sanity.truncRev_neg",
+      "BrocardFactorial.Sanity.laurentSeries_aff",
+      "BrocardFactorial.Sanity.laurentSeries_neg",
+      "BrocardFactorial.Sanity.laurentTrunc_aff",
+      "BrocardFactorial.Sanity.laurentTrunc_neg",
+      "BrocardFactorial.Sanity.laurentDenom_aff",
+      "BrocardFactorial.Sanity.laurentDenom_neg",
+      "BrocardFactorial.Sanity.laurentDenomFormula_aff",
+      "BrocardFactorial.Sanity.laurentDenomFormula_neg",
+      "BrocardFactorial.Sanity.laurentIntPoly_aff",
+      "BrocardFactorial.Sanity.laurentIntPoly_neg",
+      "BrocardFactorial.Sanity.brocardDelta_aff",
+      "BrocardFactorial.Sanity.brocardDelta_neg",
+      "BrocardFactorial.Sanity.polyPosShift_aff",
+      "BrocardFactorial.Sanity.polyPosShift_neg",
+      "BrocardFactorial.Sanity.primorial_aff",
+      "BrocardFactorial.Sanity.primorial_neg",
+      "BrocardFactorial.Sanity.radical_aff",
+      "BrocardFactorial.Sanity.radical_neg",
+      "BrocardFactorial.Sanity.weakABC_aff",
+      "BrocardFactorial.Sanity.weakABC_neg",
+      "BrocardFactorial.Sanity.weakABCCutoff_aff",
+      "BrocardFactorial.Sanity.weakABCCutoff_neg",
+      "BrocardFactorial.Sanity.noBrownInInterval_aff",
+      "BrocardFactorial.Sanity.noBrownInInterval_neg",
+      "BrocardFactorial.Sanity.twoRegimePassCost_aff",
+      "BrocardFactorial.Sanity.twoRegimePassCost_neg",
+      "BrocardFactorial.Sanity.twoRegimeTotalCost_aff",
+      "BrocardFactorial.Sanity.twoRegimeTotalCost_neg",
+      "BrocardFactorial.Sanity.polyFwdDiffStep_aff",
+      "BrocardFactorial.Sanity.polyFwdDiffStep_neg",
+      "BrocardFactorial.Sanity.polyFwdDiff_aff",
+      "BrocardFactorial.Sanity.polyFwdDiff_neg",
+      "BrocardFactorial.Sanity.sharedCheckpointMulPassCost_aff",
+      "BrocardFactorial.Sanity.sharedCheckpointMulPassCost_neg",
+      "BrocardFactorial.Sanity.mulStride_aff",
+      "BrocardFactorial.Sanity.mulStride_neg",
+      "BrocardFactorial.Sanity.sharedCheckpointRingPassCost_aff",
+      "BrocardFactorial.Sanity.sharedCheckpointRingPassCost_neg",
+      "BrocardFactorial.Sanity.ringStride_aff",
+      "BrocardFactorial.Sanity.ringStride_neg",
+      "BrocardFactorial.Sanity.nat_one_binder_nonvacuous",
+      "BrocardFactorial.Sanity.nat_two_binders_nonvacuous",
+      "BrocardFactorial.Sanity.nat_three_binders_nonvacuous",
+      "BrocardFactorial.Sanity.int_two_binders_nonvacuous",
+      "BrocardFactorial.Sanity.nat_ge_one_nonvacuous",
+      "BrocardFactorial.Sanity.nat_ge_four_nonvacuous",
+      "BrocardFactorial.Sanity.nat_ge_160505_nonvacuous",
+      "BrocardFactorial.Sanity.laurentTrunc_unique_nonvacuous",
+      "BrocardFactorial.Sanity.laurentDenom_le_of_polyClearedBy_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_1_3_delta_ne_zero_nonvacuous",
+      "BrocardFactorial.Sanity.abs_sq_sub_sq_ge_nonvacuous",
+      "BrocardFactorial.Sanity.polyPosShift_lin",
+      "BrocardFactorial.Sanity.theorem_1_3_horner_taylor_runge_exclusion_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_1_3_horner_taylor_runge_exclusion_both_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_2_1_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_2_2_two_adic_absorption_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_3_2_sieve_prime_gt_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_3_2_two_regime_lower_bound_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_3_2_two_regime_tail_upper_bound_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_3_2_shared_checkpoint_ops_nonvacuous",
+      "BrocardFactorial.Sanity.no_brown_solutions_8_to_161000_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_2_2_effective_weak_abc_cutoff_conditional",
+      "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_of_ge_conditional",
+      "BrocardFactorial.Sanity.theorem_2_3_of_noBrownInInterval_conditional",
+      "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_unconditional_conditional"
+    ],
+    "nonvacuous_witnesses": 20,
+    "positive_tests": 31,
+    "negative_tests": 34,
+    "errors": []
+  },
+  "conditional_on_open_problem": {
+    "class": "conditional-on-open-problem",
+    "claims": [
+      {
+        "claim_id": "C42",
+        "lean_theorem": "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_2_effective_weak_abc_cutoff_conditional",
+        "open_problem": "BrocardFactorial.WeakABCConjectureFails",
+        "kernel_bound": true
+      },
+      {
+        "claim_id": "C50",
+        "lean_theorem": "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_of_ge_conditional",
+        "open_problem": "BrocardFactorial.BrocardNoSolutionGe160505",
+        "kernel_bound": true
+      },
+      {
+        "claim_id": "C51",
+        "lean_theorem": "BrocardFactorial.theorem_2_3_of_noBrownInInterval",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_of_noBrownInInterval_conditional",
+        "open_problem": "BrocardFactorial.BrocardConjectureGivenSieve",
+        "kernel_bound": true
+      },
+      {
+        "claim_id": "C63",
+        "lean_theorem": "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_unconditional_conditional",
+        "open_problem": "BrocardFactorial.BrocardNoSolutionGe160505",
+        "kernel_bound": true
+      }
+    ],
+    "open_problems": [
+      {
+        "lean_def": "BrocardFactorial.BrocardConjectureGivenSieve",
+        "statement": "BrocardFactorial.NoBrownInInterval 7 160504 → ∀ (n m : ℕ), 7 < n → ¬BrocardFactorial.IsBrownPair n m",
+        "statement_sha256": "aed60327f1625df05a384d2edc7505751d7b3e170eb0b5ade822bd2e0c31290e"
+      },
+      {
+        "lean_def": "BrocardFactorial.BrocardNoSolutionGe160505",
+        "statement": "∀ (n m : ℕ), 160505 ≤ n → ¬BrocardFactorial.IsBrownPair n m",
+        "statement_sha256": "de3707822acd880232958c582afb6755e0e4bb2e7555f6cb0b7d37e5c8a38972"
+      },
+      {
+        "lean_def": "BrocardFactorial.WeakABCConjectureFails",
+        "statement": "∀ (K_num K_den p_eps q_eps : ℕ), 1 ≤ K_num → 1 ≤ K_den → 1 ≤ p_eps → p_eps < q_eps → ¬BrocardFactorial.WeakABC K_num K_den p_eps q_eps",
+        "statement_sha256": "748e58d208fcd0cbc0a3ba2c32d1a3c5aeb195f99cf74756f6df07b5c51e1587"
+      }
+    ]
+  }
+}

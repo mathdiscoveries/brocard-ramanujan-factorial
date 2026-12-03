@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "BrocardFactorial/fidelity.json",
+      "source_sha256": "4289a50a2e2ead48ed4798a290eaedc274f6fcc41f94d1ba3c420b8a5f423281",
+      "source_lines": 1251,
+      "reader_sha256": "74d53edd923fa488aae06aeda246d2c4b95a3ddd3190eb65e2dcfdf52d2c7def",
+      "reader_lines": 1243,
+      "summary": "5 internal workflow fields removed"
+    },
+    {
+      "path": "BrocardFactorial/receipt.json",
+      "source_sha256": "17f9c5788026557802cafd066300f8916984ac1c1e66b897f18a9cb64c95b278",
+      "source_lines": 4631,
+      "reader_sha256": "da7b87841cdb923f05ac4099af6de33e741f32dd01f39ce9accca113b75c53d1",
+      "reader_lines": 4626,
+      "summary": "5 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "5f962150fbc0e755ea2208cb22d4d26bfad779cdda1cd7303f7e47a5ee13fa84",
+      "source_lines": 18,
+      "reader_sha256": "0e41f0f1102a205d1dd5313e89a52c152a6cd9116bd1dd59ebeebac8c1aea42d",
+      "reader_lines": 20,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "swh-archive.json",
+      "source_sha256": "96f94d492e26e7d393fb22ab7a00efd793a84354839b2a512c397c9dcfc83bcc",
+      "source_lines": 8,
+      "reader_sha256": "5cd8bbe53c153e1a2b9adddc892d651462028fa8bb33d53df59285371269a66f",
+      "reader_lines": 8,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}

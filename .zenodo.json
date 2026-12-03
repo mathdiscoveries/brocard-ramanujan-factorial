@@ -1,0 +1,29 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Brocard-Ramanujan Rising-Factorial Theory: 2-Adic Laurent Trichotomy, Linear Non-Square Cutoff, ABC Barrier, Local Solubility, and Sieve Regimes",
+  "description": "Pure-kernel Lean 4 + Mathlib formalization (brocard-ramanujan-factorial: 63 compared theorems across all 8 named analytical results, 0 external compute barriers, 0 sorry outside Challenge.lean, 0 native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "number theory",
+    "Brocard problem"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/brocard-ramanujan-factorial",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed. Pre-submission package metadata; the related_identifiers URL records the intended companion page. Generated and checked by AI systems."
+}
