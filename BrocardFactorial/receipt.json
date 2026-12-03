@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "BrocardFactorial/Verify.lean",
   "declarations_verified": 233,
   "axioms_stdout_sha256": "cecfd2367c3f15ff437ffe742cfc3cb1b2a06cef20a9ab564acc3f7a75c18a2a",
@@ -2746,7 +2745,6 @@
         "statement": "BrocardFactorial.laurentIntPoly 1 ≠ 0"
       }
     ],
-    "bridges": [],
     "open_problems": {
       "BrocardFactorial.BrocardConjectureGivenSieve": {
         "statement": "BrocardFactorial.NoBrownInInterval 7 160504 → ∀ (n m : ℕ), 7 < n → ¬BrocardFactorial.IsBrownPair n m",
