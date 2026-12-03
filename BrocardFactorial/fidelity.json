@@ -630,7 +630,7 @@
       "id": "C44",
       "claim_id": "C44",
       "is_main": false,
-      "informal_statement": "radical (2 * (3 ^ 10 * 109) * 23 ^ 5) = 15042.",
+      "informal_statement": "Theorem 2.3: exact radical evaluation radical(2 * (3^10 * 109) * 23^5) = 15042.",
       "lean_theorem": "BrocardFactorial.theorem_2_3_reyssat_radical_eq",
       "lean_statement_sha256": "a1b12e63a03bb480c6207bc940f7661caac0298e52d8b5b22b562e871cad7d90",
       "blind_rendering": "In ℕ the product of the distinct prime factors of 2·(3^10·109)·23^5 equals 15042.",
