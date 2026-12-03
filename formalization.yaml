@@ -25,6 +25,24 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "Intended companion write-up destination (publication pending; no standalone manuscript PDF is currently published). The Lean package formalizes all 8 of 8 named theorems (63 of 63 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates (including all ten even curves k in {2,4,6,8,10,12,14,16,20,24} of Theorem 1.3, pure-kernel 19-prime modular factorial replay for 8 <= n <= 161,000 and the unconditional Reyssat-quality ABC barrier for all n > 7 in Theorem 2.3, and Theorem 2.2(3) conditional on an admissible WeakABC tuple). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Collected Papers of Srinivasa Ramanujan"
+    authors:
+      - "S. Ramanujan"
+    id: "https://zbmath.org/?q=an:1110.11001"
+    type: book
+    location: "AMS Chelsea Publishing, Providence, RI, 2000"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Independent posing of n! + 1 = m^2 (1913) and known pairs n = 4, 5, 7 (Sec. 1, Sec. 6)."
+  - title: "Unsolved Problems in Number Theory"
+    authors:
+      - "R. K. Guy"
+    id: "https://doi.org/10.1007/978-0-387-26677-0"
+    type: book
+    location: "3rd ed., Problem Books in Mathematics, Springer, New York, 2004, Problem D25 (recording Brocard 1876/1885 and Ramanujan 1913)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background reference documenting the historical posing of the Brocard (1876) and Ramanujan (1913) problem n! + 1 = m^2 (distinct from the companion paper)."
 
 related_formalizations: []
 

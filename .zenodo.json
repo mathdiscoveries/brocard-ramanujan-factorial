@@ -23,6 +23,11 @@
       "identifier": "https://mathdiscoveries.org/results/brocard-ramanujan-factorial",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-0-387-26677-0",
+      "relation": "references",
+      "resource_type": "publication-book"
     }
   ],
   "notes": "Unrefereed. Pre-submission package metadata; the related_identifiers URL records the intended companion page. Generated and checked by AI systems."

@@ -3,6 +3,14 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
+      "path": "BrocardFactorial/fidelity-packet.json",
+      "source_sha256": "c5463671760f7e560a4bad29a39d1b0b803370e6cad43c4c85ea66a693b7ddc1",
+      "source_lines": 846,
+      "reader_sha256": "e8a4f06499e266ea83788a99e2eeeb37330b2b30de1514f493c57bd0801bcafa",
+      "reader_lines": 846,
+      "summary": "1 internal workflow field removed"
+    },
+    {
       "path": "BrocardFactorial/fidelity.json",
       "source_sha256": "4289a50a2e2ead48ed4798a290eaedc274f6fcc41f94d1ba3c420b8a5f423281",
       "source_lines": 1251,
@@ -25,6 +33,14 @@
       "reader_sha256": "0e41f0f1102a205d1dd5313e89a52c152a6cd9116bd1dd59ebeebac8c1aea42d",
       "reader_lines": 20,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "465724dce747a90d94a0bd6a67ba458c4c560e3a7c035b2573d979d315b0e22a",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
     },
     {
       "path": "swh-archive.json",
