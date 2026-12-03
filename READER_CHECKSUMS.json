@@ -14,9 +14,9 @@
       "path": "BrocardFactorial/fidelity.json",
       "source_sha256": "4289a50a2e2ead48ed4798a290eaedc274f6fcc41f94d1ba3c420b8a5f423281",
       "source_lines": 1251,
-      "reader_sha256": "7f3f625e91c32558c0fd9b21ee7890e7662ba5b4e1cd7e7b89779045021c94aa",
-      "reader_lines": 1237,
-      "summary": "11 internal workflow fields removed; 1 text field normalized"
+      "reader_sha256": "9fa6e987e752862bae468db2d0c33310b53031735437d3e42d065d62532fcc86",
+      "reader_lines": 1171,
+      "summary": "13 internal workflow fields removed; 1 text field normalized"
     },
     {
       "path": "BrocardFactorial/receipt.json",
