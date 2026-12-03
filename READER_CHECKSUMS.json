@@ -22,9 +22,9 @@
       "path": "BrocardFactorial/receipt.json",
       "source_sha256": "17f9c5788026557802cafd066300f8916984ac1c1e66b897f18a9cb64c95b278",
       "source_lines": 4631,
-      "reader_sha256": "8d0d80114aa03281109d4f60db3a3c8545b0f21f9165d969d36eda6666d66262",
-      "reader_lines": 4622,
-      "summary": "9 internal workflow fields removed"
+      "reader_sha256": "c8a84c900a928fd3524bbb5b0c40e103ee4474df1ce179fb8d83cc4eaf8972b6",
+      "reader_lines": 4621,
+      "summary": "10 internal workflow fields removed"
     },
     {
       "path": "README.md",

@@ -843,8 +843,7 @@
     "trusted_definition_surface": [],
     "custom_definition_count": 0,
     "spec_comparator_checked": 98,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
