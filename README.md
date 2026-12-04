@@ -3,8 +3,8 @@
 Lean 4 + Mathlib formalization packaged for future submission to the Palomar Registry (`63` compared theorems across `Challenge.lean` / `Solution.lean` / `comparator.json`, `233` public library declarations listed in `BrocardFactorial/Verify.lean`, `84` public theorems in `BrocardFactorial/Sanity.lean`, `39` `.lean` files, zero `sorry` outside `Challenge.lean`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, zero external compute barriers; Palomar submission is pending).
 
 - **Author / Maintainer:** Tyler B. Hughes
-- **Intended companion page (pre-submission):** https://mathdiscoveries.org/results/brocard-ramanujan-factorial
-- **Intended repository (not yet published):** https://github.com/mathdiscoveries/brocard-ramanujan-factorial
+- **Companion page:** https://mathdiscoveries.org/results/brocard-ramanujan-factorial
+- **Repository:** https://github.com/mathdiscoveries/brocard-ramanujan-factorial
 - **License:** Apache-2.0
 
 ## Build and Check
