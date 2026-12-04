@@ -72,8 +72,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: "Exposes 63 compared theorems across Challenge.lean / Solution.lean / comparator.json and 233 public library declarations listed in BrocardFactorial/Verify.lean across 39 .lean files (zero sorry outside Challenge.lean, zero native_decide, standard axioms only, zero external compute barriers); Palomar submission and independent registry verification are pending. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity review)"
+  notes: "Exposes 63 compared theorems across Challenge.lean / Solution.lean / comparator.json and 233 public library declarations listed in BrocardFactorial/Verify.lean across 39 .lean files (zero sorry outside Challenge.lean, zero native_decide, standard axioms only, zero external compute barriers); Palomar submission and independent registry verification are pending. A separate automated statement-fidelity review recorded in BrocardFactorial/fidelity.json independently inspected the 63 formal Lean theorem statements and shared definitions separately from proof generation, comparing each formal statement against its informal mathematical statement and checking non-vacuity witnesses and domain/quantifier signoffs (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "BrocardFactorial"
