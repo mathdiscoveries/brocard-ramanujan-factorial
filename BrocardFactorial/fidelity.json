@@ -3,12 +3,6 @@
   "target": "BrocardFactorial",
   "spec_module": "Challenge",
   "sources_sha256": "16493a91c6583d3c86ba1ac29951184118aa453d744638111f32990061137998",
-  "auditors": [
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0
-    }
-  ],
   "scope": {
     "compared_theorems": 63,
     "canonical_claims": 63,
