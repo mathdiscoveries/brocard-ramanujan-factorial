@@ -3,7 +3,7 @@
 **Author:** Tyler B. Hughes (Generated and checked by AI systems.)  
 **Review status:** No human mathematician has yet refereed the proof.  
 **Toolchain:** Lean `v4.35.0` with Mathlib (`lean/lean-toolchain`)  
-**Palomar Comparator surface (pre-submission):** `63` compared theorems across `Challenge.lean` / `Solution.lean` / `comparator.json` (`233` public library declarations listed in `BrocardFactorial/Verify.lean` across `39` `.lean` files, zero `sorry` outside `Challenge.lean`, zero `native_decide`, zero external compute certificates, and standard axioms `{propext, Classical.choice, Quot.sound}` only; Palomar submission is pending).
+**Palomar Comparator surface (pre-submission):** `63` compared theorems (`Challenge.lean` intentionally holds `63` `sorry` specification placeholders checked against `Solution.lean` by Comparator per `comparator.json`; `Solution.lean` and the supporting `BrocardFactorial` proof library — `233` declarations explicitly listed in `BrocardFactorial/Verify.lean` across `39` `.lean` files — use zero `sorry`, zero `native_decide`, zero external compute certificates, and standard axioms `{propext, Classical.choice, Quot.sound}` only; Palomar submission is pending).
 
 ---
 
@@ -62,5 +62,5 @@ Brocard's Problem in full generality (whether `(4, 5)`, `(5, 11)`, and `(7, 71)`
 | `lean/Challenge.lean` | — | Standalone Palomar specification for all 63 compared theorems |
 | `lean/Solution.lean` | — | Re-exports `BrocardFactorial` matching `Challenge.lean` |
 | `lean/BrocardFactorial/Sanity.lean` | — | `84` public theorems (`60` aff/neg definition tests, `20` non-vacuity witnesses covering all `48` unconditional binder-bearing theorems, and `4` open-problem receipts `L ↔ ¬ D`) + `1` private helper |
-| `lean/BrocardFactorial/Verify.lean` | — | `#check @...` and `#print axioms ...` for all `233` public library declarations |
-| **Total Library Public Decls** | **233** | `63` compared theorems exposed in `comparator.json` |
+| `lean/BrocardFactorial/Verify.lean` | — | `#check @...` and `#print axioms ...` for all `233` declarations explicitly listed in `Verify.lean` |
+| **Explicitly Audited Decls (`Verify.lean`)** | **233** | `63` compared theorems exposed in `comparator.json` |

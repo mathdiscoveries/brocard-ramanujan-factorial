@@ -6,7 +6,7 @@
     }
   ],
   "title": "Brocard-Ramanujan Rising-Factorial Theory: 2-Adic Laurent Trichotomy, Linear Non-Square Cutoff, ABC Barrier, Local Solubility, and Sieve Regimes",
-  "description": "Pure-kernel Lean 4 + Mathlib formalization (brocard-ramanujan-factorial: 63 compared theorems across all 8 named analytical results, 0 external compute barriers, 0 sorry outside Challenge.lean, 0 native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Pure-kernel Lean 4 + Mathlib formalization (brocard-ramanujan-factorial: 63 compared theorems across all 8 named analytical results, 0 external compute barriers; Solution.lean and the BrocardFactorial proof library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean intentionally holds 63 sorry placeholders checked against Solution.lean by Comparator). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -28,6 +28,51 @@
       "identifier": "https://doi.org/10.1007/978-0-387-26677-0",
       "relation": "references",
       "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://doi.org/10.4153/CMB-1972-007-7",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.3792/pjaa.76.16",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.3792/pjaa.79.99",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1112/blms/25.2.104",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1023/A:1009873805276",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4064/aa-62-2-157-172",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4064/aa113-4-1",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1137/S0097539704443793",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jnt.2012.09.005",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

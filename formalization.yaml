@@ -25,12 +25,20 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "Companion preprint (https://mathdiscoveries.org/results/brocard-ramanujan-factorial). The Lean package formalizes all 8 of 8 named theorems (63 of 63 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates (including all ten even curves k in {2,4,6,8,10,12,14,16,20,24} of Theorem 1.3, pure-kernel 19-prime modular factorial replay for 8 <= n <= 161,000 and the unconditional Reyssat-quality ABC barrier for all n > 7 in Theorem 2.3, and Theorem 2.2(3) conditional on an admissible WeakABC tuple). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
-  - title: "Collected Papers of Srinivasa Ramanujan"
+  - title: "Question 166 (Brocard's problem n! + 1 = m^2)"
+    authors:
+      - "Henri Brocard"
+    type: paper
+    location: "Nouvelle Correspondance Mathematique 2 (1876), p. 287; re-posed as Question 1532, Nouvelles Annales de Mathematiques (3) 4 (1885), p. 391"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source posing the Diophantine equation n! + 1 = m^2 (1876/1885; distinct from the companion paper)."
+  - title: "Question 469 (reprinted in Collected Papers of Srinivasa Ramanujan)"
     authors:
       - "S. Ramanujan"
     id: "https://zbmath.org/?q=an:1110.11001"
-    type: book
-    location: "AMS Chelsea Publishing, Providence, RI, 2000"
+    type: paper
+    location: "Journal of the Indian Mathematical Society 5 (1913), p. 59; reprinted in Collected Papers of Srinivasa Ramanujan, AMS Chelsea Publishing, Providence, RI, 2000"
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Independent posing of n! + 1 = m^2 (1913) and known pairs n = 4, 5, 7 (Sec. 1, Sec. 6)."
@@ -43,11 +51,125 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background reference documenting the historical posing of the Brocard (1876) and Ramanujan (1913) problem n! + 1 = m^2 (distinct from the companion paper)."
+  - title: "On the product of the primes"
+    authors:
+      - "D. Hanson"
+    id: "https://doi.org/10.4153/CMB-1972-007-7"
+    type: paper
+    location: "Canadian Mathematical Bulletin 15 (1972), no. 1, 33-37"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Sylvester-sequence multinomial proof of primorial(n) < 3^n; reconstructed self-contained and formalized in Lean 4 as theorem_2_2_primorial_lt_three_pow."
+  - title: "On the Diophantine equation x(x+1)...(x+n)+1 = y^2"
+    authors:
+      - "N. Abe"
+    id: "https://doi.org/10.3792/pjaa.76.16"
+    type: paper
+    location: "Proceedings of the Japan Academy, Series A, Mathematical Sciences 76 (2000), no. 2, 16-17"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prior Runge classification of F_k(x) = y^2 for even 2 <= k <= 16 (distinct from the companion paper)."
+  - title: "On the Diophantine equation x(x+1)...(x+n)+1 = y^2 (17 <= n = odd <= 27)"
+    authors:
+      - "H. Wada"
+    id: "https://doi.org/10.3792/pjaa.79.99"
+    type: paper
+    location: "Proceedings of the Japan Academy, Series A, Mathematical Sciences 79 (2003), no. 5, 99-100"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prior Runge classification for even 18 <= k <= 28 and qualitative power-of-2 denominator observation (distinct from the companion paper)."
+  - title: "The Diophantine equation n! + 1 = m^2"
+    authors:
+      - "M. Overholt"
+    id: "https://doi.org/10.1112/blms/25.2.104"
+    type: paper
+    location: "Bulletin of the London Mathematical Society 25 (1993), no. 2, 104"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Conditional finiteness of n! + 1 = m^2 under weak Szpiro/ABC (distinct from the companion paper)."
+  - title: "On the Diophantine equation x! + A = y^2"
+    authors:
+      - "A. Dabrowski"
+    type: paper
+    location: "Nieuw Archief voor Wiskunde (4) 14 (1996), no. 3, 321-324"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unconditional finiteness of n! + A = y^2 for non-square A and weak-ABC finiteness for square A (distinct from the companion paper)."
+  - title: "On the Brocard-Ramanujan Diophantine equation n! + 1 = m^2"
+    authors:
+      - "B. C. Berndt"
+      - "W. F. Galway"
+    id: "https://doi.org/10.1023/A:1009873805276"
+    type: paper
+    location: "The Ramanujan Journal 4 (2000), no. 1, 41-42"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Reported quadratic-residue sieve search for 7 < n <= 10^9 (distinct from the companion paper)."
+  - title: "A quantitative version of Runge's theorem on diophantine equations"
+    authors:
+      - "P. G. Walsh"
+    id: "https://doi.org/10.4064/aa-62-2-157-172"
+    type: paper
+    location: "Acta Arithmetica 62 (1992), no. 2, 157-172"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Quantitative Runge height bounds for curves splitting at infinity (distinct from the companion paper)."
+  - title: "The Diophantine equation x(x+1)...(x+(m-1)) + r = y^n"
+    authors:
+      - "Y. F. Bilu"
+      - "M. Kulkarni"
+      - "B. Sury"
+    id: "https://doi.org/10.4064/aa113-4-1"
+    type: paper
+    location: "Acta Arithmetica 113 (2004), no. 4, 303-308"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Ineffective finiteness for shifted consecutive products with r not in Q^n (distinct from the companion paper)."
+  - title: "Einige Resultate uber Berechnungskomplexitat"
+    authors:
+      - "V. Strassen"
+    id: "https://zbmath.org/?q=an:0361.68070"
+    type: paper
+    location: "Jahresbericht der Deutschen Mathematiker-Vereinigung 78 (1976), 1-8"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Baby-step/giant-step factorial evaluation method (distinct from the companion paper)."
+  - title: "Linear recurrences with polynomial coefficients and application to integer factorization and Cartier-Manin operator"
+    authors:
+      - "A. Bostan"
+      - "P. Gaudry"
+      - "E. Schost"
+    id: "https://doi.org/10.1137/S0097539704443793"
+    type: paper
+    location: "SIAM Journal on Computing 36 (2007), no. 6, 1777-1806"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Fast polynomial block shifting and factorial evaluation over F_p (distinct from the companion paper)."
+  - title: "Variations on the Brocard-Ramanujan equation"
+    authors:
+      - "A. Dabrowski"
+      - "M. Ulas"
+    id: "https://doi.org/10.1016/j.jnt.2012.09.005"
+    type: paper
+    location: "Journal of Number Theory 133 (2013), no. 4, 1168-1185"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Generalized and shifted Brocard-Ramanujan Diophantine equations (distinct from the companion paper)."
+  - title: "Brocard's problem quadratic-residue sieve (n <= 10^15)"
+    authors:
+      - "A. Epstein"
+      - "J. Glickman"
+    id: "https://github.com/jhg023/brocard"
+    type: other
+    location: "GitHub repository jhg023/brocard (2020)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Reported external search for 7 < n <= 10^15 (distinct from the companion paper)."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization exposing 63 compared theorems across Challenge.lean / Solution.lean / comparator.json and 233 public library declarations listed in BrocardFactorial/Verify.lean across 39 .lean files (zero sorry outside Challenge.lean, zero native_decide, standard axioms only; Palomar submission is pending). Proves all 8 of 8 named theorems (63 of 63 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates, including complete Z^2 classifications for all ten even curves k in {2,4,6,8,10,12,14,16,20,24}, pure-kernel exclusion NoBrownInInterval 7 161000 and the unconditional Reyssat-quality ABC barrier for all n > 7, and Theorem 2.2(3) conditional on an admissible WeakABC tuple."
+  scope: "Lean 4 + Mathlib formalization whose Solution.lean and supporting BrocardFactorial proof library prove all 63 compared theorems (with 233 declarations explicitly listed in BrocardFactorial/Verify.lean across 39 .lean files) using zero sorry, zero native_decide, and standard axioms only. Comparator checks Solution.lean against Challenge.lean (which intentionally holds 63 sorry specification placeholders) per comparator.json; Palomar submission is pending. Proves all 8 of 8 named theorems (63 of 63 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates, including complete Z^2 classifications for all ten even curves k in {2,4,6,8,10,12,14,16,20,24}, pure-kernel exclusion NoBrownInInterval 7 161000 and the unconditional Reyssat-quality ABC barrier for all n > 7, and Theorem 2.2(3) conditional on an admissible WeakABC tuple."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -57,14 +179,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, BrocardFactorial/Verify.lean) and Comparator configuration for Palomar submission; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel and Palomar Comparator verification takes place in the Palomar submission pipeline."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and BrocardFactorial/Verify.lean axiom checks) performed local mechanical proof checking; Palomar Comparator verification takes place upon submission to the Palomar Registry (no completed Palomar mechanical report is pinned in this repository). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None across all 8 named theorems (Theorems 1.1, 1.2, 1.3 on all ten even curves k in {2,4,6,8,10,12,14,16,20,24}, 2.1, 2.2, 2.3 including pure-kernel NoBrownInInterval 7 161000 and the unconditional Reyssat-quality ABC barrier, 3.1, and 3.2); zero external compute certificates remain (BARRIERS.md). Four compared theorems are proved implications whose input hypotheses concern open problems: theorem_2_2_effective_weak_abc_cutoff assumes an admissible WeakABC tuple (and its joint-input existence in BrocardFactorial/Sanity.lean is proved equivalent to the negation not WeakABCConjectureFails); theorem_2_3_reyssat_barrier_of_ge and theorem_2_3_reyssat_barrier_unconditional assume a hypothetical Brown pair with n >= 160505 or n > 7 (joint-input existence proved equivalent to the negation not BrocardNoSolutionGe160505); and theorem_2_3_of_noBrownInInterval assumes finite-interval exclusion on (7, N] together with a hypothetical Brown pair with n > 7 (joint-input existence proved equivalent to the negation not BrocardConjectureGivenSieve)."
@@ -73,7 +195,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Exposes 63 compared theorems across Challenge.lean / Solution.lean / comparator.json and 233 public library declarations listed in BrocardFactorial/Verify.lean across 39 .lean files (zero sorry outside Challenge.lean, zero native_decide, standard axioms only, zero external compute barriers); Palomar submission and independent registry verification are pending. An automated statement-fidelity assessment mapped the 63 formal Lean theorem statements against their informal mathematical statements; the pinned BrocardFactorial/fidelity.json records the claim-mapping ledger, non-vacuity witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Solution.lean and the supporting BrocardFactorial proof library prove all 63 compared theorems (233 declarations explicitly listed in BrocardFactorial/Verify.lean across 39 .lean files) using zero sorry, zero native_decide, standard axioms only, and zero external compute barriers; Challenge.lean intentionally holds 63 sorry specification placeholders checked against Solution.lean by Comparator per comparator.json. Palomar submission and Comparator replay in the Palomar submission pipeline are pending. An automated statement-fidelity assessment mapped the 63 formal Lean theorem statements against their informal mathematical statements; the pinned BrocardFactorial/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "BrocardFactorial"

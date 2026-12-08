@@ -1,6 +1,6 @@
 # Brocard-Ramanujan Rising-Factorial Theory: 2-Adic Laurent Trichotomy, Linear Non-Square Cutoff, ABC Barrier, Local Solubility, and Sieve Regimes
 
-Lean 4 + Mathlib formalization packaged for future submission to the Palomar Registry (`63` compared theorems across `Challenge.lean` / `Solution.lean` / `comparator.json`, `233` public library declarations listed in `BrocardFactorial/Verify.lean`, `84` public theorems in `BrocardFactorial/Sanity.lean`, `39` `.lean` files, zero `sorry` outside `Challenge.lean`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, zero external compute barriers; Palomar submission is pending).
+Lean 4 + Mathlib formalization packaged for future submission to the Palomar Registry. `Challenge.lean` is the specification containing `63` intentional `sorry` placeholders checked against `Solution.lean` by Comparator per `comparator.json`; `Solution.lean` and the supporting `BrocardFactorial` proof library (`233` declarations explicitly listed in `BrocardFactorial/Verify.lean`, `84` public theorems in `BrocardFactorial/Sanity.lean`, `39` `.lean` files) prove all `63` compared theorems with zero `sorry`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, and zero external compute barriers (Palomar submission is pending).
 
 - **Author / Maintainer:** Tyler B. Hughes
 - **Companion page:** https://mathdiscoveries.org/results/brocard-ramanujan-factorial
@@ -15,11 +15,15 @@ lake build
 
 ## Prior Work and Antecedents
 
-- **S. Ramanujan**, *"Collected Papers of Srinivasa Ramanujan"* (`https://zbmath.org/?q=an:1110.11001`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Independent posing of n! + 1 = m^2 (1913) and known pairs n = 4, 5, 7 (Sec. 1, Sec. 6).
-- **R. K. Guy**, *"Unsolved Problems in Number Theory"* (`https://doi.org/10.1007/978-0-387-26677-0`) — Background reference documenting the historical posing of the Brocard (1876) and Ramanujan (1913) problem n! + 1 = m^2 (distinct from the companion paper).
+- **Henri Brocard**, *"Question 166"* (Nouvelle Correspondance Mathématique 2 (1876), p. 287; re-posed as Question 1532, Nouvelles Annales de Mathématiques (3) 4 (1885), p. 391) — Historical posing of $n! + 1 = m^2$.
+- **S. Ramanujan**, *"Question 469"* (`https://zbmath.org/?q=an:1110.11001`, Journal of the Indian Mathematical Society 5 (1913), p. 59; reprinted in *Collected Papers of Srinivasa Ramanujan*, AMS Chelsea Publishing, 2000) — Independent posing of $n! + 1 = m^2$ (1913) and known pairs $n = 4, 5, 7$.
+- **R. K. Guy**, *"Unsolved Problems in Number Theory"* (`https://doi.org/10.1007/978-0-387-26677-0`) — Background reference documenting the historical posing of the Brocard (1876) and Ramanujan (1913) problem $n! + 1 = m^2$.
+- **D. Hanson**, *"On the product of the primes"* (`https://doi.org/10.4153/CMB-1972-007-7`) — Sylvester-sequence multinomial method underlying $n\# < 3^n$, reconstructed and proved in Lean 4 as `theorem_2_2_primorial_lt_three_pow`.
+- **N. Abe**, *"On the Diophantine equation $x(x+1)\cdots(x+n)+1 = y^2$"* (`https://doi.org/10.3792/pjaa.76.16`) and **H. Wada**, *"On the Diophantine equation $x(x+1)\cdots(x+n)+1 = y^2$ ($17 \le n = \mathrm{odd} \le 27$)"* (`https://doi.org/10.3792/pjaa.79.99`) — Prior Runge classifications of $F_k(x) = y^2$ for even $k \le 28$.
+- **M. Overholt** (`https://doi.org/10.1112/blms/25.2.104`), **A. Dąbrowski** (1996), **B. C. Berndt & W. F. Galway** (`https://doi.org/10.1023/A:1009873805276`), **P. G. Walsh** (`https://doi.org/10.4064/aa-62-2-157-172`), **Y. F. Bilu, M. Kulkarni & B. Sury** (`https://doi.org/10.4064/aa113-4-1`), **V. Strassen** (`https://zbmath.org/?q=an:0361.68070`), **A. Bostan, P. Gaudry & É. Schost** (`https://doi.org/10.1137/S0097539704443793`), **A. Dąbrowski & M. Ulas** (`https://doi.org/10.1016/j.jnt.2012.09.005`), and **A. Epstein & J. Glickman** (`https://github.com/jhg023/brocard`) — Background literature recorded in `formalization.yaml`.
 
 ## Provenance and Review Status
 
-Generated and checked by AI systems. No human mathematician has yet refereed the proof. Palomar submission is pending; independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline upon submission.
+Generated and checked by AI systems. No human mathematician has yet refereed the proof. Palomar submission is pending; mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline upon submission.
 
 Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.
