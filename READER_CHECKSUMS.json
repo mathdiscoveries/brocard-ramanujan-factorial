@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
       "path": "BrocardFactorial/fidelity-packet.json",
@@ -22,23 +22,15 @@
       "path": "BrocardFactorial/receipt.json",
       "source_sha256": "17f9c5788026557802cafd066300f8916984ac1c1e66b897f18a9cb64c95b278",
       "source_lines": 4631,
-      "reader_sha256": "a9bacc56572f89b75b50caabd9cbf63561d7ed700af05b447de606282cbcf65f",
-      "reader_lines": 4616,
-      "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "CITATION.cff",
-      "source_sha256": "c13d11d247b01b6170904f55eb4b3f10c59aead4b9506184745c6cc0e2e0d607",
-      "source_lines": 10,
-      "reader_sha256": "93baed8fbd7fc6f8ce7f6bd39b4b955a3ceabd21a26307740fadd9be79c80545",
-      "reader_lines": 11,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "3c46aab0e42a6dd0d9aa927282193ca2d9c8687eeebb42dc7ea11881a257f32e",
+      "reader_lines": 4623,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
       "source_sha256": "30794d1a16516f5940cc19e33d28ae827497971d3e43682cc46686d830ca043b",
       "source_lines": 27,
-      "reader_sha256": "cb99bb50e16a0aaefba8bd800e6e7c077c64dbe02bac3126ef072dc0c61552a0",
+      "reader_sha256": "ff22fb16312cb125392b10a306f04c349f4235d4785e7b2754cf28a0b6de018c",
       "reader_lines": 29,
       "summary": "reader checksum note added"
     },
