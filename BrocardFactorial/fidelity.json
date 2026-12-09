@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "BrocardFactorial",
   "spec_module": "Challenge",
-  "sources_sha256": "16493a91c6583d3c86ba1ac29951184118aa453d744638111f32990061137998",
+  "sources_sha256": "68ebd65911b414cb53cf3f6286f0933d3ff698c6221315d215a942a02f2f9481",
   "scope": {
     "compared_theorems": 63,
     "canonical_claims": 63,
@@ -1161,5 +1161,6 @@
       ],
       "justification": "On C42 inputs q_eps>p_eps makes d positive and both shifted numerators at least 1 before subtracting 1. For q_eps≤p_eps the total natural difference gives d=0 as specified."
     }
-  ]
+  ],
+  "shipped_source_files": 37
 }

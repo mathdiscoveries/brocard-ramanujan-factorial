@@ -194,20 +194,23 @@ private lemma sqrt_mul_log_succ_cube_le {N : ℕ} (hN : 1 ≤ N) :
 
 /-! ### 3. Theorem 3.2(2): Unshared Two-Regime `Ω(N log N)` Wall & Sparse Tail Collapse -/
 
-/-- Per-pass modular-multiplication cost in the unshared two-regime sieve model:
-`min N (survivors * ⌊√N⌋)` (`B = 1` sequential pass vs. unshared per-survivor `B = ⌊√N⌋`). -/
+/-- Stipulated per-pass cost function modeling an unshared two-regime sieve:
+`min N (survivors * ⌊√N⌋)` (sequential pass `B = 1` vs. unshared per-survivor stride `B = ⌊√N⌋`).
+This is a defined numerical cost model, not an operation count of a formalized algorithm. -/
 def twoRegimePassCost (N survivors : ℕ) : ℕ :=
   min N (survivors * Nat.sqrt N)
 
-/-- Total modular-multiplication cost over `K` passes in the unshared two-regime sieve model
+/-- Total stipulated cost over `K` passes in the defined unshared two-regime cost model
 for a survivor-count schedule `S : ℕ → ℕ`. -/
 def twoRegimeTotalCost (N K : ℕ) (S : ℕ → ℕ) : ℕ :=
   ∑ i ∈ Finset.range K, twoRegimePassCost N (S i)
 
-/-- **Theorem 3.2(2a) (Unshared Two-Regime `Ω(N log N)` Wall):**
-For every `N ≥ 1`, `K ≥ ⌊log₂ N⌋ / 2`, and survivor schedule `S` satisfying `S i ≥ N / 2^i`
-across the first `⌊log₂ N⌋ / 2` passes, the unshared two-regime sieve requires at least
-`(⌊log₂ N⌋ / 2) * N` modular multiplications. -/
+/-- **Theorem 3.2(2a) (Unshared Two-Regime `Ω(N log N)` Defined Cost-Model Wall):**
+In the defined unshared two-regime cost model (`twoRegimeTotalCost`), for every `N ≥ 1`,
+`K ≥ ⌊log₂ N⌋ / 2`, and survivor schedule `S` satisfying `S i ≥ N / 2^i` across the first
+`⌊log₂ N⌋ / 2` passes, the model cost satisfies
+`twoRegimeTotalCost N K S ≥ (⌊log₂ N⌋ / 2) * N`. This establishes a lower bound on the
+defined cost expression, not an algorithmic complexity lower bound. -/
 theorem theorem_3_2_two_regime_lower_bound {N K : ℕ} (hN : 1 ≤ N)
     (hK : Nat.log 2 N / 2 ≤ K) (S : ℕ → ℕ)
     (hS : ∀ i < Nat.log 2 N / 2, N / 2 ^ i ≤ S i) :
@@ -444,13 +447,14 @@ theorem theorem_3_2_forward_diff_const (B : ℕ) :
 
 /-! ### 5. Theorem 3.2(3d–e): Variable-Stride Shared-Checkpoint `O(N)` Multiplications & `O(N log log N)` Ring Ops -/
 
-/-- Per-pass modular-multiplication cost of an order-`B` forward-difference shared-checkpoint pass:
-`Q = N / B + 1` checkpoint prefix products, `B^2` difference-table initializations, and
-`survivors * B` baby-step advances. -/
+/-- Stipulated per-pass cost function modeling an order-`B` forward-difference shared-checkpoint
+pass (`Q = N / B + 1` checkpoint prefix products, `B^2` difference-table initializations, and
+`survivors * B` baby-step advances). This is a defined numerical cost model, not an operation
+count of a formalized algorithm. -/
 def sharedCheckpointMulPassCost (N B survivors : ℕ) : ℕ :=
   (N / B + 1) + B ^ 2 + survivors * B
 
-/-- Variable stride schedule `B_i = 2 ^ (i / 2)` for the `O(N)` modular-multiplication sieve. -/
+/-- Variable stride schedule `B_i = 2 ^ (i / 2)` for the `O(N)` defined multiplication cost-model bound. -/
 def mulStride (i : ℕ) : ℕ :=
   2 ^ (i / 2)
 
@@ -505,14 +509,15 @@ theorem theorem_3_2_shared_checkpoint_mul_ops {N K : ℕ} (hN : 1 ≤ N)
           add_le_add (add_le_add (add_le_add hsum1 hsum2) hsum3) hsum1
     _ = 12 * N := by ring
 
-/-- Per-pass `𝔽_p` ring-operation cost of Bostan–Gaudry–Schost shared-checkpoint block
-shifting with stride `B ≥ 1`: `N` for sequential passes (`B ≤ 1`), and
-`(N / B + B) * (⌊log₂ B⌋ + 1)² + survivors * B` for block-shifted passes (`B > 1`). -/
+/-- Stipulated per-pass ring-operation cost function modeling Bostan–Gaudry–Schost
+shared-checkpoint block shifting with stride `B ≥ 1`: `N` for sequential passes (`B ≤ 1`), and
+`(N / B + B) * (⌊log₂ B⌋ + 1)² + survivors * B` for block-shifted passes (`B > 1`).
+This is a defined numerical cost model, not an operation count of a formalized algorithm. -/
 def sharedCheckpointRingPassCost (N B survivors : ℕ) : ℕ :=
   if B ≤ 1 then N
   else (N / B + B) * (Nat.log 2 B + 1) ^ 2 + survivors * B
 
-/-- Variable stride schedule for the `O(N log log N)` total `𝔽_p` ring-operation bound:
+/-- Variable stride schedule for the `O(N log log N)` defined ring-operation cost-model bound:
 sequential (`B_i = 1`) for the first `i₀ = 3 * (⌊log₂(⌊log₂ N⌋ + 1)⌋ + 1)` passes, then
 `B_i = min ⌊√N⌋ (2 ^ (2 * i / 3))`. -/
 def ringStride (N i : ℕ) : ℕ :=

@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "BrocardFactorial/Verify.lean",
-  "declarations_verified": 233,
-  "axioms_stdout_sha256": "cecfd2367c3f15ff437ffe742cfc3cb1b2a06cef20a9ab564acc3f7a75c18a2a",
+  "print_axioms_statements": 233,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -601,6 +600,1836 @@
       "BrocardFactorial.WeakABCConjectureFails"
     ]
   },
+  "target": "BrocardFactorial",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "BrocardFactorial/Sanity.lean",
+  "source_files": 37,
+  "sources_sha256": "68ebd65911b414cb53cf3f6286f0933d3ff698c6221315d215a942a02f2f9481",
+  "per_file_sha256": {
+    "BrocardFactorial.lean": "db49de144b53b3e9daaf9dd51f741c81ef6cdae2907fb10737cbe9dc7dd354ae",
+    "BrocardFactorial/Basic.lean": "2cef2283dae1c68e20a24ed5725c7e7de4077fda0c8827453b3ba671ab12346c",
+    "BrocardFactorial/Box10.lean": "27773b78d948c44fe437245fad554e96a29f42c298f4c2a4e81ad4f3812f70b9",
+    "BrocardFactorial/Box14Masks.lean": "1c88b6fdf121845a971bba76ecf9a451bf7bf3257cbdf16a5dc0792dffa00a07",
+    "BrocardFactorial/Box14Shard0.lean": "a1ba301c1e83dc2c14b31e614cd7d1d0b1ab491435e773589b9a7138f695d36f",
+    "BrocardFactorial/Box14Shard1.lean": "a48c249645eee8a6aec48d3d119c1c4c79aa02c063821f8bc4cf6aa93a8367b9",
+    "BrocardFactorial/Box14Shard2.lean": "9c8bbccac59ccafad0afee8646117d5979eccaa3615e90a250030d8d72d436c0",
+    "BrocardFactorial/Box14Shard3.lean": "2d66482e30d9a87f536c9701cee7c99451c6e57c84126fec79b4aebdc3f99faa",
+    "BrocardFactorial/Box16.lean": "2c90bc2da06138465872a4c348679be2a788b84a00bdc139c3370e9cbb788ebd",
+    "BrocardFactorial/Box20.lean": "829056dfe9d95016909295a43c5857cfaff3744fbe44f353e65fc9f150b6d30e",
+    "BrocardFactorial/Box24.lean": "47d3211536efaa944b6a42ecb88be8c0bf4abe02f7bd44b31e5aaf9294fd2abd",
+    "BrocardFactorial/BoxSieveCore.lean": "a7df7a352dc488708700ad6d0f99c2134eed932ea329c370b7e5c27de63f2438",
+    "BrocardFactorial/FactorialReplay.lean": "630ddf17aa2f2bec45574faa75feed0f574e14c4dd166a772f48a126cb75fb51",
+    "BrocardFactorial/FactorialReplayCore.lean": "623514cda8e0c0c622d2275058b6685ec74c9b58c5824186c3b65340dfd61630",
+    "BrocardFactorial/FactorialReplayShard00.lean": "48cfb4837e7161bc20700e50ae66d34849f27a7fc4f59cd10ff9309663b9588d",
+    "BrocardFactorial/FactorialReplayShard01.lean": "ab4f3b7b6b0310744c8d3ea525bb0e45012ca53584d082414ebf5ce5cdefc8f4",
+    "BrocardFactorial/FactorialReplayShard02.lean": "44dd975d44e0756e22d7dc788506367fd73384c364ff1194f66623191eb439b2",
+    "BrocardFactorial/FactorialReplayShard03.lean": "deddf7b265e0a6ac4b1a0cd78dc5b3ced5dd053d136bf11212e1f3bc734d248f",
+    "BrocardFactorial/FactorialReplayShard04.lean": "149054a9734c3af8291369aedf8422cc9f394f788a8163b295395d1630161e90",
+    "BrocardFactorial/FactorialReplayShard05.lean": "58b54f31cf1d5e658324ca31c7590d67063bbfcb5a641276b0908d9f7e149959",
+    "BrocardFactorial/FactorialReplayShard06.lean": "5985849aa714e5675668c615c38a865631525b958d412c851ae1da1ab98fb127",
+    "BrocardFactorial/FactorialReplayShard07.lean": "dcb34fb17fe18fb7ea3ee8097cc72e2a8d6a43c6d02e8f93dee4dc826ea2f5c0",
+    "BrocardFactorial/FactorialReplayShard08.lean": "65cd0e09e1bbecb5e69d072f7a6fa916bb00054656ed4719a00572535d135d7f",
+    "BrocardFactorial/FactorialReplayShard09.lean": "69380bbf640129bca219479e116d1f468805911d3fe2d99a993d7052a2a393b6",
+    "BrocardFactorial/FactorialReplayShard10.lean": "2b43e4ce2523ce3e422e4eff77d45117a64089da26dd4999bc1591e691110118",
+    "BrocardFactorial/FactorialReplayShard11.lean": "3e795c2e62c688ebfd5a0ffe0e1870d2144badeec222bf206f2551aa8d5d04b4",
+    "BrocardFactorial/FactorialReplayShard12.lean": "6012b1363e82410aa76f600a2652164ae379f1b20cc72a87c0d376eac81e4e2a",
+    "BrocardFactorial/FactorialReplayShard13.lean": "66372dc6651e388e87e5ae6dbd95097295416d5c14bba47b116a66b7cf045ba3",
+    "BrocardFactorial/FactorialReplayShard14.lean": "c5072839ec561a7078f27b469ccb703719d9516adf990a11fc8910a091bb48fa",
+    "BrocardFactorial/FactorialReplayShard15.lean": "e0a1729cf8215b99e5e3cb354eb3fb351a9f84e5077942148465f4ab156eb28d",
+    "BrocardFactorial/LargeBoxes.lean": "dc46241b5283ca9bc3b7dc1846146362388d9506608350cb928705a7d1f7d177",
+    "BrocardFactorial/LaurentTrichotomy.lean": "68b20e3102be01bb4e2755288aebaebdf39e47ea327b1c0d628594ff5fb7c3ac",
+    "BrocardFactorial/PrimorialAndLocal.lean": "e661a459c69f84f790b117c08cb19574c6110bf050e14b2429ad4a8c3b27548a",
+    "BrocardFactorial/RungeAndShifts.lean": "2104a275deab2eee5996c03f5f5207e956f25d8a2425333d620cfff51caed530",
+    "BrocardFactorial/Sanity.lean": "c1a004851e1dd40e69cbfc248c1fb266283b9f3de0a3fc3da1625a1aa164c887",
+    "BrocardFactorial/SieveComplexity.lean": "19b09393f1626ff555e329f4142612f41dbd56b3b2e38d073a4f1e193f04b9c9",
+    "BrocardFactorial/Verify.lean": "3e42d3fd53eaaddb00ae431eecc520278f1430dda821abd3a6b44a80a4d7fd9a"
+  },
+  "inputs_sha256": {
+    "BrocardFactorial/Verify.lean": "3e42d3fd53eaaddb00ae431eecc520278f1430dda821abd3a6b44a80a4d7fd9a",
+    "BrocardFactorial.lean": "db49de144b53b3e9daaf9dd51f741c81ef6cdae2907fb10737cbe9dc7dd354ae",
+    "BrocardFactorial/Basic.lean": "2cef2283dae1c68e20a24ed5725c7e7de4077fda0c8827453b3ba671ab12346c",
+    "BrocardFactorial/Box10.lean": "27773b78d948c44fe437245fad554e96a29f42c298f4c2a4e81ad4f3812f70b9",
+    "BrocardFactorial/Box14Masks.lean": "1c88b6fdf121845a971bba76ecf9a451bf7bf3257cbdf16a5dc0792dffa00a07",
+    "BrocardFactorial/Box14Shard0.lean": "a1ba301c1e83dc2c14b31e614cd7d1d0b1ab491435e773589b9a7138f695d36f",
+    "BrocardFactorial/Box14Shard1.lean": "a48c249645eee8a6aec48d3d119c1c4c79aa02c063821f8bc4cf6aa93a8367b9",
+    "BrocardFactorial/Box14Shard2.lean": "9c8bbccac59ccafad0afee8646117d5979eccaa3615e90a250030d8d72d436c0",
+    "BrocardFactorial/Box14Shard3.lean": "2d66482e30d9a87f536c9701cee7c99451c6e57c84126fec79b4aebdc3f99faa",
+    "BrocardFactorial/Box16.lean": "2c90bc2da06138465872a4c348679be2a788b84a00bdc139c3370e9cbb788ebd",
+    "BrocardFactorial/Box20.lean": "829056dfe9d95016909295a43c5857cfaff3744fbe44f353e65fc9f150b6d30e",
+    "BrocardFactorial/Box24.lean": "47d3211536efaa944b6a42ecb88be8c0bf4abe02f7bd44b31e5aaf9294fd2abd",
+    "BrocardFactorial/BoxSieveCore.lean": "a7df7a352dc488708700ad6d0f99c2134eed932ea329c370b7e5c27de63f2438",
+    "BrocardFactorial/FactorialReplay.lean": "630ddf17aa2f2bec45574faa75feed0f574e14c4dd166a772f48a126cb75fb51",
+    "BrocardFactorial/FactorialReplayCore.lean": "623514cda8e0c0c622d2275058b6685ec74c9b58c5824186c3b65340dfd61630",
+    "BrocardFactorial/FactorialReplayShard00.lean": "48cfb4837e7161bc20700e50ae66d34849f27a7fc4f59cd10ff9309663b9588d",
+    "BrocardFactorial/FactorialReplayShard01.lean": "ab4f3b7b6b0310744c8d3ea525bb0e45012ca53584d082414ebf5ce5cdefc8f4",
+    "BrocardFactorial/FactorialReplayShard02.lean": "44dd975d44e0756e22d7dc788506367fd73384c364ff1194f66623191eb439b2",
+    "BrocardFactorial/FactorialReplayShard03.lean": "deddf7b265e0a6ac4b1a0cd78dc5b3ced5dd053d136bf11212e1f3bc734d248f",
+    "BrocardFactorial/FactorialReplayShard04.lean": "149054a9734c3af8291369aedf8422cc9f394f788a8163b295395d1630161e90",
+    "BrocardFactorial/FactorialReplayShard05.lean": "58b54f31cf1d5e658324ca31c7590d67063bbfcb5a641276b0908d9f7e149959",
+    "BrocardFactorial/FactorialReplayShard06.lean": "5985849aa714e5675668c615c38a865631525b958d412c851ae1da1ab98fb127",
+    "BrocardFactorial/FactorialReplayShard07.lean": "dcb34fb17fe18fb7ea3ee8097cc72e2a8d6a43c6d02e8f93dee4dc826ea2f5c0",
+    "BrocardFactorial/FactorialReplayShard08.lean": "65cd0e09e1bbecb5e69d072f7a6fa916bb00054656ed4719a00572535d135d7f",
+    "BrocardFactorial/FactorialReplayShard09.lean": "69380bbf640129bca219479e116d1f468805911d3fe2d99a993d7052a2a393b6",
+    "BrocardFactorial/FactorialReplayShard10.lean": "2b43e4ce2523ce3e422e4eff77d45117a64089da26dd4999bc1591e691110118",
+    "BrocardFactorial/FactorialReplayShard11.lean": "3e795c2e62c688ebfd5a0ffe0e1870d2144badeec222bf206f2551aa8d5d04b4",
+    "BrocardFactorial/FactorialReplayShard12.lean": "6012b1363e82410aa76f600a2652164ae379f1b20cc72a87c0d376eac81e4e2a",
+    "BrocardFactorial/FactorialReplayShard13.lean": "66372dc6651e388e87e5ae6dbd95097295416d5c14bba47b116a66b7cf045ba3",
+    "BrocardFactorial/FactorialReplayShard14.lean": "c5072839ec561a7078f27b469ccb703719d9516adf990a11fc8910a091bb48fa",
+    "BrocardFactorial/FactorialReplayShard15.lean": "e0a1729cf8215b99e5e3cb354eb3fb351a9f84e5077942148465f4ab156eb28d",
+    "BrocardFactorial/LargeBoxes.lean": "dc46241b5283ca9bc3b7dc1846146362388d9506608350cb928705a7d1f7d177",
+    "BrocardFactorial/LaurentTrichotomy.lean": "68b20e3102be01bb4e2755288aebaebdf39e47ea327b1c0d628594ff5fb7c3ac",
+    "BrocardFactorial/PrimorialAndLocal.lean": "e661a459c69f84f790b117c08cb19574c6110bf050e14b2429ad4a8c3b27548a",
+    "BrocardFactorial/RungeAndShifts.lean": "2104a275deab2eee5996c03f5f5207e956f25d8a2425333d620cfff51caed530",
+    "BrocardFactorial/SieveComplexity.lean": "19b09393f1626ff555e329f4142612f41dbd56b3b2e38d073a4f1e193f04b9c9",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "465724dce747a90d94a0bd6a67ba458c4c560e3a7c035b2573d979d315b0e22a"
+  },
+  "per_file_code_signatures": {
+    "BrocardFactorial.lean": {
+      "code_sha256": "f22c83fbef114f64a9c81d471650083582cf37a6f4f6903bd5af9d2445fc2ecf",
+      "code_lines": 35,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Basic.lean": {
+      "code_sha256": "93b663b16f917fc21aa49890440f335581f87acd712a3da8daa58a9b5d23f7dc",
+      "code_lines": 469,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "mod_doc"
+        ],
+        [
+          145,
+          false,
+          "mod_doc"
+        ],
+        [
+          168,
+          false,
+          "mod_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ],
+        [
+          458,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box10.lean": {
+      "code_sha256": "168d84b77d11ddbd3c63cbaebfd14c9fc29d2990a3a95d15e827b40118ce4243",
+      "code_lines": 69,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box14Masks.lean": {
+      "code_sha256": "227fba248d804f5088020cb82a0ef768b78dee641a804879c14e9891cda53ad6",
+      "code_lines": 103,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box14Shard0.lean": {
+      "code_sha256": "13a51dd200789a5ba04c2d97f0200d9dda9de10b0958126a398cc2976bf48002",
+      "code_lines": 31,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box14Shard1.lean": {
+      "code_sha256": "ba917e6cdcd33ba167440531864b283b79a935fc61fb3c55951dac5ff8a3c73d",
+      "code_lines": 31,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box14Shard2.lean": {
+      "code_sha256": "331993f20cceb747d708130d71e54502c6d6ee1cbcb228ae039c0f6832eae7c3",
+      "code_lines": 31,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box14Shard3.lean": {
+      "code_sha256": "49d3ae58551768ffac79befe0e189805aae6bf55dc97c98072686032c94338dc",
+      "code_lines": 31,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box16.lean": {
+      "code_sha256": "56a67817fc474e21426f2d4f0c46bca9319ebd9e6cec1f72f6f1f1586df286a8",
+      "code_lines": 57,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box20.lean": {
+      "code_sha256": "054ed14fe4d73c0b4eb4dfd07d0557eb708af489b724db0caa15f0c60d85f651",
+      "code_lines": 85,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Box24.lean": {
+      "code_sha256": "93db7d2b504185546772d1e26d10431ba37cb4a5e2682d95f3ab427bed6159da",
+      "code_lines": 108,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/BoxSieveCore.lean": {
+      "code_sha256": "c423bbab916f3e4fd7ce62e3ecf35d4c7cc9e587bcb6cd3d56be9da7f0282fd5",
+      "code_lines": 302,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "mod_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplay.lean": {
+      "code_sha256": "3a004f3c3034a80ccac724f9f931c2f59e24175c7f5ca1ee7a3e220f58c4d6fb",
+      "code_lines": 352,
+      "doc_slots": [
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayCore.lean": {
+      "code_sha256": "710c59532de9356df91ee92b3255daa8fdd8e5f8c35775e0f6d9292e213d4cc6",
+      "code_lines": 170,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard00.lean": {
+      "code_sha256": "0d4fe118d0694bb5a755a9645b67e503302721f22ef1dcdcfaba6ad9c4a2754e",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard01.lean": {
+      "code_sha256": "e4891e4462d1789102943a2061d2f9e3de8df0d8487c2bf2cb5c594c6e74cb3c",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard02.lean": {
+      "code_sha256": "ef17242aeeb10fc0bf955e91b008613b6191a250ffa4030a057a0adb0efa52df",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard03.lean": {
+      "code_sha256": "0ebbc9dfe922386c599f8f89331f0712f00e2619e738c1626c0a323325ccc964",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard04.lean": {
+      "code_sha256": "d8279636c63a1ed9ab5ab794436cca7657e7f7275815b27a5c29cc6a3ff5ffbe",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard05.lean": {
+      "code_sha256": "5b75f7e564944055dec58370b2c8b83d5638aec131fc68ec56f6b3d0ee058566",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard06.lean": {
+      "code_sha256": "310240a34754611db59f817eeaaf967eded0754ba36f9b893a1616f18a148f52",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard07.lean": {
+      "code_sha256": "a28e311195340f02d3c424b18f12dddb3d51724637e07d80a05cb7480c224e3e",
+      "code_lines": 727,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard08.lean": {
+      "code_sha256": "ce006e46d13b11b145c09c8d6ee574c7ea30d53ae49f84e636986f9db038e05f",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard09.lean": {
+      "code_sha256": "6d288129f50a367c4a98e23f689f6bbc701229bfcd15df694441a7073583b97d",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard10.lean": {
+      "code_sha256": "16502e714fb8f7a201647515a7be7eadd125c1f0f52b81100ff45ab6e4df96d0",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard11.lean": {
+      "code_sha256": "11c709b17fc4b0dc8fb47b79e4b58952f46f90776f1c6dc9a5da8faab9cfc628",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard12.lean": {
+      "code_sha256": "ccf435ce04b1334d3b456137e973678b98d7124502215d255a84478eda1065f1",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard13.lean": {
+      "code_sha256": "68e39c5371563cfbd53f4e08ff89486339a8e5995370ed808bc0bb802848eaaf",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard14.lean": {
+      "code_sha256": "329211b714bd809ba1863206549cce1c1fc45a3a7926114f315b61e15c4da5c0",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/FactorialReplayShard15.lean": {
+      "code_sha256": "2740cea785430432719334a23e22143dc5987a21abd6ec9745bf329ac1d4150e",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          722,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/LargeBoxes.lean": {
+      "code_sha256": "64e163561d5a1c2ddc8c117fd66d15ca32e3992096bc0e79f712aa86aaac55e2",
+      "code_lines": 317,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "mod_doc"
+        ],
+        [
+          216,
+          false,
+          "mod_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/LaurentTrichotomy.lean": {
+      "code_sha256": "d8ee7cc87ff7be9011fb9c13f15e012794018485b2e9f057daedadea27f8edaf",
+      "code_lines": 1634,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "mod_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "mod_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "mod_doc"
+        ],
+        [
+          309,
+          false,
+          "mod_doc"
+        ],
+        [
+          309,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ],
+        [
+          411,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          472,
+          false,
+          "decl_doc"
+        ],
+        [
+          478,
+          false,
+          "decl_doc"
+        ],
+        [
+          546,
+          false,
+          "decl_doc"
+        ],
+        [
+          579,
+          false,
+          "mod_doc"
+        ],
+        [
+          579,
+          false,
+          "decl_doc"
+        ],
+        [
+          635,
+          false,
+          "decl_doc"
+        ],
+        [
+          677,
+          false,
+          "mod_doc"
+        ],
+        [
+          781,
+          false,
+          "mod_doc"
+        ],
+        [
+          781,
+          false,
+          "decl_doc"
+        ],
+        [
+          815,
+          false,
+          "decl_doc"
+        ],
+        [
+          892,
+          false,
+          "mod_doc"
+        ],
+        [
+          892,
+          false,
+          "decl_doc"
+        ],
+        [
+          894,
+          false,
+          "decl_doc"
+        ],
+        [
+          924,
+          false,
+          "decl_doc"
+        ],
+        [
+          968,
+          false,
+          "decl_doc"
+        ],
+        [
+          993,
+          false,
+          "decl_doc"
+        ],
+        [
+          1278,
+          false,
+          "decl_doc"
+        ],
+        [
+          1597,
+          false,
+          "decl_doc"
+        ],
+        [
+          1618,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/PrimorialAndLocal.lean": {
+      "code_sha256": "f93a8eacb48c8d2ebb8d082d522aa76d09e7d784a33ce10cd8ee13cd8e344fc6",
+      "code_lines": 1392,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "mod_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ],
+        [
+          549,
+          false,
+          "decl_doc"
+        ],
+        [
+          656,
+          false,
+          "decl_doc"
+        ],
+        [
+          696,
+          false,
+          "mod_doc"
+        ],
+        [
+          696,
+          false,
+          "decl_doc"
+        ],
+        [
+          699,
+          false,
+          "decl_doc"
+        ],
+        [
+          702,
+          false,
+          "decl_doc"
+        ],
+        [
+          707,
+          false,
+          "decl_doc"
+        ],
+        [
+          734,
+          false,
+          "decl_doc"
+        ],
+        [
+          884,
+          false,
+          "mod_doc"
+        ],
+        [
+          884,
+          false,
+          "decl_doc"
+        ],
+        [
+          890,
+          false,
+          "decl_doc"
+        ],
+        [
+          904,
+          false,
+          "decl_doc"
+        ],
+        [
+          911,
+          false,
+          "decl_doc"
+        ],
+        [
+          919,
+          false,
+          "decl_doc"
+        ],
+        [
+          978,
+          false,
+          "decl_doc"
+        ],
+        [
+          1063,
+          false,
+          "decl_doc"
+        ],
+        [
+          1076,
+          false,
+          "decl_doc"
+        ],
+        [
+          1118,
+          false,
+          "decl_doc"
+        ],
+        [
+          1120,
+          false,
+          "decl_doc"
+        ],
+        [
+          1154,
+          false,
+          "decl_doc"
+        ],
+        [
+          1156,
+          false,
+          "decl_doc"
+        ],
+        [
+          1158,
+          false,
+          "decl_doc"
+        ],
+        [
+          1160,
+          false,
+          "decl_doc"
+        ],
+        [
+          1168,
+          false,
+          "decl_doc"
+        ],
+        [
+          1172,
+          false,
+          "mod_doc"
+        ],
+        [
+          1172,
+          false,
+          "decl_doc"
+        ],
+        [
+          1220,
+          false,
+          "decl_doc"
+        ],
+        [
+          1282,
+          false,
+          "decl_doc"
+        ],
+        [
+          1334,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/RungeAndShifts.lean": {
+      "code_sha256": "15606373d5d028851c27c654c34523a49b7bf45e5c431316deed4c728094d6ee",
+      "code_lines": 886,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "mod_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "mod_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ],
+        [
+          579,
+          false,
+          "mod_doc"
+        ],
+        [
+          614,
+          false,
+          "decl_doc"
+        ],
+        [
+          869,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Sanity.lean": {
+      "code_sha256": "928b72f5591b6cfc136c7ad19290b576c8e1b71d95c4ae3d1f9224c2ae09fe24",
+      "code_lines": 433,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          210,
+          false,
+          "mod_doc"
+        ],
+        [
+          378,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/SieveComplexity.lean": {
+      "code_sha256": "46f981cde1a8612bf2c6aff62611aaefdd0b351910286d9a29b4955468498d50",
+      "code_lines": 576,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          137,
+          false,
+          "mod_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "mod_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "mod_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          345,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          394,
+          false,
+          "decl_doc"
+        ],
+        [
+          397,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BrocardFactorial/Verify.lean": {
+      "code_sha256": "0e88f3661615f3bd28f427d6cd50c68298e8b4e35f7a6c040d11c2fcf94c5d69",
+      "code_lines": 468,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "465724dce747a90d94a0bd6a67ba458c4c560e3a7c035b2573d979d315b0e22a",
+    "lakefile.toml": "5947128a08280c0e900ed2e4436fcb022c80bc3e3beee3789bba68c988b4ae2e"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "BrocardFactorial.Sanity.isBrownPair_aff",
+      "BrocardFactorial.Sanity.isBrownPair_neg",
+      "BrocardFactorial.Sanity.brocardProd_aff",
+      "BrocardFactorial.Sanity.brocardProd_neg",
+      "BrocardFactorial.Sanity.brocardPoly_aff",
+      "BrocardFactorial.Sanity.brocardPoly_neg",
+      "BrocardFactorial.Sanity.brocardProdQ_aff",
+      "BrocardFactorial.Sanity.brocardProdQ_neg",
+      "BrocardFactorial.Sanity.brocardPolyQ_aff",
+      "BrocardFactorial.Sanity.brocardPolyQ_neg",
+      "BrocardFactorial.Sanity.binDigitSum_aff",
+      "BrocardFactorial.Sanity.binDigitSum_neg",
+      "BrocardFactorial.Sanity.isClearedBy_aff",
+      "BrocardFactorial.Sanity.isClearedBy_neg",
+      "BrocardFactorial.Sanity.polyClearedBy_aff",
+      "BrocardFactorial.Sanity.polyClearedBy_neg",
+      "BrocardFactorial.Sanity.brocardRevPolyQ_aff",
+      "BrocardFactorial.Sanity.brocardRevPolyQ_neg",
+      "BrocardFactorial.Sanity.truncRev_aff",
+      "BrocardFactorial.Sanity.truncRev_neg",
+      "BrocardFactorial.Sanity.laurentSeries_aff",
+      "BrocardFactorial.Sanity.laurentSeries_neg",
+      "BrocardFactorial.Sanity.laurentTrunc_aff",
+      "BrocardFactorial.Sanity.laurentTrunc_neg",
+      "BrocardFactorial.Sanity.laurentDenom_aff",
+      "BrocardFactorial.Sanity.laurentDenom_neg",
+      "BrocardFactorial.Sanity.laurentDenomFormula_aff",
+      "BrocardFactorial.Sanity.laurentDenomFormula_neg",
+      "BrocardFactorial.Sanity.laurentIntPoly_aff",
+      "BrocardFactorial.Sanity.laurentIntPoly_neg",
+      "BrocardFactorial.Sanity.brocardDelta_aff",
+      "BrocardFactorial.Sanity.brocardDelta_neg",
+      "BrocardFactorial.Sanity.polyPosShift_aff",
+      "BrocardFactorial.Sanity.polyPosShift_neg",
+      "BrocardFactorial.Sanity.primorial_aff",
+      "BrocardFactorial.Sanity.primorial_neg",
+      "BrocardFactorial.Sanity.radical_aff",
+      "BrocardFactorial.Sanity.radical_neg",
+      "BrocardFactorial.Sanity.weakABC_aff",
+      "BrocardFactorial.Sanity.weakABC_neg",
+      "BrocardFactorial.Sanity.weakABCCutoff_aff",
+      "BrocardFactorial.Sanity.weakABCCutoff_neg",
+      "BrocardFactorial.Sanity.noBrownInInterval_aff",
+      "BrocardFactorial.Sanity.noBrownInInterval_neg",
+      "BrocardFactorial.Sanity.twoRegimePassCost_aff",
+      "BrocardFactorial.Sanity.twoRegimePassCost_neg",
+      "BrocardFactorial.Sanity.twoRegimeTotalCost_aff",
+      "BrocardFactorial.Sanity.twoRegimeTotalCost_neg",
+      "BrocardFactorial.Sanity.polyFwdDiffStep_aff",
+      "BrocardFactorial.Sanity.polyFwdDiffStep_neg",
+      "BrocardFactorial.Sanity.polyFwdDiff_aff",
+      "BrocardFactorial.Sanity.polyFwdDiff_neg",
+      "BrocardFactorial.Sanity.sharedCheckpointMulPassCost_aff",
+      "BrocardFactorial.Sanity.sharedCheckpointMulPassCost_neg",
+      "BrocardFactorial.Sanity.mulStride_aff",
+      "BrocardFactorial.Sanity.mulStride_neg",
+      "BrocardFactorial.Sanity.sharedCheckpointRingPassCost_aff",
+      "BrocardFactorial.Sanity.sharedCheckpointRingPassCost_neg",
+      "BrocardFactorial.Sanity.ringStride_aff",
+      "BrocardFactorial.Sanity.ringStride_neg",
+      "BrocardFactorial.Sanity.nat_one_binder_nonvacuous",
+      "BrocardFactorial.Sanity.nat_two_binders_nonvacuous",
+      "BrocardFactorial.Sanity.nat_three_binders_nonvacuous",
+      "BrocardFactorial.Sanity.int_two_binders_nonvacuous",
+      "BrocardFactorial.Sanity.nat_ge_one_nonvacuous",
+      "BrocardFactorial.Sanity.nat_ge_four_nonvacuous",
+      "BrocardFactorial.Sanity.nat_ge_160505_nonvacuous",
+      "BrocardFactorial.Sanity.laurentTrunc_unique_nonvacuous",
+      "BrocardFactorial.Sanity.laurentDenom_le_of_polyClearedBy_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_1_3_delta_ne_zero_nonvacuous",
+      "BrocardFactorial.Sanity.abs_sq_sub_sq_ge_nonvacuous",
+      "BrocardFactorial.Sanity.polyPosShift_lin",
+      "BrocardFactorial.Sanity.theorem_1_3_horner_taylor_runge_exclusion_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_1_3_horner_taylor_runge_exclusion_both_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_2_1_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_2_2_two_adic_absorption_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_3_2_sieve_prime_gt_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_3_2_two_regime_lower_bound_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_3_2_two_regime_tail_upper_bound_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_3_2_shared_checkpoint_ops_nonvacuous",
+      "BrocardFactorial.Sanity.no_brown_solutions_8_to_161000_nonvacuous",
+      "BrocardFactorial.Sanity.theorem_2_2_effective_weak_abc_cutoff_conditional",
+      "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_of_ge_conditional",
+      "BrocardFactorial.Sanity.theorem_2_3_of_noBrownInInterval_conditional",
+      "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_unconditional_conditional"
+    ],
+    "nonvacuous_witnesses": 20,
+    "positive_tests": 31,
+    "negative_tests": 34,
+    "errors": []
+  },
+  "conditional_on_open_problem": {
+    "class": "conditional-on-open-problem",
+    "claims": [
+      {
+        "claim_id": "C42",
+        "lean_theorem": "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_2_effective_weak_abc_cutoff_conditional",
+        "open_problem": "BrocardFactorial.WeakABCConjectureFails",
+        "kernel_bound": true
+      },
+      {
+        "claim_id": "C50",
+        "lean_theorem": "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_of_ge_conditional",
+        "open_problem": "BrocardFactorial.BrocardNoSolutionGe160505",
+        "kernel_bound": true
+      },
+      {
+        "claim_id": "C51",
+        "lean_theorem": "BrocardFactorial.theorem_2_3_of_noBrownInInterval",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_of_noBrownInInterval_conditional",
+        "open_problem": "BrocardFactorial.BrocardConjectureGivenSieve",
+        "kernel_bound": true
+      },
+      {
+        "claim_id": "C63",
+        "lean_theorem": "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional",
+        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_unconditional_conditional",
+        "open_problem": "BrocardFactorial.BrocardNoSolutionGe160505",
+        "kernel_bound": true
+      }
+    ],
+    "open_problems": [
+      {
+        "lean_def": "BrocardFactorial.BrocardConjectureGivenSieve",
+        "statement": "BrocardFactorial.NoBrownInInterval 7 160504 → ∀ (n m : ℕ), 7 < n → ¬BrocardFactorial.IsBrownPair n m",
+        "statement_sha256": "aed60327f1625df05a384d2edc7505751d7b3e170eb0b5ade822bd2e0c31290e"
+      },
+      {
+        "lean_def": "BrocardFactorial.BrocardNoSolutionGe160505",
+        "statement": "∀ (n m : ℕ), 160505 ≤ n → ¬BrocardFactorial.IsBrownPair n m",
+        "statement_sha256": "de3707822acd880232958c582afb6755e0e4bb2e7555f6cb0b7d37e5c8a38972"
+      },
+      {
+        "lean_def": "BrocardFactorial.WeakABCConjectureFails",
+        "statement": "∀ (K_num K_den p_eps q_eps : ℕ), 1 ≤ K_num → 1 ≤ K_den → 1 ≤ p_eps → p_eps < q_eps → ¬BrocardFactorial.WeakABC K_num K_den p_eps q_eps",
+        "statement_sha256": "748e58d208fcd0cbc0a3ba2c32d1a3c5aeb195f99cf74756f6df07b5c51e1587"
+      }
+    ]
+  },
+  "declarations_verified": 233,
+  "axioms_stdout_sha256": "cecfd2367c3f15ff437ffe742cfc3cb1b2a06cef20a9ab564acc3f7a75c18a2a",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -2784,1834 +4613,6 @@
         "proposition": "∃ (n : ℕ) (m : ℕ) (_ : 7 < n) (_ : BrocardFactorial.IsBrownPair n m), True"
       }
     }
-  },
-  "target": "BrocardFactorial",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "BrocardFactorial/Sanity.lean",
-  "source_files": 37,
-  "sources_sha256": "16493a91c6583d3c86ba1ac29951184118aa453d744638111f32990061137998",
-  "per_file_sha256": {
-    "BrocardFactorial.lean": "db49de144b53b3e9daaf9dd51f741c81ef6cdae2907fb10737cbe9dc7dd354ae",
-    "BrocardFactorial/Basic.lean": "2cef2283dae1c68e20a24ed5725c7e7de4077fda0c8827453b3ba671ab12346c",
-    "BrocardFactorial/Box10.lean": "27773b78d948c44fe437245fad554e96a29f42c298f4c2a4e81ad4f3812f70b9",
-    "BrocardFactorial/Box14Masks.lean": "1c88b6fdf121845a971bba76ecf9a451bf7bf3257cbdf16a5dc0792dffa00a07",
-    "BrocardFactorial/Box14Shard0.lean": "a1ba301c1e83dc2c14b31e614cd7d1d0b1ab491435e773589b9a7138f695d36f",
-    "BrocardFactorial/Box14Shard1.lean": "a48c249645eee8a6aec48d3d119c1c4c79aa02c063821f8bc4cf6aa93a8367b9",
-    "BrocardFactorial/Box14Shard2.lean": "9c8bbccac59ccafad0afee8646117d5979eccaa3615e90a250030d8d72d436c0",
-    "BrocardFactorial/Box14Shard3.lean": "2d66482e30d9a87f536c9701cee7c99451c6e57c84126fec79b4aebdc3f99faa",
-    "BrocardFactorial/Box16.lean": "2c90bc2da06138465872a4c348679be2a788b84a00bdc139c3370e9cbb788ebd",
-    "BrocardFactorial/Box20.lean": "829056dfe9d95016909295a43c5857cfaff3744fbe44f353e65fc9f150b6d30e",
-    "BrocardFactorial/Box24.lean": "47d3211536efaa944b6a42ecb88be8c0bf4abe02f7bd44b31e5aaf9294fd2abd",
-    "BrocardFactorial/BoxSieveCore.lean": "a7df7a352dc488708700ad6d0f99c2134eed932ea329c370b7e5c27de63f2438",
-    "BrocardFactorial/FactorialReplay.lean": "630ddf17aa2f2bec45574faa75feed0f574e14c4dd166a772f48a126cb75fb51",
-    "BrocardFactorial/FactorialReplayCore.lean": "623514cda8e0c0c622d2275058b6685ec74c9b58c5824186c3b65340dfd61630",
-    "BrocardFactorial/FactorialReplayShard00.lean": "48cfb4837e7161bc20700e50ae66d34849f27a7fc4f59cd10ff9309663b9588d",
-    "BrocardFactorial/FactorialReplayShard01.lean": "ab4f3b7b6b0310744c8d3ea525bb0e45012ca53584d082414ebf5ce5cdefc8f4",
-    "BrocardFactorial/FactorialReplayShard02.lean": "44dd975d44e0756e22d7dc788506367fd73384c364ff1194f66623191eb439b2",
-    "BrocardFactorial/FactorialReplayShard03.lean": "deddf7b265e0a6ac4b1a0cd78dc5b3ced5dd053d136bf11212e1f3bc734d248f",
-    "BrocardFactorial/FactorialReplayShard04.lean": "149054a9734c3af8291369aedf8422cc9f394f788a8163b295395d1630161e90",
-    "BrocardFactorial/FactorialReplayShard05.lean": "58b54f31cf1d5e658324ca31c7590d67063bbfcb5a641276b0908d9f7e149959",
-    "BrocardFactorial/FactorialReplayShard06.lean": "5985849aa714e5675668c615c38a865631525b958d412c851ae1da1ab98fb127",
-    "BrocardFactorial/FactorialReplayShard07.lean": "dcb34fb17fe18fb7ea3ee8097cc72e2a8d6a43c6d02e8f93dee4dc826ea2f5c0",
-    "BrocardFactorial/FactorialReplayShard08.lean": "65cd0e09e1bbecb5e69d072f7a6fa916bb00054656ed4719a00572535d135d7f",
-    "BrocardFactorial/FactorialReplayShard09.lean": "69380bbf640129bca219479e116d1f468805911d3fe2d99a993d7052a2a393b6",
-    "BrocardFactorial/FactorialReplayShard10.lean": "2b43e4ce2523ce3e422e4eff77d45117a64089da26dd4999bc1591e691110118",
-    "BrocardFactorial/FactorialReplayShard11.lean": "3e795c2e62c688ebfd5a0ffe0e1870d2144badeec222bf206f2551aa8d5d04b4",
-    "BrocardFactorial/FactorialReplayShard12.lean": "6012b1363e82410aa76f600a2652164ae379f1b20cc72a87c0d376eac81e4e2a",
-    "BrocardFactorial/FactorialReplayShard13.lean": "66372dc6651e388e87e5ae6dbd95097295416d5c14bba47b116a66b7cf045ba3",
-    "BrocardFactorial/FactorialReplayShard14.lean": "c5072839ec561a7078f27b469ccb703719d9516adf990a11fc8910a091bb48fa",
-    "BrocardFactorial/FactorialReplayShard15.lean": "e0a1729cf8215b99e5e3cb354eb3fb351a9f84e5077942148465f4ab156eb28d",
-    "BrocardFactorial/LargeBoxes.lean": "dc46241b5283ca9bc3b7dc1846146362388d9506608350cb928705a7d1f7d177",
-    "BrocardFactorial/LaurentTrichotomy.lean": "68b20e3102be01bb4e2755288aebaebdf39e47ea327b1c0d628594ff5fb7c3ac",
-    "BrocardFactorial/PrimorialAndLocal.lean": "e661a459c69f84f790b117c08cb19574c6110bf050e14b2429ad4a8c3b27548a",
-    "BrocardFactorial/RungeAndShifts.lean": "2104a275deab2eee5996c03f5f5207e956f25d8a2425333d620cfff51caed530",
-    "BrocardFactorial/Sanity.lean": "c1a004851e1dd40e69cbfc248c1fb266283b9f3de0a3fc3da1625a1aa164c887",
-    "BrocardFactorial/SieveComplexity.lean": "c68f04e2e6f638d3bcbbb4b341cbb6237af87e5038624c4ca92cc62b8fbeca43",
-    "BrocardFactorial/Verify.lean": "3e42d3fd53eaaddb00ae431eecc520278f1430dda821abd3a6b44a80a4d7fd9a"
-  },
-  "inputs_sha256": {
-    "BrocardFactorial/Verify.lean": "3e42d3fd53eaaddb00ae431eecc520278f1430dda821abd3a6b44a80a4d7fd9a",
-    "BrocardFactorial.lean": "db49de144b53b3e9daaf9dd51f741c81ef6cdae2907fb10737cbe9dc7dd354ae",
-    "BrocardFactorial/Basic.lean": "2cef2283dae1c68e20a24ed5725c7e7de4077fda0c8827453b3ba671ab12346c",
-    "BrocardFactorial/Box10.lean": "27773b78d948c44fe437245fad554e96a29f42c298f4c2a4e81ad4f3812f70b9",
-    "BrocardFactorial/Box14Masks.lean": "1c88b6fdf121845a971bba76ecf9a451bf7bf3257cbdf16a5dc0792dffa00a07",
-    "BrocardFactorial/Box14Shard0.lean": "a1ba301c1e83dc2c14b31e614cd7d1d0b1ab491435e773589b9a7138f695d36f",
-    "BrocardFactorial/Box14Shard1.lean": "a48c249645eee8a6aec48d3d119c1c4c79aa02c063821f8bc4cf6aa93a8367b9",
-    "BrocardFactorial/Box14Shard2.lean": "9c8bbccac59ccafad0afee8646117d5979eccaa3615e90a250030d8d72d436c0",
-    "BrocardFactorial/Box14Shard3.lean": "2d66482e30d9a87f536c9701cee7c99451c6e57c84126fec79b4aebdc3f99faa",
-    "BrocardFactorial/Box16.lean": "2c90bc2da06138465872a4c348679be2a788b84a00bdc139c3370e9cbb788ebd",
-    "BrocardFactorial/Box20.lean": "829056dfe9d95016909295a43c5857cfaff3744fbe44f353e65fc9f150b6d30e",
-    "BrocardFactorial/Box24.lean": "47d3211536efaa944b6a42ecb88be8c0bf4abe02f7bd44b31e5aaf9294fd2abd",
-    "BrocardFactorial/BoxSieveCore.lean": "a7df7a352dc488708700ad6d0f99c2134eed932ea329c370b7e5c27de63f2438",
-    "BrocardFactorial/FactorialReplay.lean": "630ddf17aa2f2bec45574faa75feed0f574e14c4dd166a772f48a126cb75fb51",
-    "BrocardFactorial/FactorialReplayCore.lean": "623514cda8e0c0c622d2275058b6685ec74c9b58c5824186c3b65340dfd61630",
-    "BrocardFactorial/FactorialReplayShard00.lean": "48cfb4837e7161bc20700e50ae66d34849f27a7fc4f59cd10ff9309663b9588d",
-    "BrocardFactorial/FactorialReplayShard01.lean": "ab4f3b7b6b0310744c8d3ea525bb0e45012ca53584d082414ebf5ce5cdefc8f4",
-    "BrocardFactorial/FactorialReplayShard02.lean": "44dd975d44e0756e22d7dc788506367fd73384c364ff1194f66623191eb439b2",
-    "BrocardFactorial/FactorialReplayShard03.lean": "deddf7b265e0a6ac4b1a0cd78dc5b3ced5dd053d136bf11212e1f3bc734d248f",
-    "BrocardFactorial/FactorialReplayShard04.lean": "149054a9734c3af8291369aedf8422cc9f394f788a8163b295395d1630161e90",
-    "BrocardFactorial/FactorialReplayShard05.lean": "58b54f31cf1d5e658324ca31c7590d67063bbfcb5a641276b0908d9f7e149959",
-    "BrocardFactorial/FactorialReplayShard06.lean": "5985849aa714e5675668c615c38a865631525b958d412c851ae1da1ab98fb127",
-    "BrocardFactorial/FactorialReplayShard07.lean": "dcb34fb17fe18fb7ea3ee8097cc72e2a8d6a43c6d02e8f93dee4dc826ea2f5c0",
-    "BrocardFactorial/FactorialReplayShard08.lean": "65cd0e09e1bbecb5e69d072f7a6fa916bb00054656ed4719a00572535d135d7f",
-    "BrocardFactorial/FactorialReplayShard09.lean": "69380bbf640129bca219479e116d1f468805911d3fe2d99a993d7052a2a393b6",
-    "BrocardFactorial/FactorialReplayShard10.lean": "2b43e4ce2523ce3e422e4eff77d45117a64089da26dd4999bc1591e691110118",
-    "BrocardFactorial/FactorialReplayShard11.lean": "3e795c2e62c688ebfd5a0ffe0e1870d2144badeec222bf206f2551aa8d5d04b4",
-    "BrocardFactorial/FactorialReplayShard12.lean": "6012b1363e82410aa76f600a2652164ae379f1b20cc72a87c0d376eac81e4e2a",
-    "BrocardFactorial/FactorialReplayShard13.lean": "66372dc6651e388e87e5ae6dbd95097295416d5c14bba47b116a66b7cf045ba3",
-    "BrocardFactorial/FactorialReplayShard14.lean": "c5072839ec561a7078f27b469ccb703719d9516adf990a11fc8910a091bb48fa",
-    "BrocardFactorial/FactorialReplayShard15.lean": "e0a1729cf8215b99e5e3cb354eb3fb351a9f84e5077942148465f4ab156eb28d",
-    "BrocardFactorial/LargeBoxes.lean": "dc46241b5283ca9bc3b7dc1846146362388d9506608350cb928705a7d1f7d177",
-    "BrocardFactorial/LaurentTrichotomy.lean": "68b20e3102be01bb4e2755288aebaebdf39e47ea327b1c0d628594ff5fb7c3ac",
-    "BrocardFactorial/PrimorialAndLocal.lean": "e661a459c69f84f790b117c08cb19574c6110bf050e14b2429ad4a8c3b27548a",
-    "BrocardFactorial/RungeAndShifts.lean": "2104a275deab2eee5996c03f5f5207e956f25d8a2425333d620cfff51caed530",
-    "BrocardFactorial/SieveComplexity.lean": "c68f04e2e6f638d3bcbbb4b341cbb6237af87e5038624c4ca92cc62b8fbeca43",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "465724dce747a90d94a0bd6a67ba458c4c560e3a7c035b2573d979d315b0e22a"
-  },
-  "per_file_code_signatures": {
-    "BrocardFactorial.lean": {
-      "code_sha256": "f22c83fbef114f64a9c81d471650083582cf37a6f4f6903bd5af9d2445fc2ecf",
-      "code_lines": 35,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/Basic.lean": {
-      "code_sha256": "93b663b16f917fc21aa49890440f335581f87acd712a3da8daa58a9b5d23f7dc",
-      "code_lines": 469,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          100,
-          false,
-          "mod_doc"
-        ],
-        [
-          145,
-          false,
-          "mod_doc"
-        ],
-        [
-          168,
-          false,
-          "mod_doc"
-        ],
-        [
-          304,
-          false,
-          "decl_doc"
-        ],
-        [
-          458,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/Box10.lean": {
-      "code_sha256": "168d84b77d11ddbd3c63cbaebfd14c9fc29d2990a3a95d15e827b40118ce4243",
-      "code_lines": 69,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/Box14Masks.lean": {
-      "code_sha256": "227fba248d804f5088020cb82a0ef768b78dee641a804879c14e9891cda53ad6",
-      "code_lines": 103,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          98,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/Box14Shard0.lean": {
-      "code_sha256": "13a51dd200789a5ba04c2d97f0200d9dda9de10b0958126a398cc2976bf48002",
-      "code_lines": 31,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/Box14Shard1.lean": {
-      "code_sha256": "ba917e6cdcd33ba167440531864b283b79a935fc61fb3c55951dac5ff8a3c73d",
-      "code_lines": 31,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/Box14Shard2.lean": {
-      "code_sha256": "331993f20cceb747d708130d71e54502c6d6ee1cbcb228ae039c0f6832eae7c3",
-      "code_lines": 31,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/Box14Shard3.lean": {
-      "code_sha256": "49d3ae58551768ffac79befe0e189805aae6bf55dc97c98072686032c94338dc",
-      "code_lines": 31,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/Box16.lean": {
-      "code_sha256": "56a67817fc474e21426f2d4f0c46bca9319ebd9e6cec1f72f6f1f1586df286a8",
-      "code_lines": 57,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/Box20.lean": {
-      "code_sha256": "054ed14fe4d73c0b4eb4dfd07d0557eb708af489b724db0caa15f0c60d85f651",
-      "code_lines": 85,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/Box24.lean": {
-      "code_sha256": "93db7d2b504185546772d1e26d10431ba37cb4a5e2682d95f3ab427bed6159da",
-      "code_lines": 108,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          98,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/BoxSieveCore.lean": {
-      "code_sha256": "c423bbab916f3e4fd7ce62e3ecf35d4c7cc9e587bcb6cd3d56be9da7f0282fd5",
-      "code_lines": 302,
-      "doc_slots": [
-        [
-          1,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "decl_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          114,
-          false,
-          "decl_doc"
-        ],
-        [
-          125,
-          false,
-          "mod_doc"
-        ],
-        [
-          125,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          136,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          264,
-          false,
-          "decl_doc"
-        ],
-        [
-          268,
-          false,
-          "decl_doc"
-        ],
-        [
-          276,
-          false,
-          "mod_doc"
-        ],
-        [
-          276,
-          false,
-          "decl_doc"
-        ],
-        [
-          280,
-          false,
-          "decl_doc"
-        ],
-        [
-          283,
-          false,
-          "decl_doc"
-        ],
-        [
-          286,
-          false,
-          "decl_doc"
-        ],
-        [
-          289,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          294,
-          false,
-          "decl_doc"
-        ],
-        [
-          297,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplay.lean": {
-      "code_sha256": "3a004f3c3034a80ccac724f9f931c2f59e24175c7f5ca1ee7a3e220f58c4d6fb",
-      "code_lines": 352,
-      "doc_slots": [
-        [
-          22,
-          false,
-          "mod_doc"
-        ],
-        [
-          344,
-          false,
-          "decl_doc"
-        ],
-        [
-          347,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayCore.lean": {
-      "code_sha256": "710c59532de9356df91ee92b3255daa8fdd8e5f8c35775e0f6d9292e213d4cc6",
-      "code_lines": 170,
-      "doc_slots": [
-        [
-          1,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "decl_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          125,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          136,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard00.lean": {
-      "code_sha256": "0d4fe118d0694bb5a755a9645b67e503302721f22ef1dcdcfaba6ad9c4a2754e",
-      "code_lines": 727,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard01.lean": {
-      "code_sha256": "e4891e4462d1789102943a2061d2f9e3de8df0d8487c2bf2cb5c594c6e74cb3c",
-      "code_lines": 727,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard02.lean": {
-      "code_sha256": "ef17242aeeb10fc0bf955e91b008613b6191a250ffa4030a057a0adb0efa52df",
-      "code_lines": 727,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard03.lean": {
-      "code_sha256": "0ebbc9dfe922386c599f8f89331f0712f00e2619e738c1626c0a323325ccc964",
-      "code_lines": 727,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard04.lean": {
-      "code_sha256": "d8279636c63a1ed9ab5ab794436cca7657e7f7275815b27a5c29cc6a3ff5ffbe",
-      "code_lines": 727,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard05.lean": {
-      "code_sha256": "5b75f7e564944055dec58370b2c8b83d5638aec131fc68ec56f6b3d0ee058566",
-      "code_lines": 727,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard06.lean": {
-      "code_sha256": "310240a34754611db59f817eeaaf967eded0754ba36f9b893a1616f18a148f52",
-      "code_lines": 727,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard07.lean": {
-      "code_sha256": "a28e311195340f02d3c424b18f12dddb3d51724637e07d80a05cb7480c224e3e",
-      "code_lines": 727,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard08.lean": {
-      "code_sha256": "ce006e46d13b11b145c09c8d6ee574c7ea30d53ae49f84e636986f9db038e05f",
-      "code_lines": 725,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          722,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard09.lean": {
-      "code_sha256": "6d288129f50a367c4a98e23f689f6bbc701229bfcd15df694441a7073583b97d",
-      "code_lines": 725,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          722,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard10.lean": {
-      "code_sha256": "16502e714fb8f7a201647515a7be7eadd125c1f0f52b81100ff45ab6e4df96d0",
-      "code_lines": 725,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          722,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard11.lean": {
-      "code_sha256": "11c709b17fc4b0dc8fb47b79e4b58952f46f90776f1c6dc9a5da8faab9cfc628",
-      "code_lines": 725,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          722,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard12.lean": {
-      "code_sha256": "ccf435ce04b1334d3b456137e973678b98d7124502215d255a84478eda1065f1",
-      "code_lines": 725,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          722,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard13.lean": {
-      "code_sha256": "68e39c5371563cfbd53f4e08ff89486339a8e5995370ed808bc0bb802848eaaf",
-      "code_lines": 725,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          722,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard14.lean": {
-      "code_sha256": "329211b714bd809ba1863206549cce1c1fc45a3a7926114f315b61e15c4da5c0",
-      "code_lines": 725,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          722,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/FactorialReplayShard15.lean": {
-      "code_sha256": "2740cea785430432719334a23e22143dc5987a21abd6ec9745bf329ac1d4150e",
-      "code_lines": 725,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          722,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/LargeBoxes.lean": {
-      "code_sha256": "64e163561d5a1c2ddc8c117fd66d15ca32e3992096bc0e79f712aa86aaac55e2",
-      "code_lines": 317,
-      "doc_slots": [
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "mod_doc"
-        ],
-        [
-          216,
-          false,
-          "mod_doc"
-        ],
-        [
-          231,
-          false,
-          "decl_doc"
-        ],
-        [
-          251,
-          false,
-          "decl_doc"
-        ],
-        [
-          271,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          311,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/LaurentTrichotomy.lean": {
-      "code_sha256": "d8ee7cc87ff7be9011fb9c13f15e012794018485b2e9f057daedadea27f8edaf",
-      "code_lines": 1634,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          75,
-          false,
-          "mod_doc"
-        ],
-        [
-          75,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          166,
-          false,
-          "mod_doc"
-        ],
-        [
-          222,
-          false,
-          "decl_doc"
-        ],
-        [
-          253,
-          false,
-          "decl_doc"
-        ],
-        [
-          285,
-          false,
-          "mod_doc"
-        ],
-        [
-          309,
-          false,
-          "mod_doc"
-        ],
-        [
-          309,
-          false,
-          "decl_doc"
-        ],
-        [
-          311,
-          false,
-          "decl_doc"
-        ],
-        [
-          400,
-          false,
-          "decl_doc"
-        ],
-        [
-          411,
-          false,
-          "decl_doc"
-        ],
-        [
-          450,
-          false,
-          "decl_doc"
-        ],
-        [
-          472,
-          false,
-          "decl_doc"
-        ],
-        [
-          478,
-          false,
-          "decl_doc"
-        ],
-        [
-          546,
-          false,
-          "decl_doc"
-        ],
-        [
-          579,
-          false,
-          "mod_doc"
-        ],
-        [
-          579,
-          false,
-          "decl_doc"
-        ],
-        [
-          635,
-          false,
-          "decl_doc"
-        ],
-        [
-          677,
-          false,
-          "mod_doc"
-        ],
-        [
-          781,
-          false,
-          "mod_doc"
-        ],
-        [
-          781,
-          false,
-          "decl_doc"
-        ],
-        [
-          815,
-          false,
-          "decl_doc"
-        ],
-        [
-          892,
-          false,
-          "mod_doc"
-        ],
-        [
-          892,
-          false,
-          "decl_doc"
-        ],
-        [
-          894,
-          false,
-          "decl_doc"
-        ],
-        [
-          924,
-          false,
-          "decl_doc"
-        ],
-        [
-          968,
-          false,
-          "decl_doc"
-        ],
-        [
-          993,
-          false,
-          "decl_doc"
-        ],
-        [
-          1278,
-          false,
-          "decl_doc"
-        ],
-        [
-          1597,
-          false,
-          "decl_doc"
-        ],
-        [
-          1618,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/PrimorialAndLocal.lean": {
-      "code_sha256": "f93a8eacb48c8d2ebb8d082d522aa76d09e7d784a33ce10cd8ee13cd8e344fc6",
-      "code_lines": 1392,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          104,
-          false,
-          "mod_doc"
-        ],
-        [
-          104,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          164,
-          false,
-          "decl_doc"
-        ],
-        [
-          250,
-          false,
-          "decl_doc"
-        ],
-        [
-          346,
-          false,
-          "decl_doc"
-        ],
-        [
-          497,
-          false,
-          "decl_doc"
-        ],
-        [
-          549,
-          false,
-          "decl_doc"
-        ],
-        [
-          656,
-          false,
-          "decl_doc"
-        ],
-        [
-          696,
-          false,
-          "mod_doc"
-        ],
-        [
-          696,
-          false,
-          "decl_doc"
-        ],
-        [
-          699,
-          false,
-          "decl_doc"
-        ],
-        [
-          702,
-          false,
-          "decl_doc"
-        ],
-        [
-          707,
-          false,
-          "decl_doc"
-        ],
-        [
-          734,
-          false,
-          "decl_doc"
-        ],
-        [
-          884,
-          false,
-          "mod_doc"
-        ],
-        [
-          884,
-          false,
-          "decl_doc"
-        ],
-        [
-          890,
-          false,
-          "decl_doc"
-        ],
-        [
-          904,
-          false,
-          "decl_doc"
-        ],
-        [
-          911,
-          false,
-          "decl_doc"
-        ],
-        [
-          919,
-          false,
-          "decl_doc"
-        ],
-        [
-          978,
-          false,
-          "decl_doc"
-        ],
-        [
-          1063,
-          false,
-          "decl_doc"
-        ],
-        [
-          1076,
-          false,
-          "decl_doc"
-        ],
-        [
-          1118,
-          false,
-          "decl_doc"
-        ],
-        [
-          1120,
-          false,
-          "decl_doc"
-        ],
-        [
-          1154,
-          false,
-          "decl_doc"
-        ],
-        [
-          1156,
-          false,
-          "decl_doc"
-        ],
-        [
-          1158,
-          false,
-          "decl_doc"
-        ],
-        [
-          1160,
-          false,
-          "decl_doc"
-        ],
-        [
-          1168,
-          false,
-          "decl_doc"
-        ],
-        [
-          1172,
-          false,
-          "mod_doc"
-        ],
-        [
-          1172,
-          false,
-          "decl_doc"
-        ],
-        [
-          1220,
-          false,
-          "decl_doc"
-        ],
-        [
-          1282,
-          false,
-          "decl_doc"
-        ],
-        [
-          1334,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/RungeAndShifts.lean": {
-      "code_sha256": "15606373d5d028851c27c654c34523a49b7bf45e5c431316deed4c728094d6ee",
-      "code_lines": 886,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          63,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "mod_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ],
-        [
-          117,
-          false,
-          "decl_doc"
-        ],
-        [
-          168,
-          false,
-          "decl_doc"
-        ],
-        [
-          184,
-          false,
-          "mod_doc"
-        ],
-        [
-          231,
-          false,
-          "decl_doc"
-        ],
-        [
-          252,
-          false,
-          "decl_doc"
-        ],
-        [
-          263,
-          false,
-          "decl_doc"
-        ],
-        [
-          300,
-          false,
-          "decl_doc"
-        ],
-        [
-          315,
-          false,
-          "decl_doc"
-        ],
-        [
-          405,
-          false,
-          "decl_doc"
-        ],
-        [
-          517,
-          false,
-          "decl_doc"
-        ],
-        [
-          579,
-          false,
-          "mod_doc"
-        ],
-        [
-          614,
-          false,
-          "decl_doc"
-        ],
-        [
-          869,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/Sanity.lean": {
-      "code_sha256": "928b72f5591b6cfc136c7ad19290b576c8e1b71d95c4ae3d1f9224c2ae09fe24",
-      "code_lines": 433,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          210,
-          false,
-          "mod_doc"
-        ],
-        [
-          378,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/SieveComplexity.lean": {
-      "code_sha256": "46f981cde1a8612bf2c6aff62611aaefdd0b351910286d9a29b4955468498d50",
-      "code_lines": 576,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          137,
-          false,
-          "mod_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ],
-        [
-          172,
-          false,
-          "decl_doc"
-        ],
-        [
-          207,
-          false,
-          "mod_doc"
-        ],
-        [
-          207,
-          false,
-          "decl_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ],
-        [
-          226,
-          false,
-          "decl_doc"
-        ],
-        [
-          228,
-          false,
-          "decl_doc"
-        ],
-        [
-          333,
-          false,
-          "decl_doc"
-        ],
-        [
-          343,
-          false,
-          "mod_doc"
-        ],
-        [
-          343,
-          false,
-          "decl_doc"
-        ],
-        [
-          345,
-          false,
-          "decl_doc"
-        ],
-        [
-          347,
-          false,
-          "decl_doc"
-        ],
-        [
-          394,
-          false,
-          "decl_doc"
-        ],
-        [
-          397,
-          false,
-          "decl_doc"
-        ],
-        [
-          400,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BrocardFactorial/Verify.lean": {
-      "code_sha256": "0e88f3661615f3bd28f427d6cd50c68298e8b4e35f7a6c040d11c2fcf94c5d69",
-      "code_lines": 468,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "465724dce747a90d94a0bd6a67ba458c4c560e3a7c035b2573d979d315b0e22a",
-    "lakefile.toml": "5947128a08280c0e900ed2e4436fcb022c80bc3e3beee3789bba68c988b4ae2e"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "BrocardFactorial.Sanity.isBrownPair_aff",
-      "BrocardFactorial.Sanity.isBrownPair_neg",
-      "BrocardFactorial.Sanity.brocardProd_aff",
-      "BrocardFactorial.Sanity.brocardProd_neg",
-      "BrocardFactorial.Sanity.brocardPoly_aff",
-      "BrocardFactorial.Sanity.brocardPoly_neg",
-      "BrocardFactorial.Sanity.brocardProdQ_aff",
-      "BrocardFactorial.Sanity.brocardProdQ_neg",
-      "BrocardFactorial.Sanity.brocardPolyQ_aff",
-      "BrocardFactorial.Sanity.brocardPolyQ_neg",
-      "BrocardFactorial.Sanity.binDigitSum_aff",
-      "BrocardFactorial.Sanity.binDigitSum_neg",
-      "BrocardFactorial.Sanity.isClearedBy_aff",
-      "BrocardFactorial.Sanity.isClearedBy_neg",
-      "BrocardFactorial.Sanity.polyClearedBy_aff",
-      "BrocardFactorial.Sanity.polyClearedBy_neg",
-      "BrocardFactorial.Sanity.brocardRevPolyQ_aff",
-      "BrocardFactorial.Sanity.brocardRevPolyQ_neg",
-      "BrocardFactorial.Sanity.truncRev_aff",
-      "BrocardFactorial.Sanity.truncRev_neg",
-      "BrocardFactorial.Sanity.laurentSeries_aff",
-      "BrocardFactorial.Sanity.laurentSeries_neg",
-      "BrocardFactorial.Sanity.laurentTrunc_aff",
-      "BrocardFactorial.Sanity.laurentTrunc_neg",
-      "BrocardFactorial.Sanity.laurentDenom_aff",
-      "BrocardFactorial.Sanity.laurentDenom_neg",
-      "BrocardFactorial.Sanity.laurentDenomFormula_aff",
-      "BrocardFactorial.Sanity.laurentDenomFormula_neg",
-      "BrocardFactorial.Sanity.laurentIntPoly_aff",
-      "BrocardFactorial.Sanity.laurentIntPoly_neg",
-      "BrocardFactorial.Sanity.brocardDelta_aff",
-      "BrocardFactorial.Sanity.brocardDelta_neg",
-      "BrocardFactorial.Sanity.polyPosShift_aff",
-      "BrocardFactorial.Sanity.polyPosShift_neg",
-      "BrocardFactorial.Sanity.primorial_aff",
-      "BrocardFactorial.Sanity.primorial_neg",
-      "BrocardFactorial.Sanity.radical_aff",
-      "BrocardFactorial.Sanity.radical_neg",
-      "BrocardFactorial.Sanity.weakABC_aff",
-      "BrocardFactorial.Sanity.weakABC_neg",
-      "BrocardFactorial.Sanity.weakABCCutoff_aff",
-      "BrocardFactorial.Sanity.weakABCCutoff_neg",
-      "BrocardFactorial.Sanity.noBrownInInterval_aff",
-      "BrocardFactorial.Sanity.noBrownInInterval_neg",
-      "BrocardFactorial.Sanity.twoRegimePassCost_aff",
-      "BrocardFactorial.Sanity.twoRegimePassCost_neg",
-      "BrocardFactorial.Sanity.twoRegimeTotalCost_aff",
-      "BrocardFactorial.Sanity.twoRegimeTotalCost_neg",
-      "BrocardFactorial.Sanity.polyFwdDiffStep_aff",
-      "BrocardFactorial.Sanity.polyFwdDiffStep_neg",
-      "BrocardFactorial.Sanity.polyFwdDiff_aff",
-      "BrocardFactorial.Sanity.polyFwdDiff_neg",
-      "BrocardFactorial.Sanity.sharedCheckpointMulPassCost_aff",
-      "BrocardFactorial.Sanity.sharedCheckpointMulPassCost_neg",
-      "BrocardFactorial.Sanity.mulStride_aff",
-      "BrocardFactorial.Sanity.mulStride_neg",
-      "BrocardFactorial.Sanity.sharedCheckpointRingPassCost_aff",
-      "BrocardFactorial.Sanity.sharedCheckpointRingPassCost_neg",
-      "BrocardFactorial.Sanity.ringStride_aff",
-      "BrocardFactorial.Sanity.ringStride_neg",
-      "BrocardFactorial.Sanity.nat_one_binder_nonvacuous",
-      "BrocardFactorial.Sanity.nat_two_binders_nonvacuous",
-      "BrocardFactorial.Sanity.nat_three_binders_nonvacuous",
-      "BrocardFactorial.Sanity.int_two_binders_nonvacuous",
-      "BrocardFactorial.Sanity.nat_ge_one_nonvacuous",
-      "BrocardFactorial.Sanity.nat_ge_four_nonvacuous",
-      "BrocardFactorial.Sanity.nat_ge_160505_nonvacuous",
-      "BrocardFactorial.Sanity.laurentTrunc_unique_nonvacuous",
-      "BrocardFactorial.Sanity.laurentDenom_le_of_polyClearedBy_nonvacuous",
-      "BrocardFactorial.Sanity.theorem_1_3_delta_ne_zero_nonvacuous",
-      "BrocardFactorial.Sanity.abs_sq_sub_sq_ge_nonvacuous",
-      "BrocardFactorial.Sanity.polyPosShift_lin",
-      "BrocardFactorial.Sanity.theorem_1_3_horner_taylor_runge_exclusion_nonvacuous",
-      "BrocardFactorial.Sanity.theorem_1_3_horner_taylor_runge_exclusion_both_nonvacuous",
-      "BrocardFactorial.Sanity.theorem_2_1_nonvacuous",
-      "BrocardFactorial.Sanity.theorem_2_2_two_adic_absorption_nonvacuous",
-      "BrocardFactorial.Sanity.theorem_3_2_sieve_prime_gt_nonvacuous",
-      "BrocardFactorial.Sanity.theorem_3_2_two_regime_lower_bound_nonvacuous",
-      "BrocardFactorial.Sanity.theorem_3_2_two_regime_tail_upper_bound_nonvacuous",
-      "BrocardFactorial.Sanity.theorem_3_2_shared_checkpoint_ops_nonvacuous",
-      "BrocardFactorial.Sanity.no_brown_solutions_8_to_161000_nonvacuous",
-      "BrocardFactorial.Sanity.theorem_2_2_effective_weak_abc_cutoff_conditional",
-      "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_of_ge_conditional",
-      "BrocardFactorial.Sanity.theorem_2_3_of_noBrownInInterval_conditional",
-      "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_unconditional_conditional"
-    ],
-    "nonvacuous_witnesses": 20,
-    "positive_tests": 31,
-    "negative_tests": 34,
-    "errors": []
-  },
-  "conditional_on_open_problem": {
-    "class": "conditional-on-open-problem",
-    "claims": [
-      {
-        "claim_id": "C42",
-        "lean_theorem": "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff",
-        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_2_effective_weak_abc_cutoff_conditional",
-        "open_problem": "BrocardFactorial.WeakABCConjectureFails",
-        "kernel_bound": true
-      },
-      {
-        "claim_id": "C50",
-        "lean_theorem": "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge",
-        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_of_ge_conditional",
-        "open_problem": "BrocardFactorial.BrocardNoSolutionGe160505",
-        "kernel_bound": true
-      },
-      {
-        "claim_id": "C51",
-        "lean_theorem": "BrocardFactorial.theorem_2_3_of_noBrownInInterval",
-        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_of_noBrownInInterval_conditional",
-        "open_problem": "BrocardFactorial.BrocardConjectureGivenSieve",
-        "kernel_bound": true
-      },
-      {
-        "claim_id": "C63",
-        "lean_theorem": "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional",
-        "conditional_witness": "BrocardFactorial.Sanity.theorem_2_3_reyssat_barrier_unconditional_conditional",
-        "open_problem": "BrocardFactorial.BrocardNoSolutionGe160505",
-        "kernel_bound": true
-      }
-    ],
-    "open_problems": [
-      {
-        "lean_def": "BrocardFactorial.BrocardConjectureGivenSieve",
-        "statement": "BrocardFactorial.NoBrownInInterval 7 160504 → ∀ (n m : ℕ), 7 < n → ¬BrocardFactorial.IsBrownPair n m",
-        "statement_sha256": "aed60327f1625df05a384d2edc7505751d7b3e170eb0b5ade822bd2e0c31290e"
-      },
-      {
-        "lean_def": "BrocardFactorial.BrocardNoSolutionGe160505",
-        "statement": "∀ (n m : ℕ), 160505 ≤ n → ¬BrocardFactorial.IsBrownPair n m",
-        "statement_sha256": "de3707822acd880232958c582afb6755e0e4bb2e7555f6cb0b7d37e5c8a38972"
-      },
-      {
-        "lean_def": "BrocardFactorial.WeakABCConjectureFails",
-        "statement": "∀ (K_num K_den p_eps q_eps : ℕ), 1 ≤ K_num → 1 ≤ K_den → 1 ≤ p_eps → p_eps < q_eps → ¬BrocardFactorial.WeakABC K_num K_den p_eps q_eps",
-        "statement_sha256": "748e58d208fcd0cbc0a3ba2c32d1a3c5aeb195f99cf74756f6df07b5c51e1587"
-      }
-    ]
   },
   "reader_copy_rewrites": {
     "lake-manifest.json": {
