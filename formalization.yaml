@@ -19,9 +19,9 @@ sources:
   - title: "Brocard-Ramanujan Rising Factorials: 2-Adic Trichotomy, Linear Cutoff, ABC Barrier, and Sieve Regimes"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/brocard-ramanujan-factorial"
+    id: "https://doi.org/10.5281/zenodo.24999794"
     type: paper
-    location: "https://mathdiscoveries.org/results/brocard-ramanujan-factorial"
+    location: "https://doi.org/10.5281/zenodo.24999794"
     relationship: formalizes
     author_endorsement: participated
     note: "Companion preprint (https://mathdiscoveries.org/results/brocard-ramanujan-factorial). The Lean package formalizes all 8 of 8 named theorems (63 of 63 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates (including all ten even curves k in {2,4,6,8,10,12,14,16,20,24} of Theorem 1.3, pure-kernel 19-prime modular factorial replay for 8 <= n <= 161,000 and the unconditional Reyssat-quality ABC barrier for all n > 7 in Theorem 2.3, and Theorem 2.2(3) conditional on an admissible WeakABC tuple). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
