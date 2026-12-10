@@ -2,8 +2,8 @@
 
 **Author:** Tyler B. Hughes (Generated and checked by AI systems.)  
 **Review status:** No human mathematician has yet refereed the proof.  
-**Toolchain:** Lean `v4.35.0` with Mathlib (`lean/lean-toolchain`)  
-**Palomar Comparator surface (pre-submission):** `63` compared theorems (`Challenge.lean` intentionally holds `63` `sorry` specification placeholders configured for Comparator verification against `Solution.lean` per `comparator.json` upon Palomar submission, which is pending; `Solution.lean` and the supporting `BrocardFactorial` proof library — `233` explicit axiom-checked declarations in `BrocardFactorial/Verify.lean` covering all `63` compared theorems, plus `84` public sanity theorems in `BrocardFactorial/Sanity.lean`, across `39` `.lean` files — use zero `sorry`, zero `native_decide`, zero external compute certificates, and standard axioms `{propext, Classical.choice, Quot.sound}` only, as recorded in the local pure-kernel receipt `BrocardFactorial/receipt.json` and `BrocardFactorial/axioms.out`).
+**Toolchain:** Lean `v4.35.0` with Mathlib (`lean-toolchain`)  
+**Palomar Comparator surface (pre-submission):** `63` compared theorems (`Challenge.lean` intentionally holds `63` `sorry` specification placeholders configured for Comparator verification against `Solution.lean` per `comparator.json` upon Palomar submission, which is pending; `Solution.lean` and the supporting `BrocardFactorial` proof library — `233` explicit axiom-checked declarations in `BrocardFactorial/Verify.lean` covering all `63` compared theorems, plus `84` public sanity theorems in `BrocardFactorial/Sanity.lean`, across `38` sorry-free `.lean` files; `39` `.lean` files total including `Challenge.lean` — use zero `sorry`, zero `native_decide`, zero external compute certificates, and standard axioms `{propext, Classical.choice, Quot.sound}` only, as recorded in the local pure-kernel receipt `BrocardFactorial/receipt.json` and `BrocardFactorial/axioms.out`).
 
 ---
 
@@ -33,34 +33,34 @@ Brocard's Problem in full generality (whether `(4, 5)`, `(5, 11)`, and `(7, 71)`
 
 - **Brocard's problem and Brown numbers:** H. Brocard (1876), S. Ramanujan (1913), P. Erdős (1963), B. C. Berndt & W. F. Galway (2000; search reporting no additional Brown pair for `7 < n ≤ 10^9`), R. Matson (2017; `7 < n ≤ 10^{12}`), A. Epstein & J. Glickman (2020; `7 < n ≤ 10^{15}`).
 - **Consecutive-product square polynomials & Runge curves:** L. Euler (`k = 4` identity `x(x+1)(x+2)(x+3) + 1 = (x^2+3x+1)^2`, or equivalently 1-indexed `(x+1)(x+2)(x+3)(x+4) + 1 = (x^2+5x+5)^2` as in `Basic.lean`), P. G. Walsh (1992), Y. Alemu (1995; *SINET* **18**, 1–22), N. Abe (2000; *Proc. Japan Acad. Ser. A* **76**, 16–17, `ℤ²`-solution census for `k = 2..16`), H. Wada (2003; *Proc. Japan Acad. Ser. A* **79**, 99–100, `ℤ²`-solution census for `k = 18..28`), and Yu. F. Bilu, M. Kulkarni & B. Sury (2004; shifted consecutive-product curves with `r ∉ ℚ^n`, excluding `r = 1`).
-- **Shifted factorials `n! + A = m^2` and ABC connections:** J. Oesterlé (1985) & D. W. Masser (1985), M. Overholt (1993), A. Dąbrowski (1996), A. Dąbrowski & M. Ulas (2013), and E. Reyssat's ABC triple `(2, 3^10 * 109, 23^5)`.
+- **Shifted factorials `n! + A = m^2`, character nonresidues, and ABC connections:** J. Oesterlé (1985) & D. W. Masser (1985), M. Overholt (1993), A. Dąbrowski (1996), A. Dąbrowski & M. Ulas (2013), P. Pollack (2017; *Proc. Amer. Math. Soc.* **145**, 2815–2826, `doi:10.1090/proc/13432`, stronger unconditional asymptotic sublinear nonresidue bound `p_min(A) <<_ε |A|^{1/(4√e) + ε}` compared in Section 7 of the companion v3 preprint against Theorem 2.1's explicit elementary linear cutoff `p_min(A) < 8|A|`), and E. Reyssat's ABC triple `(2, 3^10 * 109, 23^5)`.
 - **Elementary primorial bound and fast factorial evaluation:** D. Hanson (1972; *Canad. Math. Bull.* **15**, 33–37), V. Strassen (1977), and A. Bostan, P. Gaudry & É. Schost (2007).
 
 ---
 
-## 3. File Structure
+## 3. File Structure (`38` Sorry-Free `.lean` Files; `39` Total Including `Challenge.lean`)
 
-| File | Public Decls | Primary Contents |
+| File | `Verify.lean` Axiom Queries | Primary Contents |
 |---|---:|---|
-| `lean/BrocardFactorial.lean` | 0 | Root module re-exporting all 34 library modules |
-| `lean/BrocardFactorial/Basic.lean` | 36 | `IsBrownPair`, Brown witnesses, `brocardPoly`, `euler_k4_identity`, **Theorem 1.1** |
-| `lean/BrocardFactorial/LaurentTrichotomy.lean` | 50 | `binDigitSum`, Legendre `v_2`, `sqrtOneAddFourX`, `laurentTrunc`, `laurentDenom`, **Theorem 1.2** |
-| `lean/BrocardFactorial/RungeAndShifts.lean` | 22 | `laurentIntPoly`, `brocardDelta`, `PolyPosShift`, **Theorem 1.3** (`k = 2, 4, 6, 8, 12`), **Theorem 2.1** |
-| `lean/BrocardFactorial/BoxSieveCore.lean` | 24 | Zero-Mathlib bitwise periodic QR-sieve verifier (`buildBadMask`, `rotMask`, `repeatTo`, `checkWindow`, soundness) and pure-`Nat` polynomial arithmetic |
-| `lean/BrocardFactorial/Box10.lean` | 1 | Zero-Mathlib finite-box discharge for `k = 10` (`0 ≤ x < 20,276`, 13 primes) |
-| `lean/BrocardFactorial/Box14Masks.lean` | 2 | Zero-Mathlib 23-prime non-residue mask table (`masks14`, `masks14_valid`) for `k = 14` |
-| `lean/BrocardFactorial/Box14Shard0.lean`–`Box14Shard3.lean` | 4 | Four parallel zero-Mathlib finite-box shards for `k = 14` (`0 ≤ x < 20,606,983`, 20 windows) |
-| `lean/BrocardFactorial/Box16.lean` | 1 | Zero-Mathlib finite-box discharge for `k = 16` (`0 ≤ x < 1,014`, 10 primes) |
-| `lean/BrocardFactorial/Box20.lean` | 1 | Zero-Mathlib finite-box discharge for `k = 20` (`0 ≤ x < 56,145`, 17 primes) |
-| `lean/BrocardFactorial/Box24.lean` | 1 | Zero-Mathlib finite-box discharge for `k = 24` (`0 ≤ x < 464,066`, 19 primes, 4 windows) |
-| `lean/BrocardFactorial/LargeBoxes.lean` | 6 | Mathlib bridge + pure-`Nat` Runge certificates + **Theorem 1.3** (`k = 10, 14, 16, 20, 24`) |
-| `lean/BrocardFactorial/PrimorialAndLocal.lean` | 34 | `primorial`, `radical`, `WeakABC`, `NoBrownInInterval`, **Theorems 2.2, 2.3 (core), 3.1** |
-| `lean/BrocardFactorial/FactorialReplayCore.lean` | 17 | Zero-Mathlib single-pass 19-prime CRT modular factorial replay verifier (`replayBlockOK`, `SegmentOK`, `noDivBlocks`, `powModAux`, soundness) |
-| `lean/BrocardFactorial/FactorialReplayShard00.lean`–`FactorialReplayShard15.lean` | 16 | Sixteen parallel zero-Mathlib replay shards covering `8 ≤ n ≤ 161,000` (`5,032` blocks, `160,993` indices) |
-| `lean/BrocardFactorial/FactorialReplay.lean` | 2 | Mathlib prime/QNR attestations + **Theorem 2.3** (`no_brown_solutions_8_to_161000`, `theorem_2_3_reyssat_barrier_unconditional`) |
-| `lean/BrocardFactorial/SieveComplexity.lean` | 16 | `twoRegimeTotalCost`, `polyFwdDiff`, `sharedCheckpointMulPassCost`, `sharedCheckpointRingPassCost`, **Theorem 3.2** |
-| `lean/Challenge.lean` | — | Standalone Palomar specification for all 63 compared theorems |
-| `lean/Solution.lean` | — | Re-exports `BrocardFactorial` matching `Challenge.lean` |
-| `lean/BrocardFactorial/Sanity.lean` | — | `84` public theorems (`60` aff/neg definition tests, `20` non-vacuity witnesses covering all `48` unconditional binder-bearing theorems, and `4` open-problem receipts `L ↔ ¬ D`) + `1` private helper |
-| `lean/BrocardFactorial/Verify.lean` | — | `#check @...` and `#print axioms ...` for all `233` declarations explicitly listed in `Verify.lean` |
+| `BrocardFactorial.lean` | 0 | Root module re-exporting all 34 library modules |
+| `BrocardFactorial/Basic.lean` | 36 | `IsBrownPair`, Brown witnesses, `brocardPoly`, `euler_k4_identity`, **Theorem 1.1** |
+| `BrocardFactorial/LaurentTrichotomy.lean` | 50 | `binDigitSum`, Legendre `v_2`, `sqrtOneAddFourX`, `laurentTrunc`, `laurentDenom`, **Theorem 1.2** |
+| `BrocardFactorial/RungeAndShifts.lean` | 22 | `laurentIntPoly`, `brocardDelta`, `PolyPosShift`, **Theorem 1.3** (`k = 2, 4, 6, 8, 12`), **Theorem 2.1** |
+| `BrocardFactorial/BoxSieveCore.lean` | 24 | Zero-Mathlib bitwise periodic QR-sieve verifier (`buildBadMask`, `rotMask`, `repeatTo`, `checkWindow`, soundness) and pure-`Nat` polynomial arithmetic |
+| `BrocardFactorial/Box10.lean` | 1 | Zero-Mathlib finite-box discharge for `k = 10` (`0 ≤ x < 20,276`, 13 primes) |
+| `BrocardFactorial/Box14Masks.lean` | 2 | Zero-Mathlib 23-prime non-residue mask table (`masks14`, `masks14_valid`) for `k = 14` |
+| `BrocardFactorial/Box14Shard0.lean`–`Box14Shard3.lean` | 4 | Four parallel zero-Mathlib finite-box shards for `k = 14` (`0 ≤ x < 20,606,983`, 20 windows) |
+| `BrocardFactorial/Box16.lean` | 1 | Zero-Mathlib finite-box discharge for `k = 16` (`0 ≤ x < 1,014`, 10 primes) |
+| `BrocardFactorial/Box20.lean` | 1 | Zero-Mathlib finite-box discharge for `k = 20` (`0 ≤ x < 56,145`, 17 primes) |
+| `BrocardFactorial/Box24.lean` | 1 | Zero-Mathlib finite-box discharge for `k = 24` (`0 ≤ x < 464,066`, 19 primes, 4 windows) |
+| `BrocardFactorial/LargeBoxes.lean` | 6 | Mathlib bridge + pure-`Nat` Runge certificates + **Theorem 1.3** (`k = 10, 14, 16, 20, 24`) |
+| `BrocardFactorial/PrimorialAndLocal.lean` | 34 | `primorial`, `radical`, `WeakABC`, `NoBrownInInterval`, **Theorems 2.2, 2.3 (core), 3.1** |
+| `BrocardFactorial/FactorialReplayCore.lean` | 17 | Zero-Mathlib single-pass 19-prime CRT modular factorial replay verifier (`replayBlockOK`, `SegmentOK`, `noDivBlocks`, `powModAux`, soundness) |
+| `BrocardFactorial/FactorialReplayShard00.lean`–`FactorialReplayShard15.lean` | 16 | Sixteen parallel zero-Mathlib replay shards covering `8 ≤ n ≤ 161,000` (`5,032` blocks, `160,993` indices) |
+| `BrocardFactorial/FactorialReplay.lean` | 2 | Mathlib prime/QNR attestations + **Theorem 2.3** (`no_brown_solutions_8_to_161000`, `theorem_2_3_reyssat_barrier_unconditional`) |
+| `BrocardFactorial/SieveComplexity.lean` | 16 | `twoRegimeTotalCost`, `polyFwdDiff`, `sharedCheckpointMulPassCost`, `sharedCheckpointRingPassCost`, **Theorem 3.2** |
+| `Challenge.lean` | — | Standalone Palomar specification for all 63 compared theorems (holds 63 intentional `sorry` placeholders) |
+| `Solution.lean` | — | Re-exports `BrocardFactorial` matching `Challenge.lean` |
+| `BrocardFactorial/Sanity.lean` | — | `84` public theorems (`60` aff/neg definition tests, `20` non-vacuity witnesses covering all `48` unconditional binder-bearing theorems, and `4` open-problem receipts `L ↔ ¬ D`) + `1` private helper (built via `lake build BrocardFactorial.Sanity`) |
+| `BrocardFactorial/Verify.lean` | — | `#check @...` and `#print axioms ...` for all `233` declarations explicitly listed in `Verify.lean` (run via `lake env lean BrocardFactorial/Verify.lean`) |
 | **Explicitly Audited Decls (`Verify.lean`)** | **233** | `63` compared theorems exposed in `comparator.json` |

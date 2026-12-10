@@ -1,6 +1,6 @@
 # Brocard-Ramanujan Rising-Factorial Theory: 2-Adic Laurent Trichotomy, Linear Non-Square Cutoff, ABC Barrier, Local Solubility, and Sieve Regimes
 
-Lean 4 + Mathlib formalization packaged for future submission to the Palomar Registry. `Challenge.lean` is the specification containing `63` intentional `sorry` placeholders configured for Comparator verification against `Solution.lean` per `comparator.json` upon Palomar submission (pending); `Solution.lean` and the supporting `BrocardFactorial` proof library (`233` explicit axiom-checked declarations in `BrocardFactorial/Verify.lean` covering all `63` compared theorems, plus `84` public sanity theorems in `BrocardFactorial/Sanity.lean` across `39` `.lean` files) prove all `63` compared theorems with zero `sorry`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, and zero external compute barriers (local pure-kernel verification is recorded in `BrocardFactorial/receipt.json` and `BrocardFactorial/axioms.out`).
+Lean 4 + Mathlib formalization packaged for future submission to the Palomar Registry. `Challenge.lean` is the specification containing `63` intentional `sorry` placeholders configured for Comparator verification against `Solution.lean` per `comparator.json` upon Palomar submission (pending); `Solution.lean` and the supporting `BrocardFactorial` proof library (`233` explicit axiom-checked declarations in `BrocardFactorial/Verify.lean` covering all `63` compared theorems, plus `84` public sanity theorems in `BrocardFactorial/Sanity.lean`, across `38` sorry-free `.lean` files; `39` `.lean` files total including `Challenge.lean`) prove all `63` compared theorems with zero `sorry`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, and zero external compute barriers (local pure-kernel verification is recorded in `BrocardFactorial/receipt.json` and `BrocardFactorial/axioms.out`).
 
 - **Author / Maintainer:** Tyler B. Hughes
 - **Companion page:** https://mathdiscoveries.org/results/brocard-ramanujan-factorial
@@ -10,7 +10,14 @@ Lean 4 + Mathlib formalization packaged for future submission to the Palomar Reg
 ## Build and Check
 
 ```bash
+# Build default targets (BrocardFactorial, Challenge, Solution):
 lake build
+
+# Build the sanity-test module (84 public theorems, not in defaultTargets):
+lake build BrocardFactorial.Sanity
+
+# Replay the 233 explicit #check and #print axioms queries (not in defaultTargets):
+lake env lean BrocardFactorial/Verify.lean
 ```
 
 ## Prior Work and Antecedents
@@ -21,6 +28,7 @@ lake build
 - **D. Hanson**, *"On the product of the primes"* (`https://doi.org/10.4153/CMB-1972-007-7`) — Sylvester-sequence multinomial method underlying $n\# < 3^n$, reconstructed and proved in Lean 4 as `theorem_2_2_primorial_lt_three_pow`.
 - **N. Abe**, *"On the Diophantine equation $x(x+1)\cdots(x+n)+1 = y^2$"* (`https://doi.org/10.3792/pjaa.76.16`) — Prior Runge classification of $F_k(x) = y^2$ for even $2 \le k \le 16$ (odd $1 \le n \le 15$), overlapping the eight compared cases $k \in \{2, 4, 6, 8, 10, 12, 14, 16\}$ (`theorem_1_3_solutions_k2` through `theorem_1_3_solutions_k16`), independently re-proved here in pure-kernel Lean 4 (Euler's identity for $k=4$, an empty nonnegative Runge box for $k=2$, Horner–Taylor Runge exclusion with explicit per-$k$ integer polynomial certificates and consecutive-square tables for $k \in \{6, 8, 12\}$, and explicit polynomial certificates plus bitwise quadratic-non-residue sieving for $k \in \{10, 14, 16\}$).
 - **H. Wada**, *"On the Diophantine equation $x(x+1)\cdots(x+n)+1 = y^2$ ($17 \le n = \mathrm{odd} \le 27$)"* (`https://doi.org/10.3792/pjaa.79.99`) — Prior Runge classification for even $18 \le k \le 28$ (odd $17 \le n \le 27$) and qualitative power-of-2 denominator observation, overlapping the two compared cases $k \in \{20, 24\}$ (`theorem_1_3_solutions_k20`, `theorem_1_3_solutions_k24`), independently re-proved here in pure-kernel Lean 4 via Horner–Taylor Runge exclusion with explicit per-$k$ integer polynomial certificates and bitwise quadratic-non-residue sieving.
+- **P. Pollack**, *"Bounds for the first several prime character nonresidues"* (`https://doi.org/10.1090/proc/13432`, *Proc. Amer. Math. Soc.* 145 (2017), no. 7, 2815–2826; `arXiv:1508.05035`) — Stronger unconditional asymptotic sublinear bound $p_{\min}(A) \ll_\varepsilon |A|^{1/(4\sqrt{e}) + \varepsilon}$ applied to the Kronecker character of discriminant $4A$ (compared in Section 7 of the companion v3 preprint against Theorem 2.1's explicit, constant-free elementary linear cutoff $p_{\min}(A) < 8|A|$).
 - **M. Overholt** (`https://doi.org/10.1112/blms/25.2.104`), **A. Dąbrowski** (1996), **B. C. Berndt & W. F. Galway** (`https://doi.org/10.1023/A:1009873805276`), **P. G. Walsh** (`https://doi.org/10.4064/aa-62-2-157-172`), **Y. F. Bilu, M. Kulkarni & B. Sury** (`https://doi.org/10.4064/aa113-4-1`), **V. Strassen** (`https://zbmath.org/?q=an:0361.68070`), **A. Bostan, P. Gaudry & É. Schost** (`https://doi.org/10.1137/S0097539704443793`), **A. Dąbrowski & M. Ulas** (`https://doi.org/10.1016/j.jnt.2012.09.005`), and **A. Epstein & J. Glickman** (2020) — Background literature recorded in `formalization.yaml`.
 
 ## Provenance and Review Status
