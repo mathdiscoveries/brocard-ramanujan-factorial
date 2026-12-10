@@ -66,18 +66,18 @@ sources:
     id: "https://doi.org/10.3792/pjaa.76.16"
     type: paper
     location: "Proceedings of the Japan Academy, Series A, Mathematical Sciences 76 (2000), no. 2, 16-17"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Prior Runge classification of F_k(x) = y^2 for even 2 <= k <= 16 (distinct from the companion paper)."
+    note: "Prior Runge classification of F_k(x) = y^2 for even 2 <= k <= 16 (odd 1 <= n <= 15 in Abe's notation). Overlaps all eight compared classifications in that range — theorem_1_3_solutions_k2, theorem_1_3_solutions_k4, theorem_1_3_solutions_k6, theorem_1_3_solutions_k8, theorem_1_3_solutions_k10, theorem_1_3_solutions_k12, theorem_1_3_solutions_k14, and theorem_1_3_solutions_k16 (k in {2, 4, 6, 8, 10, 12, 14, 16}) — which this Lean library proves independently via pure-kernel Horner-Taylor Runge exclusion, the Theorem 1.2 2-adic Laurent denominator trichotomy, and bitwise quadratic-non-residue sieving (full paper proof not inspected; distinct from the companion paper)."
   - title: "On the Diophantine equation x(x+1)...(x+n)+1 = y^2 (17 <= n = odd <= 27)"
     authors:
       - "H. Wada"
     id: "https://doi.org/10.3792/pjaa.79.99"
     type: paper
     location: "Proceedings of the Japan Academy, Series A, Mathematical Sciences 79 (2003), no. 5, 99-100"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Prior Runge classification for even 18 <= k <= 28 and qualitative power-of-2 denominator observation (distinct from the companion paper)."
+    note: "Prior Runge classification of F_k(x) = y^2 for even 18 <= k <= 28 (odd 17 <= n <= 27 in Wada's notation) and qualitative power-of-2 denominator observation. Overlaps the two compared classifications in that range — theorem_1_3_solutions_k20 and theorem_1_3_solutions_k24 (k in {20, 24}) — which this Lean library proves independently via pure-kernel Horner-Taylor Runge exclusion, the exact all-even-k Theorem 1.2 2-adic Laurent denominator trichotomy, and bitwise quadratic-non-residue sieving (full paper proof not inspected; distinct from the companion paper)."
   - title: "The Diophantine equation n! + 1 = m^2"
     authors:
       - "M. Overholt"
