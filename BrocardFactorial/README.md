@@ -3,7 +3,7 @@
 **Author:** Tyler B. Hughes (Generated and checked by AI systems.)  
 **Review status:** No human mathematician has yet refereed the proof.  
 **Toolchain:** Lean `v4.35.0` with Mathlib (`lean/lean-toolchain`)  
-**Palomar Comparator surface (pre-submission):** `63` compared theorems (`Challenge.lean` intentionally holds `63` `sorry` specification placeholders checked against `Solution.lean` by Comparator per `comparator.json`; `Solution.lean` and the supporting `BrocardFactorial` proof library — `233` declarations explicitly listed in `BrocardFactorial/Verify.lean` across `39` `.lean` files — use zero `sorry`, zero `native_decide`, zero external compute certificates, and standard axioms `{propext, Classical.choice, Quot.sound}` only; Palomar submission is pending).
+**Palomar Comparator surface (pre-submission):** `63` compared theorems (`Challenge.lean` intentionally holds `63` `sorry` specification placeholders configured for Comparator verification against `Solution.lean` per `comparator.json` upon Palomar submission, which is pending; `Solution.lean` and the supporting `BrocardFactorial` proof library — `233` explicit axiom-checked declarations in `BrocardFactorial/Verify.lean` covering all `63` compared theorems, plus `84` public sanity theorems in `BrocardFactorial/Sanity.lean`, across `39` `.lean` files — use zero `sorry`, zero `native_decide`, zero external compute certificates, and standard axioms `{propext, Classical.choice, Quot.sound}` only, as recorded in the local pure-kernel receipt `BrocardFactorial/receipt.json` and `BrocardFactorial/axioms.out`).
 
 ---
 

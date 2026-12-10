@@ -12,6 +12,15 @@
       "dossier_sha256": "c68f04e2e6f638d3bcbbb4b341cbb6237af87e5038624c4ca92cc62b8fbeca43"
     },
     {
+      "path": "BrocardFactorial/Verify.lean",
+      "source_sha256": "30422f3d92ddff57fe2cc234c051b94ade4e8af7b5246cc7c61a244541e71a1b",
+      "source_lines": 516,
+      "reader_sha256": "30422f3d92ddff57fe2cc234c051b94ade4e8af7b5246cc7c61a244541e71a1b",
+      "reader_lines": 516,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3e42d3fd53eaaddb00ae431eecc520278f1430dda821abd3a6b44a80a4d7fd9a"
+    },
+    {
       "path": "BrocardFactorial/fidelity-packet.json",
       "source_sha256": "c5463671760f7e560a4bad29a39d1b0b803370e6cad43c4c85ea66a693b7ddc1",
       "source_lines": 846,
@@ -21,18 +30,18 @@
     },
     {
       "path": "BrocardFactorial/fidelity.json",
-      "source_sha256": "4289a50a2e2ead48ed4798a290eaedc274f6fcc41f94d1ba3c420b8a5f423281",
+      "source_sha256": "cf37a36f9c55c8d09b5f8cdbd07e2a8cb6e7ba13f01d0f56b7531c54e31157ec",
       "source_lines": 1251,
-      "reader_sha256": "ad29d293bf2024fe97c89ca1ad8ebf891b05f41ee039133dd615557db8b5c4db",
+      "reader_sha256": "40a423235ccbaa1e7a02741d496fbfd2c769a8cb1e82fda8ced21225e2eb23af",
       "reader_lines": 1166,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "BrocardFactorial/receipt.json",
-      "source_sha256": "32cf9eaa2fa8d5b32944be7d1c601e52234a163383a4e2c1287b054b1a5104a0",
-      "source_lines": 4641,
-      "reader_sha256": "93ea111af8a14131ea194a31e219a5412d124df5c843956c9497ddec94308944",
-      "reader_lines": 4624,
+      "source_sha256": "e628b32e8e718863ec4757cedf6d25f627f170f063eeac11b918790013fa1b42",
+      "source_lines": 4754,
+      "reader_sha256": "7ed0ccddcfcecfe77e316986425eac8066113cd24f5b935a93265da771ab3cf1",
+      "reader_lines": 4725,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
@@ -44,10 +53,19 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "Challenge.lean",
+      "source_sha256": "97a027ea723db2df84a30eb559937c77eced4f07db76634c852a63325395a759",
+      "source_lines": 515,
+      "reader_sha256": "97a027ea723db2df84a30eb559937c77eced4f07db76634c852a63325395a759",
+      "reader_lines": 515,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2b623d9992a8d484fcf658d60b2160b220d5cd36149707c12732df464208483b"
+    },
+    {
       "path": "README.md",
-      "source_sha256": "d1e38a4e99dead30848bf85fe95145141912d5309ee815c286574b4b16ca4ab2",
+      "source_sha256": "809f05010e921f5b1b4996aa4ca85fe53360496c46bb039690dd5dfbcaf8f031",
       "source_lines": 28,
-      "reader_sha256": "870b6f731f5221c1dd1bb592f5c2dc2776a3f00be259ab44163362c195be203e",
+      "reader_sha256": "e16bcbe7a0588e2e8d7b6fe36ad53d4c8fe939b6f000e5255145ef79a0ea70c7",
       "reader_lines": 30,
       "summary": "reader checksum note added"
     },

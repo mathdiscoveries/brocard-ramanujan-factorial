@@ -12,7 +12,9 @@ public import BrocardFactorial
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
-Checks `#check @...` and `#print axioms ...` on 100% of public declarations (233 total)
+Explicitly checks `#check @...` and `#print axioms ...` on `233` proof-library declarations
+(covering all `63` compared theorems; `BrocardFactorial.Sanity`'s `84` public sanity theorems are
+verified separately by the Lean build and sanity audit)
 across `BrocardFactorial.Basic` (36), `BrocardFactorial.LaurentTrichotomy` (50),
 `BrocardFactorial.RungeAndShifts` (22), `BrocardFactorial.BoxSieveCore` (24),
 `BrocardFactorial.Box10` (1), `BrocardFactorial.Box14Masks` (2),

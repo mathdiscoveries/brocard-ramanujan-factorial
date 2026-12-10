@@ -167,12 +167,14 @@ if no Brown pair exists in `7 < n ≤ 160504`, then none exists for any `n > 7`.
 def BrocardConjectureGivenSieve : Prop :=
   NoBrownInInterval 7 160504 → ∀ n m : ℕ, 7 < n → ¬ IsBrownPair n m
 
-/-- Per-pass modular-multiplication cost in the unshared two-regime sieve model:
-`min N (survivors * ⌊√N⌋)`. -/
+/-- Stipulated per-pass cost function modeling an unshared two-regime sieve:
+`min N (survivors * ⌊√N⌋)` (sequential pass `B = 1` vs. unshared per-survivor stride `B = ⌊√N⌋`).
+This is a defined numerical cost model, not an operation count of a formalized algorithm. -/
 def twoRegimePassCost (N survivors : ℕ) : ℕ :=
   min N (survivors * Nat.sqrt N)
 
-/-- Total modular-multiplication cost over `K` passes in the unshared two-regime sieve model. -/
+/-- Total stipulated cost over `K` passes in the defined unshared two-regime cost model
+for a survivor-count schedule `S : ℕ → ℕ`. -/
 def twoRegimeTotalCost (N K : ℕ) (S : ℕ → ℕ) : ℕ :=
   ∑ i ∈ Finset.range K, twoRegimePassCost N (S i)
 
@@ -185,20 +187,28 @@ noncomputable def polyFwdDiff (h : ℤ) : ℕ → Polynomial ℤ → Polynomial 
   | 0, P => P
   | k + 1, P => polyFwdDiffStep h (polyFwdDiff h k P)
 
-/-- Per-pass modular-multiplication cost of an order-`B` forward-difference shared-checkpoint pass. -/
+/-- Stipulated per-pass cost function modeling an order-`B` forward-difference shared-checkpoint
+pass (`Q = N / B + 1` checkpoint prefix products, `B^2` difference-table initializations, and
+`survivors * B` baby-step advances). This is a defined numerical cost model, not an operation
+count of a formalized algorithm. -/
 def sharedCheckpointMulPassCost (N B survivors : ℕ) : ℕ :=
   (N / B + 1) + B ^ 2 + survivors * B
 
-/-- Variable stride schedule `B_i = 2 ^ (i / 2)` for the `O(N)` modular-multiplication sieve. -/
+/-- Variable stride schedule `B_i = 2 ^ (i / 2)` for the `O(N)` defined multiplication cost-model bound. -/
 def mulStride (i : ℕ) : ℕ :=
   2 ^ (i / 2)
 
-/-- Per-pass `𝔽_p` ring-operation cost of Bostan–Gaudry–Schost shared-checkpoint block shifting. -/
+/-- Stipulated per-pass ring-operation cost function modeling Bostan–Gaudry–Schost
+shared-checkpoint block shifting with stride `B ≥ 1`: `N` for sequential passes (`B ≤ 1`), and
+`(N / B + B) * (⌊log₂ B⌋ + 1)² + survivors * B` for block-shifted passes (`B > 1`).
+This is a defined numerical cost model, not an operation count of a formalized algorithm. -/
 def sharedCheckpointRingPassCost (N B survivors : ℕ) : ℕ :=
   if B ≤ 1 then N
   else (N / B + B) * (Nat.log 2 B + 1) ^ 2 + survivors * B
 
-/-- Variable stride schedule for the `O(N log log N)` total `𝔽_p` ring-operation bound. -/
+/-- Variable stride schedule for the `O(N log log N)` defined ring-operation cost-model bound:
+sequential (`B_i = 1`) for the first `i₀ = 3 * (⌊log₂(⌊log₂ N⌋ + 1)⌋ + 1)` passes, then
+`B_i = min ⌊√N⌋ (2 ^ (2 * i / 3))`. -/
 def ringStride (N i : ℕ) : ℕ :=
   if i < 3 * (Nat.log 2 (Nat.log 2 N + 1) + 1) then 1
   else min (Nat.sqrt N) (2 ^ (2 * i / 3))

@@ -6,7 +6,7 @@
     }
   ],
   "title": "Brocard-Ramanujan Rising-Factorial Theory: 2-Adic Laurent Trichotomy, Linear Non-Square Cutoff, ABC Barrier, Local Solubility, and Sieve Regimes",
-  "description": "Pure-kernel Lean 4 + Mathlib formalization (brocard-ramanujan-factorial: 63 compared theorems across all 8 named analytical results, 0 external compute barriers; Solution.lean and the BrocardFactorial proof library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean intentionally holds 63 sorry placeholders checked against Solution.lean by Comparator). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Pure-kernel Lean 4 + Mathlib formalization (brocard-ramanujan-factorial: 63 compared theorems across all 8 named analytical results, 0 external compute barriers; Solution.lean and the BrocardFactorial proof library use zero sorry, zero native_decide, and standard axioms only per the local pure-kernel receipt, while Challenge.lean intentionally holds 63 sorry placeholders configured for Comparator verification against Solution.lean upon Palomar submission). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
