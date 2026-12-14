@@ -11,7 +11,7 @@
 
 This library formalizes compared analytical statements for all eight analytical theorems (Theorems 1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 3.1, and 3.2) for Brocard's Problem (`n! + 1 = m^2`; Brocard 1876, Ramanujan 1913), its rising-factorial curves `F_k(x) = ∏_{j=1}^k (x + j) + 1 = y^2`, shifted factorials `n! + A = m^2`, ABC barriers, local solubility for `n ≥ 4` at `ℝ` and primes `p ≤ n`, and defined sieve cost-model bounds.
 
-Brocard's Problem in full generality (whether `(4, 5)`, `(5, 11)`, and `(7, 71)` are the only positive integer solutions to `n! + 1 = m^2`) and the effective weak-ABC conjecture remain open. Non-vacuity of `IsBrownPair` is witnessed constructively by `brown_four`, `brown_five`, and `brown_seven`, and the `k = 6` Ramanujan–Brown curve points are witnessed by `brown_six_at_one` and `brown_six_at_neg_eight`.
+Brocard's Problem in full generality (whether `(4, 5)`, `(5, 11)`, and `(7, 71)` are the only positive integer solutions to `n! + 1 = m^2`) and the effective weak-ABC conjecture remain open. Hypothesis-satisfiability of `IsBrownPair` is witnessed constructively by `brown_four`, `brown_five`, and `brown_seven`, and the `k = 6` Ramanujan–Brown curve points are witnessed by `brown_six_at_one` and `brown_six_at_neg_eight`.
 
 **Exact coverage across the companion v3 preprint and this package (`15 of 15` main preprint results / `35 of 35` tracked paper claims, mapping into all `8` analytical result groups and `63 of 63` compared Comparator theorems = `100%` pure-kernel Lean 4):**
 
@@ -61,6 +61,6 @@ Brocard's Problem in full generality (whether `(4, 5)`, `(5, 11)`, and `(7, 71)`
 | `BrocardFactorial/SieveComplexity.lean` | 16 | `twoRegimeTotalCost`, `polyFwdDiff`, `sharedCheckpointMulPassCost`, `sharedCheckpointRingPassCost`, **Theorem 3.2** |
 | `Challenge.lean` | — | Standalone Palomar specification for all 63 compared theorems (holds 63 intentional `sorry` placeholders) |
 | `Solution.lean` | — | Re-exports `BrocardFactorial` matching `Challenge.lean` |
-| `BrocardFactorial/Sanity.lean` | — | `84` public theorems (`60` aff/neg definition tests, `20` non-vacuity witnesses covering all `48` unconditional binder-bearing theorems, and `4` open-problem receipts `L ↔ ¬ D`) + `1` private helper (built via `lake build BrocardFactorial.Sanity`) |
+| `BrocardFactorial/Sanity.lean` | — | `84` public theorems (`60` aff/neg definition tests, `20` hypothesis-satisfiability witnesses covering all `48` unconditional binder-bearing theorems, and `4` open-problem receipts `L ↔ ¬ D`) + `1` private helper (built via `lake build BrocardFactorial.Sanity`) |
 | `BrocardFactorial/Verify.lean` | — | `#check @...` and `#print axioms ...` for all `233` declarations explicitly listed in `Verify.lean` (run via `lake env lean BrocardFactorial/Verify.lean`) |
 | **Explicitly Audited Decls (`Verify.lean`)** | **233** | `63` compared theorems exposed in `comparator.json` |
