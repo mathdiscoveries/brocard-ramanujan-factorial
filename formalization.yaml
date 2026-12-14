@@ -173,6 +173,44 @@ sources:
     location: "GitHub repository jhg023/brocard (2020)"
     relationship: background
     author_endorsement: not-contacted
+  - title: "Uber diophantische Gleichungen der Form n! = x^p +- y^p und n! +- m! = x^p"
+    authors:
+      - "P. Erdos"
+      - "R. Oblath"
+    type: paper
+    location: "Acta Litterarum ac Scientiarum (Szeged) 8 (1937), 241-255 (Zbl 0017.00404)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical higher-power exclusions for n! + 1 = x^p (odd prime p) and n! - 1 = x^p (metadata/zbMATH only; distinct from the companion paper)."
+  - title: "The next to last case of a factorial diophantine equation"
+    authors:
+      - "R. M. Pollack"
+      - "H. N. Shapiro"
+    id: "https://doi.org/10.1002/cpa.3160260303"
+    type: paper
+    location: "Communications on Pure and Applied Mathematics 26 (1973), no. 3, 313-325"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Exclusion of fourth powers n! + 1 = x^4 (metadata/Crossref/zbMATH only; distinct from the companion paper)."
+  - title: "The product of consecutive integers is never a power"
+    authors:
+      - "P. Erdos"
+      - "J. L. Selfridge"
+    id: "https://doi.org/10.1215/ijm/1256050816"
+    type: paper
+    location: "Illinois Journal of Mathematics 19 (1975), no. 2, 292-301"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unshifted consecutive-product non-power theorem (metadata/Project Euclid only; distinct from the companion paper)."
+  - title: "The Diophantine equation P(x) = n! and a result of M. Overholt"
+    authors:
+      - "F. Luca"
+    id: "https://zbmath.org/?q=an:1085.11023"
+    type: paper
+    location: "Glasnik Matematicki, Ser. III 37 (2002), 269-273 (Zbl 1085.11023)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "ABC-conditional finiteness for P(x) = n! with deg P >= 2 (metadata/zbMATH only; distinct from the companion paper)."
     note: "Reported external search for 7 < n <= 10^15 (distinct from the companion paper)."
 
 related_formalizations: []
