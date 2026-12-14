@@ -173,6 +173,7 @@ sources:
     location: "GitHub repository jhg023/brocard (2020)"
     relationship: background
     author_endorsement: not-contacted
+    note: "Reported external search for 7 < n <= 10^15 (distinct from the companion paper)."
   - title: "Uber diophantische Gleichungen der Form n! = x^p +- y^p und n! +- m! = x^p"
     authors:
       - "P. Erdos"
@@ -211,7 +212,6 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "ABC-conditional finiteness for P(x) = n! with deg P >= 2 (metadata/zbMATH only; distinct from the companion paper)."
-    note: "Reported external search for 7 < n <= 10^15 (distinct from the companion paper)."
 
 related_formalizations: []
 
