@@ -59,7 +59,7 @@ sources:
     location: "Canadian Mathematical Bulletin 15 (1972), no. 1, 33-37"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Sylvester-sequence multinomial proof of primorial(n) < 3^n; reconstructed self-contained and formalized in Lean 4 as theorem_2_2_primorial_lt_three_pow."
+    note: "Sylvester-sequence multinomial proof of primorial(n) < 3^n; formalized in Lean 4 as theorem_2_2_primorial_lt_three_pow (PrimorialAndLocal.lean) by combining a kernel-checked finite upper-bound computation on primorial(n) for 1 <= n <= 2100 with the Sylvester-Hanson multinomial induction for n > 2100."
   - title: "On the Diophantine equation x(x+1)...(x+n)+1 = y^2"
     authors:
       - "N. Abe"
