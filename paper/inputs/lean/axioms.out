@@ -1,0 +1,689 @@
+BrocardFactorial.IsBrownPair : ℕ → ℕ → Prop
+'BrocardFactorial.IsBrownPair' depends on axioms: [propext]
+BrocardFactorial.instDecidableIsBrownPair : (n m : ℕ) → Decidable (BrocardFactorial.IsBrownPair n m)
+'BrocardFactorial.instDecidableIsBrownPair' depends on axioms: [propext]
+BrocardFactorial.brown_four : BrocardFactorial.IsBrownPair 4 5
+'BrocardFactorial.brown_four' depends on axioms: [propext]
+BrocardFactorial.brown_five : BrocardFactorial.IsBrownPair 5 11
+'BrocardFactorial.brown_five' depends on axioms: [propext]
+BrocardFactorial.brown_seven : BrocardFactorial.IsBrownPair 7 71
+'BrocardFactorial.brown_seven' depends on axioms: [propext]
+BrocardFactorial.brocardProd : ℕ → Polynomial ℤ
+'BrocardFactorial.brocardProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardPoly : ℕ → Polynomial ℤ
+'BrocardFactorial.brocardPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardProdQ : ℕ → Polynomial ℚ
+'BrocardFactorial.brocardProdQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardPolyQ : ℕ → Polynomial ℚ
+'BrocardFactorial.brocardPolyQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardProdQ_eq_map : ∀ (k : ℕ),
+  BrocardFactorial.brocardProdQ k = Polynomial.map (Int.castRingHom ℚ) (BrocardFactorial.brocardProd k)
+'BrocardFactorial.brocardProdQ_eq_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardPolyQ_eq_map : ∀ (k : ℕ),
+  BrocardFactorial.brocardPolyQ k = Polynomial.map (Int.castRingHom ℚ) (BrocardFactorial.brocardPoly k)
+'BrocardFactorial.brocardPolyQ_eq_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardProd_eval : ∀ (k : ℕ) (x : ℤ),
+  Polynomial.eval x (BrocardFactorial.brocardProd k) = ∏ j ∈ Finset.Icc 1 k, (x + ↑j)
+'BrocardFactorial.brocardProd_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardPoly_eval : ∀ (k : ℕ) (x : ℤ),
+  Polynomial.eval x (BrocardFactorial.brocardPoly k) = ∏ j ∈ Finset.Icc 1 k, (x + ↑j) + 1
+'BrocardFactorial.brocardPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardProdQ_eval : ∀ (k : ℕ) (x : ℚ),
+  Polynomial.eval x (BrocardFactorial.brocardProdQ k) = ∏ j ∈ Finset.Icc 1 k, (x + ↑j)
+'BrocardFactorial.brocardProdQ_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardPolyQ_eval : ∀ (k : ℕ) (x : ℚ),
+  Polynomial.eval x (BrocardFactorial.brocardPolyQ k) = ∏ j ∈ Finset.Icc 1 k, (x + ↑j) + 1
+'BrocardFactorial.brocardPolyQ_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardProd_eval_zero : ∀ (k : ℕ), Polynomial.eval 0 (BrocardFactorial.brocardProd k) = ↑k.factorial
+'BrocardFactorial.brocardProd_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardPoly_eval_zero : ∀ (k : ℕ),
+  Polynomial.eval 0 (BrocardFactorial.brocardPoly k) = ↑k.factorial + 1
+'BrocardFactorial.brocardPoly_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.brocardPoly_eval_trivial : ∀ {k : ℕ} {x : ℤ},
+  -↑k ≤ x → x ≤ -1 → Polynomial.eval x (BrocardFactorial.brocardPoly k) = 1
+'BrocardFactorial.brocardPoly_eval_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.brocardPoly_eval_symm : ∀ {k : ℕ},
+  Even k →
+    ∀ (x : ℤ),
+      Polynomial.eval (-↑k - 1 - x) (BrocardFactorial.brocardPoly k) =
+        Polynomial.eval x (BrocardFactorial.brocardPoly k)
+'BrocardFactorial.brocardPoly_eval_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.monic_prod_X_add_C : ∀ {R : Type u_1} [inst : CommRing R] [Nontrivial R] (S : Finset ℕ),
+  (∏ j ∈ S, (Polynomial.X + Polynomial.C ↑j)).Monic
+'BrocardFactorial.monic_prod_X_add_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.natDegree_prod_X_add_C : ∀ {R : Type u_1} [inst : CommRing R] [Nontrivial R] (S : Finset ℕ),
+  (∏ j ∈ S, (Polynomial.X + Polynomial.C ↑j)).natDegree = S.card
+'BrocardFactorial.natDegree_prod_X_add_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardProd_monic : ∀ (k : ℕ), (BrocardFactorial.brocardProd k).Monic
+'BrocardFactorial.brocardProd_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardProd_natDegree : ∀ (k : ℕ), (BrocardFactorial.brocardProd k).natDegree = k
+'BrocardFactorial.brocardProd_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardProdQ_monic : ∀ (k : ℕ), (BrocardFactorial.brocardProdQ k).Monic
+'BrocardFactorial.brocardProdQ_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardProdQ_natDegree : ∀ (k : ℕ), (BrocardFactorial.brocardProdQ k).natDegree = k
+'BrocardFactorial.brocardProdQ_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.brocardPoly_monic : ∀ {k : ℕ}, 1 ≤ k → (BrocardFactorial.brocardPoly k).Monic
+'BrocardFactorial.brocardPoly_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.brocardPoly_natDegree : ∀ {k : ℕ}, 1 ≤ k → (BrocardFactorial.brocardPoly k).natDegree = k
+'BrocardFactorial.brocardPoly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.brocardPolyQ_monic : ∀ {k : ℕ}, 1 ≤ k → (BrocardFactorial.brocardPolyQ k).Monic
+'BrocardFactorial.brocardPolyQ_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.brocardPolyQ_natDegree : ∀ {k : ℕ}, 1 ≤ k → (BrocardFactorial.brocardPolyQ k).natDegree = k
+'BrocardFactorial.brocardPolyQ_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.euler_k4_identity : BrocardFactorial.brocardPoly 4 =
+  (Polynomial.X ^ 2 + Polynomial.C 5 * Polynomial.X + Polynomial.C 5) ^ 2
+'BrocardFactorial.euler_k4_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.euler_k4_identity_Q : BrocardFactorial.brocardPolyQ 4 =
+  (Polynomial.X ^ 2 + Polynomial.C 5 * Polynomial.X + Polynomial.C 5) ^ 2
+'BrocardFactorial.euler_k4_identity_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.euler_k4_eval : ∀ (x : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly 4) = (x ^ 2 + 5 * x + 5) ^ 2
+'BrocardFactorial.euler_k4_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brown_six_at_one : Polynomial.eval 1 (BrocardFactorial.brocardPoly 6) = 71 ^ 2
+'BrocardFactorial.brown_six_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brown_six_at_neg_eight : Polynomial.eval (-8) (BrocardFactorial.brocardPoly 6) = 71 ^ 2
+'BrocardFactorial.brown_six_at_neg_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_1_1_isSquare_brocardPolyQ_iff : ∀ {k : ℕ},
+  1 ≤ k → (IsSquare (BrocardFactorial.brocardPolyQ k) ↔ k = 4)
+'BrocardFactorial.theorem_1_1_isSquare_brocardPolyQ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_1_1_isSquare_brocardPoly_iff : ∀ {k : ℕ},
+  1 ≤ k → (IsSquare (BrocardFactorial.brocardPoly k) ↔ k = 4)
+'BrocardFactorial.theorem_1_1_isSquare_brocardPoly_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.binDigitSum : ℕ → ℕ
+'BrocardFactorial.binDigitSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.binDigitSum_le : ∀ (n : ℕ), BrocardFactorial.binDigitSum n ≤ n
+'BrocardFactorial.binDigitSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.padicValNat_two_factorial : ∀ (n : ℕ), padicValNat 2 n.factorial = n - BrocardFactorial.binDigitSum n
+'BrocardFactorial.padicValNat_two_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.add_padicValNat_two_factorial : ∀ (n : ℕ),
+  n + padicValNat 2 n.factorial = 2 * n - BrocardFactorial.binDigitSum n
+'BrocardFactorial.add_padicValNat_two_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.padicValNat_two_factorial_mono : ∀ {a b : ℕ},
+  a ≤ b → padicValNat 2 a.factorial ≤ padicValNat 2 b.factorial
+'BrocardFactorial.padicValNat_two_factorial_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.padicValNat_two_factorial_add_le : ∀ (a b : ℕ),
+  padicValNat 2 a.factorial + padicValNat 2 b.factorial ≤ padicValNat 2 (a + b).factorial
+'BrocardFactorial.padicValNat_two_factorial_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.IsClearedBy : ℕ → ℚ → Prop
+'BrocardFactorial.IsClearedBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.PolyClearedBy : ℕ → Polynomial ℚ → Prop
+'BrocardFactorial.PolyClearedBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.isClearedBy_iff_den_dvd : ∀ (d : ℕ) (q : ℚ), BrocardFactorial.IsClearedBy d q ↔ q.den ∣ d
+'BrocardFactorial.isClearedBy_iff_den_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.rat_den_eq_two_pow_of_odd : ∀ {E : ℕ} {q : ℚ} {c : ℤ}, Odd c → ↑(2 ^ E) * q = ↑c → q.den = 2 ^ E
+'BrocardFactorial.rat_den_eq_two_pow_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.four_pow_mul_choose_half : ∀ {n : ℕ},
+  1 ≤ n → 4 ^ n * Ring.choose (1 / 2) n = (-1) ^ (n - 1) * 2 * ↑(catalan (n - 1))
+'BrocardFactorial.four_pow_mul_choose_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.sqrtOneAddFourX : PowerSeries ℤ
+'BrocardFactorial.sqrtOneAddFourX' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.sqrtOneAddFourX_sq : BrocardFactorial.sqrtOneAddFourX ^ 2 = 1 + 4 * PowerSeries.X
+'BrocardFactorial.sqrtOneAddFourX_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardRevPoly : ℕ → Polynomial ℤ
+'BrocardFactorial.brocardRevPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardRevPolyQ : ℕ → Polynomial ℚ
+'BrocardFactorial.brocardRevPolyQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardRevPolyQ_eq_map : ∀ (k : ℕ),
+  BrocardFactorial.brocardRevPolyQ k = Polynomial.map (Int.castRingHom ℚ) (BrocardFactorial.brocardRevPoly k)
+'BrocardFactorial.brocardRevPolyQ_eq_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardProdQ_coeff_rev : ∀ (k s : ℕ),
+  s ≤ k → (BrocardFactorial.brocardProdQ k).coeff (k - s) = (BrocardFactorial.brocardRevPolyQ k).coeff s
+'BrocardFactorial.brocardProdQ_coeff_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardRevPoly_constantCoeff : ∀ (k : ℕ),
+  PowerSeries.constantCoeff ↑(BrocardFactorial.brocardRevPoly k) = 1
+'BrocardFactorial.brocardRevPoly_constantCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardRevPolyQ_constantCoeff : ∀ (k : ℕ),
+  PowerSeries.constantCoeff ↑(BrocardFactorial.brocardRevPolyQ k) = 1
+'BrocardFactorial.brocardRevPolyQ_constantCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.powerSeries_sqrt_unique : ∀ {S₁ S₂ : PowerSeries ℚ},
+  PowerSeries.constantCoeff S₁ = 1 → PowerSeries.constantCoeff S₂ = 1 → S₁ ^ 2 = S₂ ^ 2 → S₁ = S₂
+'BrocardFactorial.powerSeries_sqrt_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.truncRev : ℕ → PowerSeries ℚ → Polynomial ℚ
+'BrocardFactorial.truncRev' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.truncRev_coeff : ∀ (r : ℕ) (S : PowerSeries ℚ) (i : ℕ),
+  (BrocardFactorial.truncRev r S).coeff i = if i ≤ r then (PowerSeries.coeff (r - i)) S else 0
+'BrocardFactorial.truncRev_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.truncRev_coeff_zero : ∀ (r : ℕ) (S : PowerSeries ℚ),
+  (BrocardFactorial.truncRev r S).coeff 0 = (PowerSeries.coeff r) S
+'BrocardFactorial.truncRev_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.truncRev_natDegree : ∀ {r : ℕ} {S : PowerSeries ℚ},
+  PowerSeries.constantCoeff S = 1 → (BrocardFactorial.truncRev r S).natDegree = r
+'BrocardFactorial.truncRev_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.truncRev_monic : ∀ {r : ℕ} {S : PowerSeries ℚ},
+  PowerSeries.constantCoeff S = 1 → (BrocardFactorial.truncRev r S).Monic
+'BrocardFactorial.truncRev_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentSeries : ℕ → PowerSeries ℚ
+'BrocardFactorial.laurentSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentSeries_constantCoeff : ∀ (r : ℕ),
+  PowerSeries.constantCoeff (BrocardFactorial.laurentSeries r) = 1
+'BrocardFactorial.laurentSeries_constantCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentSeries_sq : ∀ (r : ℕ),
+  BrocardFactorial.laurentSeries r ^ 2 = ↑(BrocardFactorial.brocardRevPolyQ (2 * r))
+'BrocardFactorial.laurentSeries_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentTrunc : ℕ → Polynomial ℚ
+'BrocardFactorial.laurentTrunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentTrunc_monic : ∀ (r : ℕ), (BrocardFactorial.laurentTrunc r).Monic
+'BrocardFactorial.laurentTrunc_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentTrunc_natDegree : ∀ (r : ℕ), (BrocardFactorial.laurentTrunc r).natDegree = r
+'BrocardFactorial.laurentTrunc_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.laurentTrunc_sq_sub_coeff_eq_zero : ∀ {r : ℕ},
+  1 ≤ r → ∀ {i : ℕ}, r ≤ i → (BrocardFactorial.laurentTrunc r ^ 2 - BrocardFactorial.brocardPolyQ (2 * r)).coeff i = 0
+'BrocardFactorial.laurentTrunc_sq_sub_coeff_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.laurentTrunc_sq_sub_natDegree_le : ∀ {r : ℕ},
+  1 ≤ r → (BrocardFactorial.laurentTrunc r ^ 2 - BrocardFactorial.brocardPolyQ (2 * r)).natDegree ≤ r - 1
+'BrocardFactorial.laurentTrunc_sq_sub_natDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.laurentTrunc_unique : ∀ {r : ℕ},
+  1 ≤ r →
+    ∀ {P : Polynomial ℚ},
+      P.Monic →
+        P.natDegree = r →
+          (P ^ 2 - BrocardFactorial.brocardPolyQ (2 * r)).natDegree ≤ r - 1 → P = BrocardFactorial.laurentTrunc r
+'BrocardFactorial.laurentTrunc_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentDenom : ℕ → ℕ
+'BrocardFactorial.laurentDenom' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentDenomFormula : ℕ → ℕ
+'BrocardFactorial.laurentDenomFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentDenom_pos : ∀ (r : ℕ), 0 < BrocardFactorial.laurentDenom r
+'BrocardFactorial.laurentDenom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.polyClearedBy_laurentTrunc_iff : ∀ (r d : ℕ),
+  BrocardFactorial.PolyClearedBy d (BrocardFactorial.laurentTrunc r) ↔ BrocardFactorial.laurentDenom r ∣ d
+'BrocardFactorial.polyClearedBy_laurentTrunc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentDenom_clears : ∀ (r : ℕ),
+  BrocardFactorial.PolyClearedBy (BrocardFactorial.laurentDenom r) (BrocardFactorial.laurentTrunc r)
+'BrocardFactorial.laurentDenom_clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.laurentDenom_le_of_polyClearedBy : ∀ {r d : ℕ},
+  0 < d → BrocardFactorial.PolyClearedBy d (BrocardFactorial.laurentTrunc r) → BrocardFactorial.laurentDenom r ≤ d
+'BrocardFactorial.laurentDenom_le_of_polyClearedBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentDenom_mod_four_eq_zero : ∀ (s : ℕ), BrocardFactorial.laurentDenom (4 * s) = 1
+'BrocardFactorial.laurentDenom_mod_four_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.exists_int_poly_laurentTrunc_four_mul : ∀ (s : ℕ),
+  ∃ P, Polynomial.map (Int.castRingHom ℚ) P = BrocardFactorial.laurentTrunc (4 * s)
+'BrocardFactorial.exists_int_poly_laurentTrunc_four_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentDenom_mod_four_eq_two : ∀ (s : ℕ),
+  BrocardFactorial.laurentDenom (4 * s + 2) = 2 ^ padicValNat 2 (2 * s + 1).factorial
+'BrocardFactorial.laurentDenom_mod_four_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentDenom_odd : ∀ (m : ℕ),
+  BrocardFactorial.laurentDenom (2 * m + 1) = 2 ^ (2 * (2 * m + 1) - BrocardFactorial.binDigitSum (2 * m + 1))
+'BrocardFactorial.laurentDenom_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_1_2_laurent_denom_trichotomy : ∀ (r : ℕ),
+  BrocardFactorial.laurentDenom r = BrocardFactorial.laurentDenomFormula r
+'BrocardFactorial.theorem_1_2_laurent_denom_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentDenom_one : BrocardFactorial.laurentDenom 1 = 2
+'BrocardFactorial.laurentDenom_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentDenom_two : BrocardFactorial.laurentDenom 2 = 1
+'BrocardFactorial.laurentDenom_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentDenom_three : BrocardFactorial.laurentDenom 3 = 16
+'BrocardFactorial.laurentDenom_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentDenom_four : BrocardFactorial.laurentDenom 4 = 1
+'BrocardFactorial.laurentDenom_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentDenom_six : BrocardFactorial.laurentDenom 6 = 2
+'BrocardFactorial.laurentDenom_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentIntPoly : ℕ → Polynomial ℤ
+'BrocardFactorial.laurentIntPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.laurentIntPoly_map : ∀ (r : ℕ),
+  Polynomial.map (Int.castRingHom ℚ) (BrocardFactorial.laurentIntPoly r) =
+    Polynomial.C ↑(BrocardFactorial.laurentDenom r) * BrocardFactorial.laurentTrunc r
+'BrocardFactorial.laurentIntPoly_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.exists_laurentIntPoly : ∀ (r : ℕ),
+  ∃ P,
+    Polynomial.map (Int.castRingHom ℚ) P =
+      Polynomial.C ↑(BrocardFactorial.laurentDenom r) * BrocardFactorial.laurentTrunc r
+'BrocardFactorial.exists_laurentIntPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardDelta : ℕ → Polynomial ℤ
+'BrocardFactorial.brocardDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.brocardDelta_map : ∀ (r : ℕ),
+  Polynomial.map (Int.castRingHom ℚ) (BrocardFactorial.brocardDelta r) =
+    Polynomial.C (↑(BrocardFactorial.laurentDenom r) ^ 2) *
+      (BrocardFactorial.laurentTrunc r ^ 2 - BrocardFactorial.brocardPolyQ (2 * r))
+'BrocardFactorial.brocardDelta_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_1_3_delta_natDegree_le : ∀ {r : ℕ},
+  1 ≤ r → (BrocardFactorial.brocardDelta r).natDegree ≤ r - 1
+'BrocardFactorial.theorem_1_3_delta_natDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_1_3_delta_ne_zero : ∀ {r : ℕ}, 1 ≤ r → r ≠ 2 → BrocardFactorial.brocardDelta r ≠ 0
+'BrocardFactorial.theorem_1_3_delta_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.abs_sq_sub_sq_ge : ∀ {X Y : ℤ}, 1 ≤ X → 0 ≤ Y → X ≠ Y → 2 * X - 1 ≤ |X ^ 2 - Y ^ 2|
+'BrocardFactorial.abs_sq_sub_sq_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.PolyPosShift : Polynomial ℤ → ℤ → Prop
+'BrocardFactorial.PolyPosShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.eval_pos_of_polyPosShift : ∀ {P : Polynomial ℤ} {X0 x : ℤ},
+  BrocardFactorial.PolyPosShift P X0 → X0 ≤ x → 0 < Polynomial.eval x P
+'BrocardFactorial.eval_pos_of_polyPosShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion : ∀ {k : ℕ},
+  Even k →
+    ∀ {D X0 σ : ℤ},
+      1 ≤ D →
+        σ = 1 ∨ σ = -1 →
+          ∀ {A_int Δ : Polynomial ℤ},
+            A_int ^ 2 - Polynomial.C (D ^ 2) * BrocardFactorial.brocardPoly k = Δ →
+              BrocardFactorial.PolyPosShift A_int X0 →
+                BrocardFactorial.PolyPosShift (Polynomial.C σ * Δ) X0 →
+                  BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 - Polynomial.C σ * Δ) X0 →
+                    ∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly k) = y ^ 2 → -↑k - X0 ≤ x ∧ x < X0
+'BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion_both : ∀ {k : ℕ},
+  Even k →
+    ∀ {D X0 σ : ℤ},
+      1 ≤ D →
+        σ = 1 ∨ σ = -1 →
+          ∀ {A_int Δ : Polynomial ℤ},
+            A_int ^ 2 - Polynomial.C (D ^ 2) * BrocardFactorial.brocardPoly k = Δ →
+              BrocardFactorial.PolyPosShift A_int X0 →
+                BrocardFactorial.PolyPosShift (Polynomial.C σ * Δ) X0 →
+                  BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 - Δ) X0 →
+                    BrocardFactorial.PolyPosShift (Polynomial.C 2 * A_int - 1 + Δ) X0 →
+                      ∀ (x y : ℤ), Polynomial.eval x (BrocardFactorial.brocardPoly k) = y ^ 2 → -↑k - X0 ≤ x ∧ x < X0
+'BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion_both' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BrocardFactorial.brocardEvalNat : ℕ → ℕ → ℕ
+'BrocardFactorial.brocardEvalNat' does not depend on any axioms
+BrocardFactorial.brocardPoly_eval_natCast : ∀ (k x : ℕ),
+  Polynomial.eval (↑x) (BrocardFactorial.brocardPoly k) = ↑(BrocardFactorial.brocardEvalNat k x)
+'BrocardFactorial.brocardPoly_eval_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.checkNonSqTable : ℕ → List (ℕ × ℕ) → Bool
+'BrocardFactorial.checkNonSqTable' does not depend on any axioms
+BrocardFactorial.theorem_1_3_solutions_k2 : ∀ (x y : ℤ),
+  Polynomial.eval x (BrocardFactorial.brocardPoly 2) = y ^ 2 ↔ (x = -2 ∨ x = -1) ∧ (y = 1 ∨ y = -1)
+'BrocardFactorial.theorem_1_3_solutions_k2' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_1_3_solutions_k4 : ∀ (x y : ℤ),
+  Polynomial.eval x (BrocardFactorial.brocardPoly 4) = y ^ 2 ↔ y = x ^ 2 + 5 * x + 5 ∨ y = -(x ^ 2 + 5 * x + 5)
+'BrocardFactorial.theorem_1_3_solutions_k4' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_1_3_solutions_k6 : ∀ (x y : ℤ),
+  Polynomial.eval x (BrocardFactorial.brocardPoly 6) = y ^ 2 ↔
+    (-6 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1) ∨ (x = 1 ∨ x = -8) ∧ (y = 71 ∨ y = -71)
+'BrocardFactorial.theorem_1_3_solutions_k6' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_1_3_solutions_k8 : ∀ (x y : ℤ),
+  Polynomial.eval x (BrocardFactorial.brocardPoly 8) = y ^ 2 ↔ (-8 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)
+'BrocardFactorial.theorem_1_3_solutions_k8' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_1_3_solutions_k12 : ∀ (x y : ℤ),
+  Polynomial.eval x (BrocardFactorial.brocardPoly 12) = y ^ 2 ↔ (-12 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)
+'BrocardFactorial.theorem_1_3_solutions_k12' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_2_1_exists_odd_prime_nonresidue : ∀ {A : ℤ},
+  A ≠ 0 → ¬IsSquare A → ∃ p, Nat.Prime p ∧ p ≠ 2 ∧ p < 8 * A.natAbs ∧ ¬↑p ∣ A ∧ jacobiSym A p = -1 ∧ ¬IsSquare ↑A
+'BrocardFactorial.theorem_2_1_exists_odd_prime_nonresidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_2_1_no_factorial_shift_solution : ∀ {A : ℤ},
+  A ≠ 0 →
+    ¬IsSquare A →
+      ∃ p,
+        Nat.Prime p ∧
+          p ≠ 2 ∧
+            p < 8 * A.natAbs ∧ ¬↑p ∣ A ∧ jacobiSym A p = -1 ∧ ∀ (n : ℕ), p ≤ n → ∀ (m : ℤ), ↑n.factorial + A ≠ m ^ 2
+'BrocardFactorial.theorem_2_1_no_factorial_shift_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.risingNat : ℕ → ℕ → ℕ
+'BrocardFactorial.risingNat' does not depend on any axioms
+BrocardFactorial.brocardNat : ℕ → ℕ → ℕ
+'BrocardFactorial.brocardNat' does not depend on any axioms
+BrocardFactorial.risingMod : ℕ → ℕ → ℕ → ℕ
+'BrocardFactorial.risingMod' does not depend on any axioms
+BrocardFactorial.brocardMod : ℕ → ℕ → ℕ → ℕ
+'BrocardFactorial.brocardMod' does not depend on any axioms
+BrocardFactorial.buildQrMaskAux : ℕ → ℕ → ℕ → ℕ
+'BrocardFactorial.buildQrMaskAux' depends on axioms: [propext]
+BrocardFactorial.buildQrMask : ℕ → ℕ
+'BrocardFactorial.buildQrMask' depends on axioms: [propext]
+BrocardFactorial.buildBadMaskAux : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+'BrocardFactorial.buildBadMaskAux' depends on axioms: [propext]
+BrocardFactorial.buildBadMask : ℕ → ℕ → ℕ
+'BrocardFactorial.buildBadMask' depends on axioms: [propext]
+@BrocardFactorial.buildBadMask_sound : ∀ {k p x : ℕ},
+  0 < p →
+    (BrocardFactorial.buildBadMask k p).testBit (x % p) = true → ∀ (y : ℕ), BrocardFactorial.brocardNat k x ≠ y * y
+'BrocardFactorial.buildBadMask_sound' depends on axioms: [propext, Quot.sound]
+BrocardFactorial.rotMask : ℕ → ℕ → ℕ → ℕ
+'BrocardFactorial.rotMask' depends on axioms: [propext]
+BrocardFactorial.repeatTo : ℕ → ℕ → ℕ → ℕ → ℕ
+'BrocardFactorial.repeatTo' depends on axioms: [propext]
+BrocardFactorial.sieveWindowAux : ℕ → ℕ → ℕ → List (ℕ × ℕ) → ℕ
+'BrocardFactorial.sieveWindowAux' depends on axioms: [propext]
+BrocardFactorial.checkWindow : ℕ → ℕ → List (ℕ × ℕ) → Bool
+'BrocardFactorial.checkWindow' depends on axioms: [propext]
+@BrocardFactorial.checkWindow_sound : ∀ {k W x0 : ℕ} {masks : List (ℕ × ℕ)},
+  (∀ pm ∈ masks, 0 < pm.1 ∧ pm.2 = BrocardFactorial.buildBadMask k pm.1) →
+    BrocardFactorial.checkWindow W x0 masks = true →
+      ∀ (n : ℕ), x0 ≤ n → n < x0 + W → ∀ (y : ℕ), BrocardFactorial.brocardNat k n ≠ y * y
+'BrocardFactorial.checkWindow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.validMasks_nil : ∀ (k : ℕ), ∀ pm ∈ [], 0 < pm.1 ∧ pm.2 = BrocardFactorial.buildBadMask k pm.1
+'BrocardFactorial.validMasks_nil' depends on axioms: [propext]
+@BrocardFactorial.validMasks_cons : ∀ {k p m : ℕ} {rest : List (ℕ × ℕ)},
+  0 < p →
+    BrocardFactorial.buildBadMask k p = m →
+      (∀ pm ∈ rest, 0 < pm.1 ∧ pm.2 = BrocardFactorial.buildBadMask k pm.1) →
+        ∀ pm ∈ (p, m) :: rest, 0 < pm.1 ∧ pm.2 = BrocardFactorial.buildBadMask k pm.1
+'BrocardFactorial.validMasks_cons' depends on axioms: [propext]
+BrocardFactorial.natPolyAdd : List ℕ → List ℕ → List ℕ
+'BrocardFactorial.natPolyAdd' does not depend on any axioms
+BrocardFactorial.natPolyScale : ℕ → List ℕ → List ℕ
+'BrocardFactorial.natPolyScale' does not depend on any axioms
+BrocardFactorial.natPolyMul : List ℕ → List ℕ → List ℕ
+'BrocardFactorial.natPolyMul' does not depend on any axioms
+BrocardFactorial.natBrocardProd : ℕ → List ℕ
+'BrocardFactorial.natBrocardProd' does not depend on any axioms
+BrocardFactorial.natBrocardPoly : ℕ → List ℕ
+'BrocardFactorial.natBrocardPoly' does not depend on any axioms
+BrocardFactorial.natPolyShift : ℕ → List ℕ → List ℕ
+'BrocardFactorial.natPolyShift' does not depend on any axioms
+BrocardFactorial.natListAllZero : List ℕ → Bool
+'BrocardFactorial.natListAllZero' does not depend on any axioms
+BrocardFactorial.natPolyEq : List ℕ → List ℕ → Bool
+'BrocardFactorial.natPolyEq' does not depend on any axioms
+BrocardFactorial.box10_no_sq : ∀ n < 20276, ∀ (y : ℕ), BrocardFactorial.brocardNat 10 n ≠ y * y
+'BrocardFactorial.box10_no_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.masks14 : List (ℕ × ℕ)
+'BrocardFactorial.masks14' does not depend on any axioms
+BrocardFactorial.masks14_valid : ∀ pm ∈ BrocardFactorial.masks14,
+  0 < pm.1 ∧ pm.2 = BrocardFactorial.buildBadMask 14 pm.1
+'BrocardFactorial.masks14_valid' depends on axioms: [propext]
+BrocardFactorial.box14_shard0 : ∀ n < 5242880, ∀ (y : ℕ), BrocardFactorial.brocardNat 14 n ≠ y * y
+'BrocardFactorial.box14_shard0' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.box14_shard1 : ∀ (n : ℕ),
+  5242880 ≤ n → n < 10485760 → ∀ (y : ℕ), BrocardFactorial.brocardNat 14 n ≠ y * y
+'BrocardFactorial.box14_shard1' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.box14_shard2 : ∀ (n : ℕ),
+  10485760 ≤ n → n < 15728640 → ∀ (y : ℕ), BrocardFactorial.brocardNat 14 n ≠ y * y
+'BrocardFactorial.box14_shard2' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.box14_shard3 : ∀ (n : ℕ),
+  15728640 ≤ n → n < 20606983 → ∀ (y : ℕ), BrocardFactorial.brocardNat 14 n ≠ y * y
+'BrocardFactorial.box14_shard3' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.box16_no_sq : ∀ n < 1014, ∀ (y : ℕ), BrocardFactorial.brocardNat 16 n ≠ y * y
+'BrocardFactorial.box16_no_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.box20_no_sq : ∀ n < 56145, ∀ (y : ℕ), BrocardFactorial.brocardNat 20 n ≠ y * y
+'BrocardFactorial.box20_no_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.box24_no_sq : ∀ n < 464066, ∀ (y : ℕ), BrocardFactorial.brocardNat 24 n ≠ y * y
+'BrocardFactorial.box24_no_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.box14_no_sq : ∀ n < 20606983, ∀ (y : ℕ), BrocardFactorial.brocardNat 14 n ≠ y * y
+'BrocardFactorial.box14_no_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_1_3_solutions_k10 : ∀ (x y : ℤ),
+  Polynomial.eval x (BrocardFactorial.brocardPoly 10) = y ^ 2 ↔ (-10 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)
+'BrocardFactorial.theorem_1_3_solutions_k10' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_1_3_solutions_k14 : ∀ (x y : ℤ),
+  Polynomial.eval x (BrocardFactorial.brocardPoly 14) = y ^ 2 ↔ (-14 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)
+'BrocardFactorial.theorem_1_3_solutions_k14' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_1_3_solutions_k16 : ∀ (x y : ℤ),
+  Polynomial.eval x (BrocardFactorial.brocardPoly 16) = y ^ 2 ↔ (-16 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)
+'BrocardFactorial.theorem_1_3_solutions_k16' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_1_3_solutions_k20 : ∀ (x y : ℤ),
+  Polynomial.eval x (BrocardFactorial.brocardPoly 20) = y ^ 2 ↔ (-20 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)
+'BrocardFactorial.theorem_1_3_solutions_k20' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_1_3_solutions_k24 : ∀ (x y : ℤ),
+  Polynomial.eval x (BrocardFactorial.brocardPoly 24) = y ^ 2 ↔ (-24 ≤ x ∧ x ≤ -1) ∧ (y = 1 ∨ y = -1)
+'BrocardFactorial.theorem_1_3_solutions_k24' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_2_2_two_adic_absorption : ∀ {n u m : ℕ},
+  1 ≤ u →
+    n.factorial + u ^ 2 = m ^ 2 →
+      2 * padicValNat 2 u + 3 ≤ n - BrocardFactorial.binDigitSum n →
+        padicValNat 2 (m - u) = padicValNat 2 u + 1 ∧
+            padicValNat 2 (m + u) = n - BrocardFactorial.binDigitSum n - padicValNat 2 u - 1 ∨
+          padicValNat 2 (m + u) = padicValNat 2 u + 1 ∧
+            padicValNat 2 (m - u) = n - BrocardFactorial.binDigitSum n - padicValNat 2 u - 1
+'BrocardFactorial.theorem_2_2_two_adic_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_2_2_two_adic_absorption_finset : ∀ {n u m : ℕ},
+  1 ≤ u →
+    n.factorial + u ^ 2 = m ^ 2 →
+      2 * padicValNat 2 u + 3 ≤ n - BrocardFactorial.binDigitSum n →
+        {padicValNat 2 (m - u), padicValNat 2 (m + u)} =
+          {padicValNat 2 u + 1, n - BrocardFactorial.binDigitSum n - padicValNat 2 u - 1}
+'BrocardFactorial.theorem_2_2_two_adic_absorption_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.primorial : ℕ → ℕ
+'BrocardFactorial.primorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.radical : ℕ → ℕ
+'BrocardFactorial.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.primorial_pos : ∀ (n : ℕ), 0 < BrocardFactorial.primorial n
+'BrocardFactorial.primorial_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.radical_pos : ∀ (n : ℕ), 0 < BrocardFactorial.radical n
+'BrocardFactorial.radical_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.radical_le_self : ∀ {n : ℕ}, 0 < n → BrocardFactorial.radical n ≤ n
+'BrocardFactorial.radical_le_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.radical_mul_le : ∀ {a b : ℕ},
+  a ≠ 0 → b ≠ 0 → BrocardFactorial.radical (a * b) ≤ BrocardFactorial.radical a * BrocardFactorial.radical b
+'BrocardFactorial.radical_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.radical_pow_eq : ∀ {m k : ℕ}, 1 ≤ k → BrocardFactorial.radical (m ^ k) = BrocardFactorial.radical m
+'BrocardFactorial.radical_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.radical_le_primorial_of_primeFactors_le : ∀ {x n : ℕ},
+  (∀ p ∈ x.primeFactors, p ≤ n) → BrocardFactorial.radical x ≤ BrocardFactorial.primorial n
+'BrocardFactorial.radical_le_primorial_of_primeFactors_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_2_2_primorial_lt_three_pow : ∀ (n : ℕ), 1 ≤ n → BrocardFactorial.primorial n < 3 ^ n
+'BrocardFactorial.theorem_2_2_primorial_lt_three_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.WeakABC : ℕ → ℕ → ℕ → ℕ → Prop
+'BrocardFactorial.WeakABC' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.WeakABCConjectureFails : Prop
+'BrocardFactorial.WeakABCConjectureFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.weakABCCutoff : ℕ → ℕ → ℕ → ℕ → ℕ
+'BrocardFactorial.weakABCCutoff' depends on axioms: [propext]
+BrocardFactorial.half_succ_pow_le_factorial_sq : ∀ (n : ℕ), (n / 2 + 1) ^ n ≤ n.factorial ^ 2
+'BrocardFactorial.half_succ_pow_le_factorial_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff : ∀ {u K_num K_den p_eps q_eps : ℕ},
+  1 ≤ u →
+    1 ≤ K_num →
+      1 ≤ K_den →
+        1 ≤ p_eps →
+          p_eps < q_eps →
+            BrocardFactorial.WeakABC K_num K_den p_eps q_eps →
+              ∀ {n m : ℕ}, n.factorial + u ^ 2 = m ^ 2 → n < BrocardFactorial.weakABCCutoff u K_num p_eps q_eps
+'BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_2_3_reyssat_below_five_thirds : 2 + 3 ^ 10 * 109 = 23 ^ 5 ∧
+  Nat.Coprime 2 (3 ^ 10 * 109) ∧ (23 ^ 5) ^ 3 < (2 * 3 * 109 * 23) ^ 5 ∧ 23 ^ 15 < 15042 ^ 5
+'BrocardFactorial.theorem_2_3_reyssat_below_five_thirds' depends on axioms: [propext]
+BrocardFactorial.theorem_2_3_reyssat_radical_eq : BrocardFactorial.radical (2 * (3 ^ 10 * 109) * 23 ^ 5) = 15042
+'BrocardFactorial.theorem_2_3_reyssat_radical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_2_3_reyssat_radical_below_five_thirds : 2 + 3 ^ 10 * 109 = 23 ^ 5 ∧
+  Nat.Coprime 2 (3 ^ 10 * 109) ∧ (23 ^ 5) ^ 3 < BrocardFactorial.radical (2 * (3 ^ 10 * 109) * 23 ^ 5) ^ 5
+'BrocardFactorial.theorem_2_3_reyssat_radical_below_five_thirds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BrocardFactorial.factorial_gt_59049_pow_base : 59049 ^ 160505 < Nat.factorial 160505
+'BrocardFactorial.factorial_gt_59049_pow_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorial_lt_59049_pow_pred : Nat.factorial 160504 < 59049 ^ 160504
+'BrocardFactorial.factorial_lt_59049_pow_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.factorial_gt_three_pow_ten_mul : ∀ {n : ℕ}, 160505 ≤ n → 3 ^ (10 * n) < n.factorial
+'BrocardFactorial.factorial_gt_three_pow_ten_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorial_gt_three_pow_ten_mul_iff : ∀ (n : ℕ), 3 ^ (10 * n) < n.factorial ↔ 160505 ≤ n
+'BrocardFactorial.factorial_gt_three_pow_ten_mul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.BrocardNoSolutionGe160505 : Prop
+'BrocardFactorial.BrocardNoSolutionGe160505' depends on axioms: [propext]
+@BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge : ∀ {n m : ℕ},
+  160505 ≤ n →
+    BrocardFactorial.IsBrownPair n m →
+      n.factorial.Coprime 1 ∧ BrocardFactorial.radical (n.factorial * 1 * m ^ 2) ^ 5 < (m ^ 2) ^ 3
+'BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.NoBrownInInterval : ℕ → ℕ → Prop
+'BrocardFactorial.NoBrownInInterval' depends on axioms: [propext]
+BrocardFactorial.BrocardConjectureGivenSieve : Prop
+'BrocardFactorial.BrocardConjectureGivenSieve' depends on axioms: [propext]
+BrocardFactorial.NoBrownInRange : ℕ → Prop
+'BrocardFactorial.NoBrownInRange' depends on axioms: [propext]
+@BrocardFactorial.theorem_2_3_of_noBrownInInterval : ∀ {N : ℕ},
+  160504 ≤ N →
+    BrocardFactorial.NoBrownInInterval 7 N →
+      ∀ {n m : ℕ},
+        7 < n →
+          BrocardFactorial.IsBrownPair n m →
+            160505 ≤ n ∧ BrocardFactorial.radical (n.factorial * 1 * m ^ 2) ^ 5 < (m ^ 2) ^ 3
+'BrocardFactorial.theorem_2_3_of_noBrownInInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_2_3_of_noBrownInRange : ∀ {N : ℕ},
+  160504 ≤ N →
+    BrocardFactorial.NoBrownInRange N →
+      ∀ {n m : ℕ},
+        7 < n →
+          BrocardFactorial.IsBrownPair n m →
+            160505 ≤ n ∧ BrocardFactorial.radical (n.factorial * 1 * m ^ 2) ^ 5 < (m ^ 2) ^ 3
+'BrocardFactorial.theorem_2_3_of_noBrownInRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.hensel_sq_mod_two_pow : ∀ {a : ℕ}, a ≡ 1 [MOD 8] → ∀ (e : ℕ), ∃ m, m ^ 2 ≡ a [MOD 2 ^ e]
+'BrocardFactorial.hensel_sq_mod_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.hensel_sq_mod_odd_prime_pow : ∀ {p a : ℕ},
+  Nat.Prime p → p ≠ 2 → a ≡ 1 [MOD p] → ∀ (e : ℕ), ∃ m, m ^ 2 ≡ a [MOD p ^ e]
+'BrocardFactorial.hensel_sq_mod_odd_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_3_1_padic_and_real_solubility : ∀ {n : ℕ},
+  4 ≤ n →
+    IsSquare ↑(n.factorial + 1) ∧
+      n.factorial + 1 ≡ 1 [MOD 8] ∧
+        ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], p ≤ n → IsSquare ↑(n.factorial + 1) ∧ IsSquare ↑(n.factorial + 1)
+'BrocardFactorial.theorem_3_1_padic_and_real_solubility' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_3_1_universal_local_solubility : ∀ {n : ℕ},
+  4 ≤ n →
+    (∀ (e : ℕ), ∃ m, m ^ 2 ≡ n.factorial + 1 [MOD 2 ^ e]) ∧
+      (∀ (p : ℕ), Nat.Prime p → p ≤ n → ∀ (e : ℕ), ∃ m, m ^ 2 ≡ n.factorial + 1 [MOD p ^ e]) ∧
+        ∀ (M : ℕ), 0 < M → (∀ p ∈ M.primeFactors, p ≤ n) → ∃ m, m ^ 2 ≡ n.factorial + 1 [MOD M]
+'BrocardFactorial.theorem_3_1_universal_local_solubility' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.replayModulus : ℕ
+'BrocardFactorial.replayModulus' does not depend on any axioms
+BrocardFactorial.pickNat : Bool → ℕ → ℕ → ℕ
+'BrocardFactorial.pickNat' does not depend on any axioms
+BrocardFactorial.pickPair : Bool → ℕ × ℕ → ℕ × ℕ → ℕ × ℕ
+'BrocardFactorial.pickPair' does not depend on any axioms
+BrocardFactorial.replayPrimeData : ℕ → ℕ × ℕ
+'BrocardFactorial.replayPrimeData' does not depend on any axioms
+BrocardFactorial.factNat : ℕ → ℕ
+'BrocardFactorial.factNat' does not depend on any axioms
+BrocardFactorial.replayStepCheck : ℕ → ℕ → Bool
+'BrocardFactorial.replayStepCheck' does not depend on any axioms
+BrocardFactorial.replayBlockOK : ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+'BrocardFactorial.replayBlockOK' does not depend on any axioms
+BrocardFactorial.HasQnrWitness : ℕ → Prop
+'BrocardFactorial.HasQnrWitness' does not depend on any axioms
+BrocardFactorial.SegmentOK : ℕ → ℕ → ℕ → ℕ → Prop
+'BrocardFactorial.SegmentOK' does not depend on any axioms
+@BrocardFactorial.SegmentOK.trans : ∀ {a b c f_a f_b f_c : ℕ},
+  BrocardFactorial.SegmentOK a b f_a f_b →
+    BrocardFactorial.SegmentOK b c f_b f_c → BrocardFactorial.SegmentOK a c f_a f_c
+'BrocardFactorial.SegmentOK.trans' depends on axioms: [propext, Quot.sound]
+BrocardFactorial.replayBlockOK_sound : ∀ (k a f_a w f_b : ℕ),
+  BrocardFactorial.replayBlockOK k (a + 1) f_a w f_b = true → BrocardFactorial.SegmentOK a (a + k) f_a f_b
+'BrocardFactorial.replayBlockOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.replayBlockOK_seg : ∀ (k w : ℕ) {a b f_a f_b : ℕ},
+  a + k = b → BrocardFactorial.replayBlockOK k (a + 1) f_a w f_b = true → BrocardFactorial.SegmentOK a b f_a f_b
+'BrocardFactorial.replayBlockOK_seg' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.noDivRange : ℕ → ℕ → ℕ → Bool
+'BrocardFactorial.noDivRange' does not depend on any axioms
+BrocardFactorial.noDivBlocks : ℕ → ℕ → ℕ → ℕ → Bool
+'BrocardFactorial.noDivBlocks' does not depend on any axioms
+BrocardFactorial.powModAux : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+'BrocardFactorial.powModAux' does not depend on any axioms
+BrocardFactorial.noDivRange_sound : ∀ (p lo k : ℕ),
+  BrocardFactorial.noDivRange p lo k = true → ∀ (d : ℕ), lo ≤ d → d < lo + k → p % d ≠ 0
+'BrocardFactorial.noDivRange_sound' depends on axioms: [propext, Quot.sound]
+BrocardFactorial.noDivBlocks_sound : ∀ (p step lo blocks : ℕ),
+  BrocardFactorial.noDivBlocks p step lo blocks = true → ∀ (d : ℕ), lo ≤ d → d < lo + blocks * step → p % d ≠ 0
+'BrocardFactorial.noDivBlocks_sound' depends on axioms: [propext, Quot.sound]
+BrocardFactorial.factorialReplay_shard00 : BrocardFactorial.SegmentOK 7 10087 5040
+  208954909526876466481679704108613547618348305418264632601005856771034452729286009231007338928772755
+'BrocardFactorial.factorialReplay_shard00' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard01 : BrocardFactorial.SegmentOK 10087 20167
+  208954909526876466481679704108613547618348305418264632601005856771034452729286009231007338928772755
+  254190764953394295076741133854618372223557747615862974661226529189285112402240632203151544665948240
+'BrocardFactorial.factorialReplay_shard01' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard02 : BrocardFactorial.SegmentOK 20167 30247
+  254190764953394295076741133854618372223557747615862974661226529189285112402240632203151544665948240
+  261957059794677258504270386290032497429755216413504786149554622150931000693197576802389424448016710
+'BrocardFactorial.factorialReplay_shard02' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard03 : BrocardFactorial.SegmentOK 30247 40327
+  261957059794677258504270386290032497429755216413504786149554622150931000693197576802389424448016710
+  856536495211362450511048473264168209836442008791869330595909021496934625748076626669562514857923779
+'BrocardFactorial.factorialReplay_shard03' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard04 : BrocardFactorial.SegmentOK 40327 50407
+  856536495211362450511048473264168209836442008791869330595909021496934625748076626669562514857923779
+  159215171717225921279049056461365322321168336207581456280768733512208224746673604880409512561611175
+'BrocardFactorial.factorialReplay_shard04' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard05 : BrocardFactorial.SegmentOK 50407 60487
+  159215171717225921279049056461365322321168336207581456280768733512208224746673604880409512561611175
+  278167075690902317376238509867756414455846382099164927044964660141011662868771708411288601084528199
+'BrocardFactorial.factorialReplay_shard05' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard06 : BrocardFactorial.SegmentOK 60487 70567
+  278167075690902317376238509867756414455846382099164927044964660141011662868771708411288601084528199
+  185958981684597744831808180104617473354956175216250468344382219110971549274618408170171858354494782
+'BrocardFactorial.factorialReplay_shard06' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard07 : BrocardFactorial.SegmentOK 70567 80647
+  185958981684597744831808180104617473354956175216250468344382219110971549274618408170171858354494782
+  321767910655724913517710553033180773979789464629636911641338274127744611908940573628892917138465995
+'BrocardFactorial.factorialReplay_shard07' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard08 : BrocardFactorial.SegmentOK 80647 90695
+  321767910655724913517710553033180773979789464629636911641338274127744611908940573628892917138465995
+  323136216103925603010855568116397156612417259129494271829743709449659343682163768673971197478969728
+'BrocardFactorial.factorialReplay_shard08' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard09 : BrocardFactorial.SegmentOK 90695 100743
+  323136216103925603010855568116397156612417259129494271829743709449659343682163768673971197478969728
+  817471485205714243425104791059363205216298229745638371011790500177303903398395140574998273447483292
+'BrocardFactorial.factorialReplay_shard09' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard10 : BrocardFactorial.SegmentOK 100743 110791
+  817471485205714243425104791059363205216298229745638371011790500177303903398395140574998273447483292
+  807680081104433445134504632994224569906991370425671309522583225375728146858867091662853728952796308
+'BrocardFactorial.factorialReplay_shard10' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard11 : BrocardFactorial.SegmentOK 110791 120839
+  807680081104433445134504632994224569906991370425671309522583225375728146858867091662853728952796308
+  600684900640307963437014797870126918475382100118240623175398214178376309705266200674692553592961384
+'BrocardFactorial.factorialReplay_shard11' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard12 : BrocardFactorial.SegmentOK 120839 130887
+  600684900640307963437014797870126918475382100118240623175398214178376309705266200674692553592961384
+  120397771088293117329522234858657252265245258332897182014418613459614505535520938438889488004855652
+'BrocardFactorial.factorialReplay_shard12' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard13 : BrocardFactorial.SegmentOK 130887 140935
+  120397771088293117329522234858657252265245258332897182014418613459614505535520938438889488004855652
+  481996860025441932165462169763665864399742335924205060485730400957438216772470735214996389682537841
+'BrocardFactorial.factorialReplay_shard13' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard14 : BrocardFactorial.SegmentOK 140935 150983
+  481996860025441932165462169763665864399742335924205060485730400957438216772470735214996389682537841
+  719010973136804204679232168956315383818412088077520616072428648689830221783196876959086437635595845
+'BrocardFactorial.factorialReplay_shard14' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.factorialReplay_shard15 : BrocardFactorial.SegmentOK 150983 161000
+  719010973136804204679232168956315383818412088077520616072428648689830221783196876959086437635595845
+  667213817853343301230905769525078652125359175255553290814526629880261769476593942374773346794817210
+'BrocardFactorial.factorialReplay_shard15' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.no_brown_solutions_8_to_161000 : BrocardFactorial.NoBrownInInterval 7 161000
+'BrocardFactorial.no_brown_solutions_8_to_161000' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional : ∀ {n m : ℕ},
+  7 < n →
+    BrocardFactorial.IsBrownPair n m → 160505 ≤ n ∧ BrocardFactorial.radical (n.factorial * 1 * m ^ 2) ^ 5 < (m ^ 2) ^ 3
+'BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_3_2_sieve_prime_gt : ∀ {n p e : ℕ},
+  4 ≤ n → Nat.Prime p → (∀ (m : ℕ), ¬m ^ 2 ≡ n.factorial + 1 [MOD p ^ e]) → n < p
+'BrocardFactorial.theorem_3_2_sieve_prime_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.twoRegimePassCost : ℕ → ℕ → ℕ
+'BrocardFactorial.twoRegimePassCost' does not depend on any axioms
+BrocardFactorial.twoRegimeTotalCost : ℕ → ℕ → (ℕ → ℕ) → ℕ
+'BrocardFactorial.twoRegimeTotalCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BrocardFactorial.theorem_3_2_two_regime_lower_bound : ∀ {N K : ℕ},
+  1 ≤ N →
+    Nat.log 2 N / 2 ≤ K →
+      ∀ (S : ℕ → ℕ),
+        (∀ i < Nat.log 2 N / 2, N / 2 ^ i ≤ S i) → Nat.log 2 N / 2 * N ≤ BrocardFactorial.twoRegimeTotalCost N K S
+'BrocardFactorial.theorem_3_2_two_regime_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound : ∀ (N K : ℕ) (S : ℕ → ℕ),
+  (∀ i < K, S i ≤ N / 2 ^ i) →
+    ∑ i ∈ Finset.Ico (Nat.log 2 N / 2 + 1) K, BrocardFactorial.twoRegimePassCost N (S i) ≤ 2 * N
+'BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_3_2_block_checkpoint_factorization : ∀ (B q r : ℕ),
+  (q * B + r).factorial = (q * B).factorial * ∏ j ∈ Finset.Icc 1 r, (q * B + j)
+'BrocardFactorial.theorem_3_2_block_checkpoint_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_3_2_checkpoint_step : ∀ (B q : ℕ),
+  ↑((q + 1) * B).factorial = ↑(q * B).factorial * Polynomial.eval (↑(q * B)) (BrocardFactorial.brocardProd B)
+'BrocardFactorial.theorem_3_2_checkpoint_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.polyFwdDiffStep : ℤ → Polynomial ℤ → Polynomial ℤ
+'BrocardFactorial.polyFwdDiffStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.polyFwdDiff : ℤ → ℕ → Polynomial ℤ → Polynomial ℤ
+'BrocardFactorial.polyFwdDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.theorem_3_2_forward_diff_const : ∀ (B : ℕ),
+  BrocardFactorial.polyFwdDiff (↑B) B (BrocardFactorial.brocardProd B) = Polynomial.C (↑B.factorial * ↑B ^ B)
+'BrocardFactorial.theorem_3_2_forward_diff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.sharedCheckpointMulPassCost : ℕ → ℕ → ℕ → ℕ
+'BrocardFactorial.sharedCheckpointMulPassCost' depends on axioms: [propext]
+BrocardFactorial.mulStride : ℕ → ℕ
+'BrocardFactorial.mulStride' depends on axioms: [propext]
+@BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops : ∀ {N K : ℕ},
+  1 ≤ N →
+    K ≤ Nat.log 2 N + 1 →
+      ∀ (S : ℕ → ℕ),
+        (∀ i < K, S i ≤ N / 2 ^ i) →
+          ∑ i ∈ Finset.range K, BrocardFactorial.sharedCheckpointMulPassCost N (BrocardFactorial.mulStride i) (S i) ≤
+            12 * N
+'BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops' depends on axioms: [propext, Classical.choice, Quot.sound]
+BrocardFactorial.sharedCheckpointRingPassCost : ℕ → ℕ → ℕ → ℕ
+'BrocardFactorial.sharedCheckpointRingPassCost' depends on axioms: [propext]
+BrocardFactorial.ringStride : ℕ → ℕ → ℕ
+'BrocardFactorial.ringStride' depends on axioms: [propext]
+@BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops : ∀ {N K : ℕ},
+  1 ≤ N →
+    K ≤ Nat.log 2 N + 1 →
+      ∀ (S : ℕ → ℕ),
+        (∀ i < K, S i ≤ N / 2 ^ i) →
+          ∑ i ∈ Finset.range K,
+              BrocardFactorial.sharedCheckpointRingPassCost N (BrocardFactorial.ringStride N i) (S i) ≤
+            3 * N * (Nat.log 2 (Nat.log 2 N + 1) + 1) + 266 * N
+'BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,913 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "brown_pairs_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem_1_1_poly_square_r1_to_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem_1_2_laurent_trichotomy_r1_to_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem_1_3_horner_certificates",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem_1_3_ten_curve_census",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem_1_3_squarefree_genera",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "large_box_candidate_total",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem_2_1_nonsquare_census_200",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem_2_2_two_adic_absorption_census",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "u108_cluster_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem_2_2_hanson_primorial_verification",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reyssat_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reyssat_below_five_thirds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "stirling_crossover_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem_3_1_local_solubility_4_to_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "qr_sieve_161000_crosscheck",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem_3_2_forward_diff_const_1_to_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem_3_2_bsgs_wilson_identities",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem_3_2_cost_model_bounds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_receipt_clean",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "algo_test_prime",
+      "note": "input_param: test prime for BSGS and Wilson identity check",
+      "raw": "10007"
+    },
+    {
+      "key": "shift_a_bound",
+      "note": "input_param: shift search bound |A| <= 200",
+      "raw": "200"
+    },
+    {
+      "key": "sieve_max",
+      "note": "input_param: upper bound N = 161000 of certified QR sieve",
+      "raw": "161000"
+    },
+    {
+      "key": "sq_shift_nmax",
+      "note": "input_param: upper bound on n for square-shift empirical census",
+      "raw": "60"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "abc_cut_u1_half": {
+      "auxiliary": false,
+      "key": "abc_cut_u1_half",
+      "note": "N_ABC(1, 1, 1/2)",
+      "ratio": null,
+      "raw": "1062882",
+      "tex": "1{,}062{,}882",
+      "word": null
+    },
+    "abc_cut_u1_third": {
+      "auxiliary": false,
+      "key": "abc_cut_u1_third",
+      "note": "N_ABC(1, 1, 1/3)",
+      "ratio": null,
+      "raw": "13122",
+      "tex": "13{,}122",
+      "word": "thirteen thousand one hundred twenty-two"
+    },
+    "abc_cut_u2_half": {
+      "auxiliary": false,
+      "key": "abc_cut_u2_half",
+      "note": "N_ABC(2, 1, 1/2)",
+      "ratio": null,
+      "raw": "69657034752",
+      "tex": "69{,}657{,}034{,}752",
+      "word": null
+    },
+    "algo_test_prime": {
+      "auxiliary": false,
+      "key": "algo_test_prime",
+      "note": "input_param: test prime for BSGS and Wilson identity check",
+      "ratio": null,
+      "raw": "10007",
+      "tex": "10{,}007",
+      "word": "ten thousand seven"
+    },
+    "brown_m4": {
+      "auxiliary": false,
+      "key": "brown_m4",
+      "note": "Square root for 4! + 1 = 25",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "brown_m5": {
+      "auxiliary": false,
+      "key": "brown_m5",
+      "note": "Square root for 5! + 1 = 121",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "brown_m7": {
+      "auxiliary": false,
+      "key": "brown_m7",
+      "note": "Square root for 7! + 1 = 5041",
+      "ratio": null,
+      "raw": "71",
+      "tex": "71",
+      "word": "seventy-one"
+    },
+    "brown_val7": {
+      "auxiliary": false,
+      "key": "brown_val7",
+      "note": "7! + 1 = 5041 = 71^2",
+      "ratio": null,
+      "raw": "5041",
+      "tex": "5041",
+      "word": "five thousand forty-one"
+    },
+    "deg_delta_k10": {
+      "auxiliary": false,
+      "key": "deg_delta_k10",
+      "note": "Exact degree of Delta_10",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "deg_delta_k12": {
+      "auxiliary": false,
+      "key": "deg_delta_k12",
+      "note": "Exact degree of Delta_12",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "deg_delta_k14": {
+      "auxiliary": false,
+      "key": "deg_delta_k14",
+      "note": "Exact degree of Delta_14",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "deg_delta_k16": {
+      "auxiliary": false,
+      "key": "deg_delta_k16",
+      "note": "Exact degree of Delta_16",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "deg_delta_k2": {
+      "auxiliary": false,
+      "key": "deg_delta_k2",
+      "note": "Exact degree of Delta_2",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "deg_delta_k20": {
+      "auxiliary": false,
+      "key": "deg_delta_k20",
+      "note": "Exact degree of Delta_20",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "deg_delta_k24": {
+      "auxiliary": false,
+      "key": "deg_delta_k24",
+      "note": "Exact degree of Delta_24",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "deg_delta_k6": {
+      "auxiliary": false,
+      "key": "deg_delta_k6",
+      "note": "Exact degree of Delta_6",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "deg_delta_k8": {
+      "auxiliary": false,
+      "key": "deg_delta_k8",
+      "note": "Exact degree of Delta_8",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "denom_k10": {
+      "auxiliary": false,
+      "key": "denom_k10",
+      "note": "Exact D(10) from Theorem 1.2",
+      "ratio": null,
+      "raw": "256",
+      "tex": "256",
+      "word": "two hundred fifty-six"
+    },
+    "denom_k12": {
+      "auxiliary": false,
+      "key": "denom_k12",
+      "note": "Exact D(12) from Theorem 1.2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "denom_k14": {
+      "auxiliary": false,
+      "key": "denom_k14",
+      "note": "Exact D(14) from Theorem 1.2",
+      "ratio": null,
+      "raw": "2048",
+      "tex": "2048",
+      "word": "two thousand forty-eight"
+    },
+    "denom_k16": {
+      "auxiliary": false,
+      "key": "denom_k16",
+      "note": "Exact D(16) from Theorem 1.2",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "denom_k2": {
+      "auxiliary": false,
+      "key": "denom_k2",
+      "note": "Exact D(2) from Theorem 1.2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "denom_k20": {
+      "auxiliary": false,
+      "key": "denom_k20",
+      "note": "Exact D(20) from Theorem 1.2",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "denom_k24": {
+      "auxiliary": false,
+      "key": "denom_k24",
+      "note": "Exact D(24) from Theorem 1.2",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "denom_k4": {
+      "auxiliary": false,
+      "key": "denom_k4",
+      "note": "Exact D(4) from Theorem 1.2",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "denom_k6": {
+      "auxiliary": false,
+      "key": "denom_k6",
+      "note": "Exact D(6) from Theorem 1.2",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "denom_k8": {
+      "auxiliary": false,
+      "key": "denom_k8",
+      "note": "Exact D(8) from Theorem 1.2",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "genus_k10": {
+      "auxiliary": false,
+      "key": "genus_k10",
+      "note": "Hyperelliptic genus g = (k - 2)/2 for k = 10",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "genus_k12": {
+      "auxiliary": false,
+      "key": "genus_k12",
+      "note": "Hyperelliptic genus g = (k - 2)/2 for k = 12",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "genus_k14": {
+      "auxiliary": false,
+      "key": "genus_k14",
+      "note": "Hyperelliptic genus g = (k - 2)/2 for k = 14",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "genus_k16": {
+      "auxiliary": false,
+      "key": "genus_k16",
+      "note": "Hyperelliptic genus g = (k - 2)/2 for k = 16",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "genus_k2": {
+      "auxiliary": false,
+      "key": "genus_k2",
+      "note": "Hyperelliptic genus g = (k - 2)/2 for k = 2",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "genus_k20": {
+      "auxiliary": false,
+      "key": "genus_k20",
+      "note": "Hyperelliptic genus g = (k - 2)/2 for k = 20",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "genus_k24": {
+      "auxiliary": false,
+      "key": "genus_k24",
+      "note": "Hyperelliptic genus g = (k - 2)/2 for k = 24",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "genus_k6": {
+      "auxiliary": false,
+      "key": "genus_k6",
+      "note": "Hyperelliptic genus g = (k - 2)/2 for k = 6",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "genus_k8": {
+      "auxiliary": false,
+      "key": "genus_k8",
+      "note": "Hyperelliptic genus g = (k - 2)/2 for k = 8",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "hanson_modulus": {
+      "auxiliary": false,
+      "key": "hanson_modulus",
+      "note": "Sylvester LCM modulus 2 * 3 * 7 * 43 = 1806",
+      "ratio": null,
+      "raw": "1806",
+      "tex": "1806",
+      "word": "one thousand eight hundred six"
+    },
+    "large_box_inputs": {
+      "auxiliary": false,
+      "key": "large_box_inputs",
+      "note": "Total candidate integer inputs across the five large Runge boxes k in {10, 14, 16, 20, 24} discharged in Lean 4",
+      "ratio": null,
+      "raw": "21148484",
+      "tex": "21{,}148{,}484",
+      "word": null
+    },
+    "laurent_check_kmax": {
+      "auxiliary": false,
+      "key": "laurent_check_kmax",
+      "note": "Maximum even k = 2r verified computationally for D(k)",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "laurent_check_rmax": {
+      "auxiliary": false,
+      "key": "laurent_check_rmax",
+      "note": "Maximum r verified computationally for D(2r)",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "lean_barriers": {
+      "auxiliary": false,
+      "key": "lean_barriers",
+      "note": "Documented external compute-scale barriers (0: all claims proved in pure-kernel Lean 4)",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "lean_closure_files": {
+      "auxiliary": false,
+      "key": "lean_closure_files",
+      "note": "Hashed Lean library closure files in receipt.json",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "lean_compared": {
+      "auxiliary": false,
+      "key": "lean_compared",
+      "note": "Compared theorems in Challenge.lean / Solution.lean / comparator.json",
+      "ratio": null,
+      "raw": "63",
+      "tex": "63",
+      "word": "sixty-three"
+    },
+    "lean_decls": {
+      "auxiliary": false,
+      "key": "lean_decls",
+      "note": "Public declarations verified in Verify.lean",
+      "ratio": null,
+      "raw": "233",
+      "tex": "233",
+      "word": "two hundred thirty-three"
+    },
+    "lean_open_receipts": {
+      "auxiliary": false,
+      "key": "lean_open_receipts",
+      "note": "Open-problem conditional receipts in Sanity.lean",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "lean_sanity_thms": {
+      "auxiliary": false,
+      "key": "lean_sanity_thms",
+      "note": "Public theorems in Sanity.lean",
+      "ratio": null,
+      "raw": "84",
+      "tex": "84",
+      "word": "eighty-four"
+    },
+    "lean_total_files": {
+      "auxiliary": false,
+      "key": "lean_total_files",
+      "note": "Total Lean source files including Challenge.lean and Solution.lean",
+      "ratio": null,
+      "raw": "39",
+      "tex": "39",
+      "word": "thirty-nine"
+    },
+    "n_min_abc": {
+      "auxiliary": false,
+      "key": "n_min_abc",
+      "note": "Exact minimal crossover where 3^(10n) < n!",
+      "ratio": null,
+      "raw": "160505",
+      "tex": "160{,}505",
+      "word": "one hundred sixty thousand five hundred five"
+    },
+    "n_min_abc_pred": {
+      "auxiliary": false,
+      "key": "n_min_abc_pred",
+      "note": "Immediate predecessor 160504 where n! < 3^(10n)",
+      "ratio": null,
+      "raw": "160504",
+      "tex": "160{,}504",
+      "word": "one hundred sixty thousand five hundred four"
+    },
+    "nonsquare_count": {
+      "auxiliary": false,
+      "key": "nonsquare_count",
+      "note": "Non-square integers A in [-200, 200]",
+      "ratio": null,
+      "raw": "386",
+      "tex": "386",
+      "word": "three hundred eighty-six"
+    },
+    "nonsquare_max_A": {
+      "auxiliary": false,
+      "key": "nonsquare_max_A",
+      "note": "Shift A achieving largest n in [-200, 200]",
+      "ratio": null,
+      "raw": "-140",
+      "tex": "-140",
+      "word": "minus one hundred forty"
+    },
+    "nonsquare_max_m": {
+      "auxiliary": false,
+      "key": "nonsquare_max_m",
+      "note": "Square root m at A = -140, n = 7",
+      "ratio": null,
+      "raw": "70",
+      "tex": "70",
+      "word": "seventy"
+    },
+    "nonsquare_max_n": {
+      "auxiliary": false,
+      "key": "nonsquare_max_n",
+      "note": "Largest n among non-square solutions in [-200, 200]",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "nonsquare_max_pmin": {
+      "auxiliary": false,
+      "key": "nonsquare_max_pmin",
+      "note": "Maximum p_min(A) across A in [-200, 200]",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "nonsquare_sol_count": {
+      "auxiliary": false,
+      "key": "nonsquare_sol_count",
+      "note": "Total solutions (n, m) >= 0 across non-square A in [-200, 200]",
+      "ratio": null,
+      "raw": "92",
+      "tex": "92",
+      "word": "ninety-two"
+    },
+    "reyssat_23_cube": {
+      "auxiliary": false,
+      "key": "reyssat_23_cube",
+      "note": "23^3 = 12167 < 15042",
+      "ratio": null,
+      "raw": "12167",
+      "tex": "12{,}167",
+      "word": "twelve thousand one hundred sixty-seven"
+    },
+    "reyssat_rad": {
+      "auxiliary": false,
+      "key": "reyssat_rad",
+      "note": "rad(2 * 3^10 * 109 * 23^5) = 15042",
+      "ratio": null,
+      "raw": "15042",
+      "tex": "15{,}042",
+      "word": "fifteen thousand forty-two"
+    },
+    "shift_a_bound": {
+      "auxiliary": false,
+      "key": "shift_a_bound",
+      "note": "input_param: shift search bound |A| <= 200",
+      "ratio": null,
+      "raw": "200",
+      "tex": "200",
+      "word": "two hundred"
+    },
+    "sieve_crt_bits": {
+      "auxiliary": false,
+      "key": "sieve_crt_bits",
+      "note": "Bit length of 19-prime CRT modulus M",
+      "ratio": null,
+      "raw": "329",
+      "tex": "329",
+      "word": "three hundred twenty-nine"
+    },
+    "sieve_indices": {
+      "auxiliary": false,
+      "key": "sieve_indices",
+      "note": "Count of excluded indices 8 <= n <= 161000 above largest Brown pair",
+      "ratio": null,
+      "raw": "160993",
+      "tex": "160{,}993",
+      "word": "one hundred sixty thousand nine hundred ninety-three"
+    },
+    "sieve_max": {
+      "auxiliary": false,
+      "key": "sieve_max",
+      "note": "input_param: upper bound N = 161000 of certified QR sieve",
+      "ratio": null,
+      "raw": "161000",
+      "tex": "161{,}000",
+      "word": "one hundred sixty-one thousand"
+    },
+    "sieve_mul_updates": {
+      "auxiliary": false,
+      "key": "sieve_mul_updates",
+      "note": "Total modular factorial updates in independent 19-pass Python QR sieve",
+      "ratio": null,
+      "raw": "3059000",
+      "tex": "3{,}059{,}000",
+      "word": null
+    },
+    "sieve_prime_count": {
+      "auxiliary": false,
+      "key": "sieve_prime_count",
+      "note": "Number of primes used in QR sieve",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "sieve_prime_first": {
+      "auxiliary": false,
+      "key": "sieve_prime_first",
+      "note": "Smallest prime in 19-prime QR sieve",
+      "ratio": null,
+      "raw": "161009",
+      "tex": "161{,}009",
+      "word": "one hundred sixty-one thousand nine"
+    },
+    "sieve_prime_last": {
+      "auxiliary": false,
+      "key": "sieve_prime_last",
+      "note": "Largest prime in 19-prime QR sieve",
+      "ratio": null,
+      "raw": "161233",
+      "tex": "161{,}233",
+      "word": "one hundred sixty-one thousand two hundred thirty-three"
+    },
+    "sieve_surv_1": {
+      "auxiliary": false,
+      "key": "sieve_surv_1",
+      "note": "Non-Brown survivors after pass 1",
+      "ratio": null,
+      "raw": "80582",
+      "tex": "80{,}582",
+      "word": "eighty thousand five hundred eighty-two"
+    },
+    "sieve_surv_10": {
+      "auxiliary": false,
+      "key": "sieve_surv_10",
+      "note": "Non-Brown survivors after pass 10",
+      "ratio": null,
+      "raw": "150",
+      "tex": "150",
+      "word": "one hundred fifty"
+    },
+    "sieve_surv_18": {
+      "auxiliary": false,
+      "key": "sieve_surv_18",
+      "note": "Non-Brown survivors after pass 18",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "sieve_surv_2": {
+      "auxiliary": false,
+      "key": "sieve_surv_2",
+      "note": "Non-Brown survivors after pass 2",
+      "ratio": null,
+      "raw": "40345",
+      "tex": "40{,}345",
+      "word": "forty thousand three hundred forty-five"
+    },
+    "sieve_surv_3": {
+      "auxiliary": false,
+      "key": "sieve_surv_3",
+      "note": "Non-Brown survivors after pass 3",
+      "ratio": null,
+      "raw": "20045",
+      "tex": "20{,}045",
+      "word": "twenty thousand forty-five"
+    },
+    "sq_shift_guard_count": {
+      "auxiliary": false,
+      "key": "sq_shift_guard_count",
+      "note": "Square-shift solutions satisfying 2-adic valuation guard",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "sq_shift_nmax": {
+      "auxiliary": false,
+      "key": "sq_shift_nmax",
+      "note": "input_param: upper bound on n for square-shift empirical census",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "sq_shift_sol_count": {
+      "auxiliary": false,
+      "key": "sq_shift_sol_count",
+      "note": "Square-shift solutions on 1 <= u <= 200, 1 <= n <= 60",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "three_pow_10": {
+      "auxiliary": false,
+      "key": "three_pow_10",
+      "note": "3^10 = 59049",
+      "ratio": null,
+      "raw": "59049",
+      "tex": "59{,}049",
+      "word": "fifty-nine thousand forty-nine"
+    },
+    "u108_m10": {
+      "auxiliary": false,
+      "key": "u108_m10",
+      "note": "m for 10! + 108^2 = 1908^2",
+      "ratio": null,
+      "raw": "1908",
+      "tex": "1908",
+      "word": "one thousand nine hundred eight"
+    },
+    "u108_m8": {
+      "auxiliary": false,
+      "key": "u108_m8",
+      "note": "m for 8! + 108^2 = 228^2",
+      "ratio": null,
+      "raw": "228",
+      "tex": "228",
+      "word": "two hundred twenty-eight"
+    },
+    "u108_m9": {
+      "auxiliary": false,
+      "key": "u108_m9",
+      "note": "m for 9! + 108^2 = 612^2",
+      "ratio": null,
+      "raw": "612",
+      "tex": "612",
+      "word": "six hundred twelve"
+    },
+    "u108_val": {
+      "auxiliary": false,
+      "key": "u108_val",
+      "note": "Multi-hit square shift u = 108",
+      "ratio": null,
+      "raw": "108",
+      "tex": "108",
+      "word": "one hundred eight"
+    },
+    "x0_k10": {
+      "auxiliary": false,
+      "key": "x0_k10",
+      "note": "Certified Horner-Taylor cutoff X_0(10)",
+      "ratio": null,
+      "raw": "20276",
+      "tex": "20{,}276",
+      "word": "twenty thousand two hundred seventy-six"
+    },
+    "x0_k12": {
+      "auxiliary": false,
+      "key": "x0_k12",
+      "note": "Certified Horner-Taylor cutoff X_0(12)",
+      "ratio": null,
+      "raw": "87",
+      "tex": "87",
+      "word": "eighty-seven"
+    },
+    "x0_k14": {
+      "auxiliary": false,
+      "key": "x0_k14",
+      "note": "Certified Horner-Taylor cutoff X_0(14)",
+      "ratio": null,
+      "raw": "20606983",
+      "tex": "20{,}606{,}983",
+      "word": null
+    },
+    "x0_k16": {
+      "auxiliary": false,
+      "key": "x0_k16",
+      "note": "Certified Horner-Taylor cutoff X_0(16)",
+      "ratio": null,
+      "raw": "1014",
+      "tex": "1014",
+      "word": "one thousand fourteen"
+    },
+    "x0_k2": {
+      "auxiliary": false,
+      "key": "x0_k2",
+      "note": "Certified Horner-Taylor cutoff X_0(2)",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "x0_k20": {
+      "auxiliary": false,
+      "key": "x0_k20",
+      "note": "Certified Horner-Taylor cutoff X_0(20)",
+      "ratio": null,
+      "raw": "56145",
+      "tex": "56{,}145",
+      "word": "fifty-six thousand one hundred forty-five"
+    },
+    "x0_k24": {
+      "auxiliary": false,
+      "key": "x0_k24",
+      "note": "Certified Horner-Taylor cutoff X_0(24)",
+      "ratio": null,
+      "raw": "464066",
+      "tex": "464{,}066",
+      "word": "four hundred sixty-four thousand sixty-six"
+    },
+    "x0_k6": {
+      "auxiliary": false,
+      "key": "x0_k6",
+      "note": "Certified Horner-Taylor cutoff X_0(6)",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "x0_k8": {
+      "auxiliary": false,
+      "key": "x0_k8",
+      "note": "Certified Horner-Taylor cutoff X_0(8)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    }
+  }
+}
